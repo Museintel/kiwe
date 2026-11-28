@@ -184,6 +184,8 @@ For the closed pilot, configure `KIWE_START_KEY_PILOT_ACCOUNT` with the `key:` s
 
 To test Client purchases alongside that workspace, set a separate `KIWE_START_PURCHASE_TOKEN` on Start and the matching `startToken` on the Launch server. The purchase connection accepts verified `launch:` account IDs for the Client plan. Buyers use their Launch credentials and receive the same project when they select **Open Kiwe Start** again. Signed-in users in this mode can issue a 20-minute bearer from **MCP access**. The bearer obeys the same project permissions and expires on replacement or sign-out. Standard OAuth discovery and existing client invitations use the OIDC configuration.
 
+The buyer link on Start opens `/launch-account/#sign-in` at the configured checkout origin. Set `KIWE_START_LAUNCH_ACCOUNT_PATH=/checkout/` only for a legacy static checkout that owns buyer accounts. The site owner continues to use the separate Key button.
+
 Hostinger can serve the existing versioned guide beside the project service by setting `KIWE_START_GUIDE_ROOT` to the absolute directory containing the verified public guide snapshot. The Start service sets the security headers for each route. When replacing the static guide host, remove the legacy guide-only CSP, referrer and CORS directives from the Start document root's `.htaccess`. Keep the existing Passenger configuration and private environment settings. The guide handler applies its original security headers to the guide and registry.
 
 Run the hosted header check from the Start service directory after each Key pilot deployment.

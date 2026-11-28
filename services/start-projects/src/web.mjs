@@ -27,7 +27,7 @@ ${body}
 </html>`;
 }
 
-export function signInPage(checkoutOrigin, message, browserLogin, pilot, launchBuyers = false) {
+export function signInPage(checkoutOrigin, message, browserLogin, pilot, launchAccountUrl) {
   const details = message || (pilot ? 'Sign in with the Key account invited to the Kiwe Launch agency pilot.'
     : browserLogin ? 'Use your Kiwe Launch account to open your site projects.' : 'Open your project using your Kiwe Launch enrollment link.');
   const form = browserLogin ? `<form method="post" action="/projects/sign-in">
@@ -37,7 +37,7 @@ ${pilot ? '' : `<details><summary>I have a client invitation</summary>
 </details>`}
 <button class="button">${pilot ? 'Continue with Key' : 'Continue to sign in'}</button>
 </form>` : '';
-  const buyer = launchBuyers ? `<p><a href="${escape(checkoutOrigin + '/checkout/#sign-in')}">Sign in with your Kiwe Launch account</a></p>` : '';
+  const buyer = launchAccountUrl ? `<p><a href="${escape(launchAccountUrl)}">Sign in with your Kiwe Launch account</a></p>` : '';
   return page('Log in to Kiwe Start',
     `<p${message ? ' class="error" role="alert"' : ''}>${escape(details)}</p>${form}${buyer}<p><a href="${escape(checkoutOrigin)}">Go to Kiwe Launch</a></p>`);
 }

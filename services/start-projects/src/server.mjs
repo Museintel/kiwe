@@ -76,6 +76,7 @@ function managedProvider() {
 
 const startOrigin = configuredUrl('KIWE_START_ORIGIN', true);
 const checkoutOrigin = configuredUrl('KIWE_START_CHECKOUT_ORIGIN', true);
+const launchAccountPath = process.env.KIWE_START_LAUNCH_ACCOUNT_PATH;
 const pilotAccount = process.env.KIWE_START_KEY_PILOT_ACCOUNT;
 const purchaseToken = pilotAccount ? process.env.KIWE_START_PURCHASE_TOKEN : required('KIWE_START_PURCHASE_TOKEN');
 if (purchaseToken && !/^[A-Za-z0-9_-]{43,128}$/.test(purchaseToken)) throw new Error('Use a random purchase credential.');
@@ -145,7 +146,7 @@ process.umask(0o077);
 mkdirSync(path.dirname(database), { recursive: true, mode: 0o700 });
 const projects = openProjects(database, { launchWebsite: checkoutOrigin });
 const server = createStartServer({
-  projects, startOrigin, checkoutOrigin, issuer, purchaseToken, pilotPurchaseToken: pilotAccount ? purchaseToken : undefined,
+  projects, startOrigin, checkoutOrigin, launchAccountPath, issuer, purchaseToken, pilotPurchaseToken: pilotAccount ? purchaseToken : undefined,
   authorizeMcp, browserLogin, publicGuide, hostingProvider: managedProvider(), keyProvider: key, homepageProvider, bricksCompiler,
 });
 server.listen(port, process.env.KIWE_START_BIND || '127.0.0.1');

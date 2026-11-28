@@ -9,7 +9,8 @@ import { clientPlan, launchCatalogue } from '../../start-projects/src/client-pla
 import { startForCheckout } from './billing-proof.mjs';
 
 const fixture = await mkdtemp(path.join(tmpdir(), 'kiwe-woo-purchases-'));
-const start = await startForCheckout('http://127.0.0.1:8250');
+const socket = process.env.KIWE_START_TEST_SOCKET === '1' ? path.join(fixture, 'start.sock') : undefined;
+const start = await startForCheckout('http://127.0.0.1:8250', socket);
 const php = process.env.KIWE_LAUNCH_PHP ?? 'php';
 const args = process.env.KIWE_LAUNCH_PHP_CONFIG ? ['-c', process.env.KIWE_LAUNCH_PHP_CONFIG] : [];
 const run = promisify(execFile);
@@ -20,7 +21,7 @@ try {
   ]);
   const harness = fileURLToPath(new URL('./woo-purchases.php', import.meta.url));
   const { stdout } = await run(php, [...args, harness, fixture, start.origin], {
-    timeout: 25000, env: { ...process.env, KIWE_TEST_START_TOKEN: start.purchaseToken },
+    timeout: 25000, env: { ...process.env, KIWE_TEST_START_TOKEN: start.purchaseToken, KIWE_BILLING_TEST_START_SOCKET: socket ?? '' },
   });
   const receipt = JSON.parse(stdout);
   assert.equal(receipt.projects.length, 2);

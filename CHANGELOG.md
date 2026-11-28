@@ -1,5 +1,7 @@
 ## Unreleased Kiwe Launch catalogue
 
+- Route returning buyers from Start to the native Launch account and support account verification and password reset before sales open.
+
 - Apply verified partner Pass pricing to referred monthly renewals, with fresh approval whenever the pricing source changes and commission fixed per paid renewal.
 
 - Connect approved partner referrals to the verified buyer and domain, native WooCommerce order, Start receipt and tier commission ledger.

@@ -46,6 +46,8 @@ node --input-type=module -e "import { clientPlan } from './services/start-projec
 
 Place that output in the private runtime. Keep provider credentials and the database there. Public enrolment should open once the real sender and registrar credentials have passed an isolated rehearsal.
 
+An account-only rehearsal can serve `/launch-account/` with `nativeAccount: true` and `nativeWoo: false`. It uses the same account database, session settings, plan file and mail transport as the native checkout. Verification, password reset and returning sign-in work before registrar and billing configuration. The checkout entry stays closed until its separate configuration is ready.
+
 To enable production billing, configure a private `billing` array with `mode: live`, `merchant`, `keyId`, `keySecret`, `webhookSecret`, `startOrigin`, `startToken`, and `plans.direct` and `plans.referred`. The two Razorpay plans must match the current monthly amounts in INR. The optional `cycles` sets the disclosed mandate length.
 
 Razorpay `mode: test` is available in the isolated CLI runtime with separate test keys, a signing secret, a separate store and an isolated loopback Start service. A provider webhook rehearsal needs its own HTTPS receiver. The production checkout accepts live Razorpay keys and uses its dedicated Start purchase credential to deliver orders.
@@ -121,6 +123,8 @@ See the [Start move and recovery workflow](../start-projects/README.md#reviewed-
 ## Qualification and recovery
 
 Run `node services/launch-checkout/test/checkout.mjs` using the same PHP and Playwright environment as the [Launch site checks](../launch-office/README.md#qualification-and-release). The browser suite uses an isolated SQLite database, captured fixture email, simulated Razorpay responses and an isolated Start server. It covers partner isolation, exact-month accrual, request replays, dispute holds, payout recording and a refund after payout. The Hostinger PHP proof in `test/hosted-proof.php` uses the same PHP store and synthetic Start and transfer receipts. It covers a full first year and a monthly renewal, a chargeback and duplicate transfer reference rejection. Live mail, registrar access, Razorpay Test Mode and the external payout process require their respective rehearsals before use.
+
+Run `KIWE_START_TEST_SOCKET=1 node services/launch-checkout/test/woo-purchases.mjs` on shared hosting where PHP cannot reach a private TCP port. The fixture sends the same authenticated HTTP requests to Start over a private Unix socket. [Batch 2 acceptance](../../docs/LAUNCH-START-ACCOUNT-QUALIFICATION-2026-11-28.md)
 
 Run `node services/launch-checkout/test/woo-purchases.mjs` with the same PHP settings to check the old index migration, ownership and duplicate rejection, and real Start service delivery from two simulated captured provider orders.
 

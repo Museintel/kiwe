@@ -96,11 +96,14 @@ function kiwe_checkout_native_plans(string $root): array
     return $plans;
 }
 
-function kiwe_checkout_boot(string $root): ?array
+function kiwe_checkout_boot(string $root, bool $accountRoute = false): ?array
 {
     if (!is_readable($root . '/settings.php')) return null;
     $settings = require $root . '/settings.php';
     if (!is_array($settings) || ($settings['enabled'] ?? false) !== true) return null;
+    $accountsOnly = ($settings['nativeAccount'] ?? false) === true
+        && ($settings['nativeWoo'] ?? false) !== true;
+    if ($accountsOnly && !$accountRoute) return null;
     $origin = $settings['origin'] ?? 'https://kiwelaunch.com';
     $test = ($settings['test'] ?? false) === true;
     if ($test && !in_array(PHP_SAPI, ['cli', 'cli-server'], true)) {
@@ -126,18 +129,21 @@ function kiwe_checkout_boot(string $root): ?array
         $mailToken = $settings['mailToken'] ?? '';
         $registrarToken = $settings['registrarToken'] ?? '';
         if (!preg_match('/^AC[A-Za-z0-9_-]{5,100}$/D', $mailbox)
-            || strlen($mailToken) < 16 || strlen($registrarToken) < 16 || !function_exists('curl_init')) {
+            || strlen($mailToken) < 16 || (!$accountsOnly && strlen($registrarToken) < 16) || !function_exists('curl_init')) {
             return null;
         }
         $mailer = static fn (string $email, string $purpose, string $body) => kiwe_checkout_send_email($mailbox, $mailToken, $email, $purpose, $body);
-        $registrar = static fn (string $name, string $extension): array => kiwe_checkout_hostinger_domain($registrarToken, $name, $extension);
+        $registrar = $accountsOnly
+            ? static fn (): never => throw new KiweCheckoutError('Domain setup opens after purchase.', 409)
+            : static fn (string $name, string $extension): array => kiwe_checkout_hostinger_domain($registrarToken, $name, $extension);
     }
     $database = $storage . '/checkout.sqlite';
     $checkout = new KiweCheckout($database, $plan, $origin, $secret, $mailer, $registrar);
     $nativePlans = kiwe_checkout_native_plans($root);
     return [
         'origin' => $origin, 'test' => $test, 'sessions' => $storage . '/sessions',
-        'checkout' => $checkout, 'billing' => kiwe_checkout_billing($settings['billing'] ?? null, $checkout, $database, $origin, $test, $nativePlans),
+        'checkout' => $checkout, 'nativeAccount' => $accountsOnly,
+        'billing' => $accountsOnly ? null : kiwe_checkout_billing($settings['billing'] ?? null, $checkout, $database, $origin, $test, $nativePlans),
         'nativeWoo' => ($settings['nativeWoo'] ?? false) === true && $nativePlans
             ? ['plans' => $nativePlans, 'key' => hash_hmac('sha256', 'kiwe-launch-native-order-v1', $secret, true)] : null,
         'registrar' => PHP_SAPI === 'cli' ? static fn (): ?KiweRegistration => kiwe_registration_provider($settings, $test) : null,

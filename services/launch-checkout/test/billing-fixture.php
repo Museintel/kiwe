@@ -62,11 +62,28 @@ function kiwe_test_gateway(string $root, string $method, string $route, array $b
 
 function kiwe_test_start(string $root, string $origin, string $token, string $action, array $body): array
 {
-    $opts = stream_context_create(['http' => [
-        'method' => 'POST', 'header' => "Content-Type: application/json\r\nAuthorization: Bearer {$token}\r\n",
-        'content' => json_encode($body, JSON_THROW_ON_ERROR), 'timeout' => 5, 'ignore_errors' => true,
-    ]]);
-    $reply = file_get_contents($origin . '/projects/api/' . $action, false, $opts);
+    $url = $origin . '/projects/api/' . $action;
+    $headers = ['Content-Type: application/json', 'Authorization: Bearer ' . $token];
+    $content = json_encode($body, JSON_THROW_ON_ERROR);
+    $socket = getenv('KIWE_BILLING_TEST_START_SOCKET');
+    if ($socket !== false && $socket !== '') {
+        $request = curl_init($url);
+        curl_setopt_array($request, [
+            CURLOPT_UNIX_SOCKET_PATH => $socket, CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_POST => true, CURLOPT_POSTFIELDS => $content, CURLOPT_HTTPHEADER => $headers, CURLOPT_TIMEOUT => 5,
+        ]);
+        try {
+            $reply = curl_exec($request);
+        } finally {
+            curl_close($request);
+        }
+    } else {
+        $opts = stream_context_create(['http' => [
+            'method' => 'POST', 'header' => $headers,
+            'content' => $content, 'timeout' => 5, 'ignore_errors' => true,
+        ]]);
+        $reply = file_get_contents($url, false, $opts);
+    }
     if (!is_string($reply)) throw new KiweCheckoutError('Start is still opening your project.', 503);
     $data = json_decode($reply, true, flags: JSON_THROW_ON_ERROR);
     if (isset($data['error'])) throw new KiweCheckoutError('Start fixture response: ' . $data['error'], 503);

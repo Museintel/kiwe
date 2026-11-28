@@ -239,7 +239,9 @@ try {
     buyerId: account.id, partnerId: enrolment.account.id, call: (name, args) => mcp.callTool({ name, arguments: args }) });
   await verifyWebsitePurchases(referred, direct, account.id, paid.purchaseId);
   const accountRoute = await browser.newPage();
-  await accountRoute.goto(origin + '/launch-account/#sign-in');
+  await accountRoute.goto(start.origin + '/login/');
+  await accountRoute.getByRole('link', { name: 'Sign in with your Kiwe Launch account' }).click();
+  assert.equal(accountRoute.url(), origin + '/launch-account/#sign-in');
   await accountRoute.locator('#sign-in').getByLabel('Your email').fill('buyer@example.invalid');
   await accountRoute.locator('#sign-in').getByLabel('Password', { exact: true }).fill(resetPassword);
   await accountRoute.locator('#sign-in').getByRole('button', { name: 'Sign in' }).click();
@@ -252,6 +254,7 @@ try {
   await verifyNativeReferral(accountRoute, DatabaseSync);
   await accountRoute.getByRole('button', { name: 'Sign out' }).click();
   await accountRoute.getByText('You’re signed out.', { exact: true }).waitFor();
+  await verifyAccountOnly();
   process.stdout.write('Verified checkout, Razorpay billing and retries, renewal consent, refunds and same-account Kiwe Start handoff passed.\n');
   process.stdout.write('Partner service proof, commission adjustments, private withdrawals and payout readback passed.\n');
 } finally {
@@ -266,6 +269,47 @@ try {
   if (path.dirname(root) === path.resolve(tmpdir()) && path.basename(root).startsWith('kiwe-checkout-test-')) {
     await rm(root, { recursive: true, force: true, maxRetries: 3 });
   }
+}
+
+async function verifyAccountOnly() {
+  const settingsPath = path.join(root, 'settings.php');
+  const original = await readFile(settingsPath, 'utf8');
+  assert.match(original, /return \$settings;\s*$/);
+  const accountUrl = origin + '/launch-account/';
+  const first = await browser.newPage();
+  const recovery = await browser.newPage();
+  const email = 'account-only@example.invalid';
+  try {
+    await writeFile(settingsPath, original.replace('return $settings;', "$settings['nativeAccount'] = true;\n$settings['nativeWoo'] = false;\nunset($settings['billing']);\nreturn $settings;"));
+    assert.equal((await fetch(origin + '/checkout/')).status, 503);
+    await first.goto(accountUrl);
+    const originalLink = await newBuyer(first, email, '/launch-account/');
+    await first.getByText('Your website purchases will appear in this account.').waitFor();
+    assert.equal(await first.getByRole('link', { name: 'Return to checkout' }).count(), 0);
+    assert.equal(await first.getByRole('button', { name: 'Open Kiwe Start' }).count(), 0);
+    await recovery.goto(accountUrl + '#recover');
+    await recovery.locator('#recover summary').click();
+    await recovery.locator('#recover').getByLabel('Your email').fill(email);
+    await recovery.getByRole('button', { name: 'Send my reset link' }).click();
+    await recovery.getByRole('status').getByText('Check your email', { exact: false }).waitFor();
+    await recovery.goto(await justMail(email, 'reset', '/launch-account/'));
+    await recovery.getByRole('heading', { name: 'Choose a new password' }).waitFor();
+    await savePassword(recovery, resetPassword);
+    await first.reload();
+    await first.getByRole('heading', { name: 'Create your account' }).waitFor();
+    await first.goto(originalLink);
+    await first.getByRole('alert').getByText('invalid or expired', { exact: false }).waitFor();
+    await first.goto(accountUrl + '#sign-in');
+    const signIn = first.locator('#sign-in');
+    await signIn.getByLabel('Your email').fill(email);
+    await signIn.getByLabel('Password', { exact: true }).fill(resetPassword);
+    await signIn.getByRole('button', { name: 'Sign in' }).click();
+    await first.getByRole('status').getByText('You’re signed in.', { exact: true }).waitFor();
+  } finally {
+    await writeFile(settingsPath, original);
+    await Promise.all([first.close(), recovery.close()]);
+  }
+  process.stdout.write('Account-only signup, one-time verification, password reset, session retirement and returning sign-in passed.\n');
 }
 
 async function verifyNativeReferral(partner, DatabaseSync) {
@@ -444,5 +488,26 @@ async function verifyWebsitePurchases(buyer, other, accountId, legacyPurchase) {
   await other.request.post(checkout, { form: { csrf, action: 'cancel-renewal', purchase: second.purchaseId }, maxRedirects: 0 });
   await other.goto(checkout);
   assert.equal(await other.getByRole('alert').textContent(), 'This purchase is unavailable.');
+  const returning = await browser.newPage();
+  const accountUrl = origin + '/launch-account/';
+  await returning.goto(start.origin + '/login/');
+  await returning.getByRole('link', { name: 'Sign in with your Kiwe Launch account' }).click();
+  const signIn = returning.locator('#sign-in');
+  await signIn.getByLabel('Your email').fill('referred@example.invalid');
+  await signIn.getByLabel('Password', { exact: true }).fill(password);
+  await signIn.getByRole('button', { name: 'Sign in' }).click();
+  const ownedProjects = start.projects.listProjects(accountId);
+  assert.equal(ownedProjects.filter(project => purchases.some(purchase => purchase.domain.name === project.domain)).length, 2);
+  for (const purchase of purchases) {
+    const project = ownedProjects.find(project => project.domain === purchase.domain.name);
+    await returning.goto(accountUrl);
+    await returning.getByRole('link', { name: project.domain }).click();
+    await returning.getByRole('button', { name: 'Open Kiwe Start' }).click();
+    await returning.waitForURL(start.origin + '/projects/' + project.id);
+    assert.match(await returning.title(), new RegExp('Kiwe Start'));
+    await returning.getByRole('button', { name: 'Sign out' }).click();
+  }
+  assert.equal(start.projects.listProjects(accountId).length, ownedProjects.length);
+  await returning.close();
   process.stdout.write('Signed-in checkout kept both native websites, provider approval and cross-account denial scoped to the selected purchase.\n');
 }

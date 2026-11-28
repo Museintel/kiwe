@@ -7,11 +7,14 @@ import path from 'node:path';
 import { createStartServer } from '../../start-projects/src/app.mjs';
 import { openProjects } from '../../start-projects/src/projects.mjs';
 
-export async function startForCheckout(checkoutOrigin) {
-  const probe = createServer().listen(0, '127.0.0.1');
-  await once(probe, 'listening');
-  const port = probe.address().port;
-  await new Promise((resolve, reject) => probe.close(error => error ? reject(error) : resolve()));
+export async function startForCheckout(checkoutOrigin, socketPath) {
+  let port = 8251;
+  if (!socketPath) {
+    const probe = createServer().listen(0, '127.0.0.1');
+    await once(probe, 'listening');
+    port = probe.address().port;
+    await new Promise((resolve, reject) => probe.close(error => error ? reject(error) : resolve()));
+  }
   const origin = 'http://127.0.0.1:' + port;
   const purchaseToken = randomBytes(32).toString('base64url');
   const pilotAccount = 'key:isolated-owner';
@@ -21,7 +24,8 @@ export async function startForCheckout(checkoutOrigin) {
     projects, startOrigin: origin, checkoutOrigin, pilotPurchaseToken: purchaseToken,
     browserLogin: { pilotAccount, authorizationOrigin: 'https://key.kiwelaunch.com' },
   });
-  server.listen(port, '127.0.0.1');
+  if (socketPath) server.listen(socketPath);
+  else server.listen(port, '127.0.0.1');
   await once(server, 'listening');
   return {
     origin, purchaseToken, projects, pilotAccount,

@@ -13,12 +13,12 @@ $state = null;
 try {
     if (is_readable($root . '/boot.php') && is_readable($root . '/web.php')) {
         require $root . '/boot.php';
-        $state = kiwe_checkout_boot($root);
+        $state = kiwe_checkout_boot($root, true);
     }
 } catch (Throwable) {
     error_log('Kiwe Launch account initialization failed.');
 }
-if (!($state['nativeWoo'] ?? null) || !$state['billing']) {
+if (!($state['nativeAccount'] ?? false) && !(($state['nativeWoo'] ?? null) && $state['billing'])) {
     http_response_code(503);
     echo 'Kiwe Launch sign-in is temporarily unavailable.';
     return;

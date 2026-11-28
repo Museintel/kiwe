@@ -320,7 +320,8 @@ function mcpTools(projects, siteConnections, managedHosting, domainProof, keyCon
   return server;
 }
 
-export function createStartServer({ projects, startOrigin, checkoutOrigin, issuer, purchaseToken, pilotPurchaseToken, authorizeMcp, browserLogin, publicGuide, wordpressLink, hostingProvider, resolveDomainTxt, keyProvider, agencyReader, workflowClock, homepageWordPress, homepageProvider, inventoryWordPress, bricksWordPress, bricksCompiler, publicationWordPress }) {
+export function createStartServer({ projects, startOrigin, checkoutOrigin, launchAccountPath = '/launch-account/', issuer, purchaseToken, pilotPurchaseToken, authorizeMcp, browserLogin, publicGuide, wordpressLink, hostingProvider, resolveDomainTxt, keyProvider, agencyReader, workflowClock, homepageWordPress, homepageProvider, inventoryWordPress, bricksWordPress, bricksCompiler, publicationWordPress }) {
+  if (!['/launch-account/', '/checkout/'].includes(launchAccountPath)) throw new Error('Use a supported Kiwe Launch account route.');
   const pilotAccount = browserLogin?.pilotAccount;
   const pilot = Boolean(pilotAccount);
   const launchBuyers = pilot && Boolean(pilotPurchaseToken);
@@ -388,7 +389,8 @@ export function createStartServer({ projects, startOrigin, checkoutOrigin, issue
   );
   function sendSignIn(response, status, message) {
     if (browserLogin) response.setHeader('Content-Security-Policy', browserPolicy + "; form-action 'self' " + browserLogin.authorizationOrigin);
-    return send(response, status, signInPage(checkoutOrigin, message, Boolean(browserLogin), pilot, launchBuyers));
+    return send(response, status, signInPage(checkoutOrigin, message, Boolean(browserLogin), pilot,
+      launchBuyers ? checkoutOrigin + launchAccountPath + '#sign-in' : undefined));
   }
 
   async function route(request, response) {

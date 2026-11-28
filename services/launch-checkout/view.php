@@ -147,7 +147,8 @@ $partnerPrice = $billingState ? $billingState['quote']['referralId'] : $referral
           <?php elseif ($billingState): ?>
             <p class="checkout-note">Domain on this payment <strong><?= $e($billingState['quote']['domain']['name']) ?></strong></p>
           <?php elseif ($native): ?>
-            <p><a class="button" href="/checkout/">Return to checkout</a></p>
+            <?php if ($billing): ?><p><a class="button" href="/checkout/">Return to checkout</a></p>
+            <?php else: ?><p>Your website purchases will appear in this account.</p><?php endif; ?>
           <?php else: ?>
           <form action="<?= $e($route) ?>" method="post" class="checkout-form">
             <?= kiwe_checkout_post_fields('save-draft') ?>
