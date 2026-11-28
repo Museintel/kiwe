@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "8.0.0-rc.519",
   "algorithm": "sha256",
-  "file_count": 1066,
+  "file_count": 1067,
   "files": {
     "assets/css/admin.css": {
       "bytes": 19334,
@@ -309,8 +309,8 @@
       "sha256": "288b9b25923d96b45e3a3c0522b9330763a8be70adc88ee23bb7588cfa78582d"
     },
     "assets/js/continuity-app.js": {
-      "bytes": 115350,
-      "sha256": "1898cfe6554127338bdfce2b26cfc57a9f9d5a2e434e7795c1aafff67216e28c"
+      "bytes": 115540,
+      "sha256": "0b858fc2fb9ecd84d7b8ac80190846cae9f1982a8069f029a566d17546948771"
     },
     "assets/js/data-island.js": {
       "bytes": 1139,
@@ -917,8 +917,8 @@
       "sha256": "364e85365fcced1d1bb717bc1eecbf66aad08a47ffbfaa313c3de7f61b6b880d"
     },
     "includes/Access/Continuity_App_Service.php": {
-      "bytes": 68968,
-      "sha256": "46cd87fa1f06bfef733ebf3a8cea763ba602b1e359897d6c75a6a499defbcef3"
+      "bytes": 69162,
+      "sha256": "9373c5c14e851945ad45e3100dbf8c76e367c85f5f17c8df29334d6908b2d7ba"
     },
     "includes/Access/Dock_Workspace_Service.php": {
       "bytes": 21765,
@@ -1133,8 +1133,8 @@
       "sha256": "65140e5c7043f7c73b72fc4f0707e5ce00db1523d815581ac4350268fd9f4c7a"
     },
     "includes/Admin/Admin.php": {
-      "bytes": 659785,
-      "sha256": "40d236e7b88548f9cf7dccb070efc30a206c851d40f2e99d689ca78dba2ee809"
+      "bytes": 664151,
+      "sha256": "c6a8ee7b0778b2e7ff3a169813b52f0b2e87f9e1a1275e070b3052ddfd1b1731"
     },
     "includes/Admin/Legacy_Settings.php": {
       "bytes": 12551,
@@ -1705,12 +1705,16 @@
       "sha256": "fe28302e0a5caf2497275ee0789a4b393cb562dc02c886dde96f788642837ad9"
     },
     "includes/Communications/Email_Service.php": {
-      "bytes": 6239,
-      "sha256": "d689347e942ede4706211d9507503e3800806775191511b9d31b9405282dd0a6"
+      "bytes": 5673,
+      "sha256": "1a98a9d52af0c3af02ed9bf2f994e287cfe656341052317814df45284b7c4f7d"
     },
     "includes/Communications/Managed_Email_Transport.php": {
       "bytes": 4286,
       "sha256": "2a49dda5752bea7904d50a2395bb604fda7454def034f45dd9d758ba189a65fb"
+    },
+    "includes/Communications/Sender_Handoff_Service.php": {
+      "bytes": 5917,
+      "sha256": "0d9588f2ce2e2693c27107d75ac34f848a32198afd19e7d6cf777ac3138bc7d0"
     },
     "includes/Design/Seam_Token_Service.php": {
       "bytes": 70382,
@@ -2005,12 +2009,12 @@
       "sha256": "707c4b554b8112f62578999dbda259b2b69a79ff0eedbe5d1d420c710b5b9ed4"
     },
     "includes/MCP/Setup_Provider.php": {
-      "bytes": 10149,
-      "sha256": "8e9ee22e7e591ba1766039e8bfd041d0f4e4cdb63dde1f6bc01a09005c17cddd"
+      "bytes": 10815,
+      "sha256": "f6b1aceb029e273a4c3bb45545cb9b0286f294cc9c036d2cf29bbdb3e35e3e09"
     },
     "includes/MCP/Setup_Service.php": {
-      "bytes": 21962,
-      "sha256": "8c2efdd535d3baa3708995318cf44044461ac75020cc11ac74d94f91864ba1ef"
+      "bytes": 22294,
+      "sha256": "1911b1513bb60961c16900153929fda27dfb012cf1e2bb4d1654de69f14226e3"
     },
     "includes/MCP/Tag_Group_Authoring.php": {
       "bytes": 1416,
@@ -2289,8 +2293,8 @@
       "sha256": "f708461556a2906ede71bdfa74632a8f135f61b8207b67c596c6b3bcdee29e1f"
     },
     "includes/Runtime/Package_Manifest.php": {
-      "bytes": 11767,
-      "sha256": "e92137bc7d676f2b16c73d777ca2481ae34521b3329dd01542b78a79f3e08250"
+      "bytes": 11824,
+      "sha256": "21184ed0df5ae00c27f7db1ed73f35dbed66edc0b91b90d1f264f1cacd379a7f"
     },
     "includes/Runtime/Private_Storage.php": {
       "bytes": 1989,

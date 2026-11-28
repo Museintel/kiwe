@@ -37,6 +37,7 @@ use DSA\Commerce\Linked_Products_Service;
 use DSA\Commerce\Store_Analytics_Service;
 use DSA\Commerce\Abandoned_Cart_Service;
 use DSA\Communications\Email_Service;
+use DSA\Communications\Sender_Handoff_Service;
 use DSA\Design\Seam_Token_Service;
 use DSA\Design\Seam_Vocabulary_Schema;
 use DSA\Diagnostics\Production_Readiness_Service;
@@ -128,6 +129,7 @@ final class Admin {
 		add_action( 'admin_post_dsa_store_analytics_purge', [ $this, 'handle_store_analytics_purge' ] );
 		add_action( 'admin_post_dsa_email_test', [ $this, 'handle_email_test' ] );
 		add_action( 'admin_post_kiwe_save_email', [ $this, 'handle_email_settings' ] );
+		add_action( 'admin_post_kiwe_verify_email_sender', [ $this, 'handle_email_sender_verification' ] );
 		add_action( 'admin_post_dsa_abandoned_cart_reminder', [ $this, 'handle_abandoned_cart_reminder' ] );
 		add_action( 'admin_post_dsa_send_notification_campaign', [ $this, 'handle_notification_campaign' ] );
 		add_action( 'admin_post_dsa_export_bricks_tokens', [ $this, 'export_bricks_tokens' ] );
@@ -490,12 +492,35 @@ final class Admin {
 		}
 		$current = $this->settings->all()['email'];
 		$next = $this->sanitize_email_settings( $_POST['email'], $current );
-		if ( $next !== $current ) {
+		if ( ! empty( $current['verified_handoff'] ) ) $next['verified_handoff'] = true;
+		if ( Sender_Handoff_Service::required( $current ) ) {
+			if ( 'smtp' === $next['transport'] && $next != $current ) {
+				$this->redirect_email_handoff( Sender_Handoff_Service::start( $next, $current ) );
+			}
+			if ( ! in_array( $next['transport'], [ 'managed', 'smtp' ], true ) ) {
+				$this->redirect_email_handoff( 'invalid-transport' );
+			}
+		}
+		if ( $next != $current ) {
 			if ( is_array( get_option( DSA_OPTION_SETTINGS, null ) ) ) $this->settings->update_selected( [ 'email' => $next ] );
 			else $this->settings->update( [ 'email' => $next ] );
 			delete_option( 'dsa_email_last_test' );
 		}
 		wp_safe_redirect( add_query_arg( [ 'page' => 'kiwe-email', 'settings-updated' => 1 ], admin_url( 'admin.php' ) ), 303 );
+		exit;
+	}
+
+	public function handle_email_sender_verification(): void {
+		if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! Email_Service::can_manage() ) {
+			wp_die( esc_html__( 'Permission denied.', 'dsa' ), '', [ 'response' => 403 ] );
+		}
+		check_admin_referer( 'kiwe_verify_email_sender' );
+		$code = is_string( $_POST['code'] ?? null ) ? strtolower( trim( wp_unslash( $_POST['code'] ) ) ) : '';
+		$this->redirect_email_handoff( Sender_Handoff_Service::confirm( $this->settings, $code ) );
+	}
+
+	private function redirect_email_handoff( string $result ): void {
+		wp_safe_redirect( add_query_arg( [ 'page' => 'kiwe-email', 'sender-handoff' => $result ], admin_url( 'admin.php' ) ), 303 );
 		exit;
 	}
 
@@ -7908,11 +7933,34 @@ final class Admin {
 		$diagnostics = $this->email ? $this->email->diagnostics() : [];
 		$managed_status = 'settings' === $tab ? \DSA\Communications\Managed_Email_Transport::status() : [];
 		$managed_sender = $managed_status['from_email'] ?? '';
+		$verify_sender = Sender_Handoff_Service::required( $config );
+		$business_email = \DSA\Site\Site_Identity_Service::store_email();
+		$pending_sender = 'settings' === $tab ? Sender_Handoff_Service::pending() : [];
+		$handoff_status = is_string( $_GET['sender-handoff'] ?? null ) ? sanitize_key( wp_unslash( $_GET['sender-handoff'] ) ) : '';
+		$handoff_messages = [
+			'sent' => __( 'Open the business inbox and enter the verification code below. Your current sender is active.', 'dsa' ),
+			'verified' => __( 'Email sender verified and activated.', 'dsa' ),
+			'invalid-code' => __( 'Enter the code from the verification email.', 'dsa' ),
+			'changed' => __( 'Email settings changed. Save the new sender again to request a fresh code.', 'dsa' ),
+			'expired' => __( 'This verification expired or the business email changed. Save the sender again.', 'dsa' ),
+			'invalid-sender' => __( 'Use the saved Design Context email and enter authenticated SMTP details with SSL on port 465 or TLS on port 587.', 'dsa' ),
+			'invalid-transport' => __( 'Choose the Kiwe managed sender or verify your own SMTP account.', 'dsa' ),
+			'send-failed' => __( 'The SMTP server could not accept the verification email. Check its settings and try again.', 'dsa' ),
+			'wait' => __( 'Wait one minute before requesting another verification email.', 'dsa' ),
+			'unavailable' => __( 'Verification could not start. Try again shortly.', 'dsa' ),
+		];
 		?>
 		<div class="wrap dsa-admin dsa-store-manager">
 			<h1><?php esc_html_e( 'Kiwe Email', 'dsa' ); ?></h1>
 			<p><?php esc_html_e( 'Configure and test the sender for account emails, notifications, campaigns and cart recovery messages.', 'dsa' ); ?></p>
-			<p><?php esc_html_e( 'The public email from Design Context is used for customer replies. Connect and test your SMTP account here to send from your own address.', 'dsa' ); ?></p>
+			<p><?php esc_html_e( 'The public email from Design Context is used for customer replies. Connect your SMTP account here to send from your own address.', 'dsa' ); ?></p>
+			<?php if ( $verify_sender ) : ?>
+				<p><?php echo esc_html( sprintf( __( 'Active email sender: %s', 'dsa' ), $config['from_email'] ) ); ?></p>
+				<p><?php esc_html_e( 'To use your own sender, save your business email in Design Context, then choose My SMTP account and verify the mailbox here.', 'dsa' ); ?> <a href="<?php echo esc_url( admin_url( 'admin.php?page=kiwe-contact' ) ); ?>"><?php esc_html_e( 'Open Contact in Design Context', 'dsa' ); ?></a></p>
+			<?php endif; ?>
+			<?php if ( isset( $handoff_messages[ $handoff_status ] ) ) : ?>
+				<div class="notice <?php echo in_array( $handoff_status, [ 'sent', 'verified' ], true ) ? 'notice-success' : 'notice-warning'; ?>"><p><?php echo esc_html( $handoff_messages[ $handoff_status ] ); ?></p></div>
+			<?php endif; ?>
 			<?php if ( isset( $_GET['settings-updated'] ) ) : ?><div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Email settings saved.', 'dsa' ); ?></p></div><?php endif; ?>
 			<?php if ( isset( $_GET['email-test'] ) ) : ?>
 				<div class="notice <?php echo 'sent' === $_GET['email-test'] ? 'notice-success' : 'notice-error'; ?> is-dismissible"><p><?php echo esc_html( sanitize_text_field( wp_unslash( $_GET['message'] ?? ( 'sent' === $_GET['email-test'] ? __( 'Test email handed to the mail transport.', 'dsa' ) : __( 'Test email failed.', 'dsa' ) ) ) ) ); ?></p></div>
@@ -7926,14 +7974,24 @@ final class Admin {
 						<?php wp_nonce_field( 'kiwe_save_email' ); ?>
 						<table class="form-table" role="presentation"><tbody>
 							<tr><th scope="row"><?php esc_html_e( 'Email Delivery', 'dsa' ); ?></th><td><label><input type="checkbox" name="email[enabled]" value="1" <?php checked( ! empty( $config['enabled'] ) ); ?>> <?php esc_html_e( 'Enable Kiwe email delivery', 'dsa' ); ?></label></td></tr>
-							<tr><th scope="row"><label for="dsa-email-transport"><?php esc_html_e( 'Transport', 'dsa' ); ?></label></th><td><select id="dsa-email-transport" name="email[transport]"><?php if ( $managed_sender || 'managed' === $config['transport'] ) : ?><option value="managed" <?php selected( $config['transport'], 'managed' ); ?>><?php echo esc_html( sprintf( __( 'Kiwe managed sender (%s)', 'dsa' ), $managed_sender ?: $config['from_email'] ) ); ?></option><?php endif; ?><option value="wordpress" <?php selected( $config['transport'], 'wordpress' ); ?>><?php esc_html_e( 'WordPress / host mail', 'dsa' ); ?></option><option value="smtp" <?php selected( $config['transport'], 'smtp' ); ?>><?php esc_html_e( 'My SMTP account', 'dsa' ); ?></option></select><p class="description"><?php esc_html_e( 'Choose My SMTP account to send from your own address. Test delivery after changing the transport.', 'dsa' ); ?></p></td></tr>
-							<tr><th scope="row"><?php esc_html_e( 'Sender', 'dsa' ); ?></th><td><input class="regular-text" type="text" name="email[from_name]" value="<?php echo esc_attr( $config['from_name'] ); ?>" placeholder="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"> <input class="regular-text" type="email" name="email[from_email]" value="<?php echo esc_attr( $config['from_email'] ); ?>" placeholder="name@example.com"></td></tr>
+							<tr><th scope="row"><label for="dsa-email-transport"><?php esc_html_e( 'Transport', 'dsa' ); ?></label></th><td><select id="dsa-email-transport" name="email[transport]"><?php if ( $managed_sender || 'managed' === $config['transport'] ) : ?><option value="managed" <?php selected( $config['transport'], 'managed' ); ?>><?php echo esc_html( sprintf( __( 'Kiwe managed sender (%s)', 'dsa' ), $managed_sender ?: $config['from_email'] ) ); ?></option><?php endif; ?><?php if ( ! $verify_sender ) : ?><option value="wordpress" <?php selected( $config['transport'], 'wordpress' ); ?>><?php esc_html_e( 'WordPress / host mail', 'dsa' ); ?></option><?php endif; ?><option value="smtp" <?php selected( $config['transport'], 'smtp' ); ?>><?php esc_html_e( 'My SMTP account', 'dsa' ); ?></option></select><p class="description"><?php esc_html_e( 'Choose My SMTP account to send from your own address. Test delivery after changing the transport.', 'dsa' ); ?></p></td></tr>
+							<tr><th scope="row"><?php esc_html_e( 'Sender', 'dsa' ); ?></th><td><input class="regular-text" type="text" name="email[from_name]" value="<?php echo esc_attr( $config['from_name'] ); ?>" placeholder="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"> <input class="regular-text" type="email" name="email[from_email]" value="<?php echo esc_attr( $verify_sender && $business_email ? $business_email : $config['from_email'] ); ?>" placeholder="name@example.com"></td></tr>
 							<tr><th scope="row"><label for="dsa-email-provider"><?php esc_html_e( 'Provider preset', 'dsa' ); ?></label></th><td><select id="dsa-email-provider"><option value="custom"><?php esc_html_e( 'Custom / keep current settings', 'dsa' ); ?></option><option value="google"><?php esc_html_e( 'Google Workspace / Gmail', 'dsa' ); ?></option><option value="hostinger"><?php esc_html_e( 'Hostinger Email', 'dsa' ); ?></option><option value="titan"><?php esc_html_e( 'Titan Email', 'dsa' ); ?></option></select><p class="description"><?php esc_html_e( 'Select a preset to fill the server, port and encryption. Google requires a dedicated app password (or an administrator-configured SMTP relay); never enter the normal Google Account password.', 'dsa' ); ?></p></td></tr>
 							<tr><th scope="row"><?php esc_html_e( 'SMTP Server', 'dsa' ); ?></th><td><input id="dsa-email-smtp-host" class="regular-text" type="text" name="email[smtp][host]" value="<?php echo esc_attr( $smtp['host'] ); ?>" placeholder="smtp.example.com"> <input id="dsa-email-smtp-port" class="small-text" type="number" min="1" max="65535" name="email[smtp][port]" value="<?php echo esc_attr( (string) $smtp['port'] ); ?>"> <select id="dsa-email-smtp-encryption" name="email[smtp][encryption]"><option value="tls" <?php selected( $smtp['encryption'], 'tls' ); ?>>TLS</option><option value="ssl" <?php selected( $smtp['encryption'], 'ssl' ); ?>>SSL</option><option value="none" <?php selected( $smtp['encryption'], 'none' ); ?>><?php esc_html_e( 'None', 'dsa' ); ?></option></select></td></tr>
 							<tr><th scope="row"><?php esc_html_e( 'SMTP Authentication', 'dsa' ); ?></th><td><label><input type="checkbox" name="email[smtp][auth]" value="1" <?php checked( ! empty( $smtp['auth'] ) ); ?>> <?php esc_html_e( 'Authenticate with the SMTP server', 'dsa' ); ?></label><p><input class="regular-text" type="text" autocomplete="off" name="email[smtp][username]" value="<?php echo esc_attr( $smtp['username'] ); ?>" placeholder="<?php esc_attr_e( 'Username', 'dsa' ); ?>"> <input class="regular-text" type="password" autocomplete="new-password" name="email[smtp][password]" value="" placeholder="<?php echo esc_attr( ! empty( $smtp['password'] ) ? __( 'Saved securely; leave blank to keep', 'dsa' ) : __( 'Password', 'dsa' ) ); ?>"></p></td></tr>
 						</tbody></table>
 					<?php submit_button( __( 'Save Email Settings', 'dsa' ) ); ?>
 					</form>
+					<?php if ( ! empty( $pending_sender['code'] ) ) : ?>
+						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+							<input type="hidden" name="action" value="kiwe_verify_email_sender">
+							<?php wp_nonce_field( 'kiwe_verify_email_sender' ); ?>
+							<p><?php echo esc_html( sprintf( __( 'Verify %s to activate this sender.', 'dsa' ), $pending_sender['email']['from_email'] ) ); ?></p>
+							<label for="kiwe-email-sender-code"><?php esc_html_e( 'Verification code', 'dsa' ); ?></label>
+							<input id="kiwe-email-sender-code" type="text" name="code" autocomplete="one-time-code" maxlength="16" required>
+							<?php submit_button( __( 'Verify and activate', 'dsa' ), 'primary', 'submit', false ); ?>
+						</form>
+					<?php endif; ?>
 					<script>document.getElementById('dsa-email-provider')?.addEventListener('change',function(){const presets={google:{host:'smtp.gmail.com',port:'587',encryption:'tls'},hostinger:{host:'smtp.hostinger.com',port:'465',encryption:'ssl'},titan:{host:'smtp.titan.email',port:'465',encryption:'ssl'}};const preset=presets[this.value];if(!preset)return;document.getElementById('dsa-email-transport').value='smtp';document.getElementById('dsa-email-smtp-host').value=preset.host;document.getElementById('dsa-email-smtp-port').value=preset.port;document.getElementById('dsa-email-smtp-encryption').value=preset.encryption;});</script>
 				</section>
 			<?php else : ?>

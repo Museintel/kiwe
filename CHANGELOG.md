@@ -1,3 +1,7 @@
+## Unreleased
+
+- Keep managed mail active until the client’s SMTP address is verified in WordPress. Show sender verification in Design Context and expose status through MCP.
+
 ## 8.0.0-rc.519 (2026-11-28)
 
 - Use the Design Context business email for customer replies in WooCommerce.

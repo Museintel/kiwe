@@ -2,7 +2,6 @@
 
 namespace DSA\Communications;
 
-use DSA\Security\Secret_Store;
 use DSA\Settings;
 use DSA\Site\Site_Identity_Service;
 
@@ -94,17 +93,7 @@ final class Email_Service {
 			return;
 		}
 
-		$phpmailer->isSMTP();
-		$phpmailer->Host = sanitize_text_field( (string) $smtp['host'] );
-		$phpmailer->Port = max( 1, min( 65535, absint( $smtp['port'] ?? 587 ) ) );
-		$phpmailer->SMTPAuth = ! empty( $smtp['auth'] );
-		$encryption = sanitize_key( (string) ( $smtp['encryption'] ?? 'tls' ) );
-		$phpmailer->SMTPSecure = in_array( $encryption, [ 'tls', 'ssl' ], true ) ? $encryption : '';
-
-		if ( $phpmailer->SMTPAuth ) {
-			$phpmailer->Username = sanitize_text_field( (string) ( $smtp['username'] ?? '' ) );
-			$phpmailer->Password = Secret_Store::decrypt( (string) ( $smtp['password'] ?? '' ) );
-		}
+		Sender_Handoff_Service::apply_smtp_settings( $phpmailer, $smtp );
 	}
 
 	public function filter_from_email( string $email ): string {

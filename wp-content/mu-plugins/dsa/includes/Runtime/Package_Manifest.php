@@ -181,6 +181,7 @@ final class Package_Manifest {
 			'includes/Commerce/Checkout_Service.php',
 			'includes/Commerce/Abandoned_Cart_Service.php',
 			'includes/Communications/Email_Service.php',
+			'includes/Communications/Sender_Handoff_Service.php',
 			'includes/Communications/Channel_Service.php',
 			'includes/Security/Secret_Store.php',
 			'includes/Rest/Checkout_Controller.php',

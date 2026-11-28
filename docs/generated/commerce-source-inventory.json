@@ -633,1887 +633,1902 @@
     },
     {
       "source": "wp-content/mu-plugins/dsa/includes/Admin/Admin.php",
-      "sha256": "40d236e7b88548f9cf7dccb070efc30a206c851d40f2e99d689ca78dba2ee809",
+      "sha256": "c6a8ee7b0778b2e7ff3a169813b52f0b2e87f9e1a1275e070b3052ddfd1b1731",
       "symbols": [
         {
           "kind": "method",
           "name": "__construct",
-          "line": 86
+          "line": 87
         },
         {
           "kind": "method",
           "name": "register",
-          "line": 101
-        },
-        {
-          "kind": "hook",
-          "name": "admin_init",
           "line": 102
         },
         {
           "kind": "hook",
-          "name": "admin_menu",
+          "name": "admin_init",
           "line": 103
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_save_technical_settings",
+          "name": "admin_menu",
           "line": 104
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_refresh_saved_report",
+          "name": "admin_post_dsa_save_technical_settings",
           "line": 105
         },
         {
           "kind": "hook",
-          "name": "admin_init",
+          "name": "admin_post_dsa_refresh_saved_report",
           "line": 106
         },
         {
           "kind": "hook",
-          "name": "admin_menu",
+          "name": "admin_init",
           "line": 107
         },
         {
           "kind": "hook",
-          "name": "admin_bar_menu",
+          "name": "admin_menu",
           "line": 108
         },
         {
           "kind": "hook",
-          "name": "admin_enqueue_scripts",
+          "name": "admin_bar_menu",
           "line": 109
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_save_settings",
+          "name": "admin_enqueue_scripts",
           "line": 110
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_enable_phonekey",
+          "name": "admin_post_dsa_save_settings",
           "line": 111
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_export_profile",
+          "name": "admin_post_dsa_enable_phonekey",
           "line": 112
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_import_profile",
+          "name": "admin_post_dsa_export_profile",
           "line": 113
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_export_framework_profile",
+          "name": "admin_post_dsa_import_profile",
           "line": 114
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_import_framework_profile",
+          "name": "admin_post_dsa_export_framework_profile",
           "line": 115
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_import_design_context_enhancement",
+          "name": "admin_post_dsa_import_framework_profile",
           "line": 116
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_import_accessibility_palette",
+          "name": "admin_post_dsa_import_design_context_enhancement",
           "line": 117
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_export_theme",
+          "name": "admin_post_dsa_import_accessibility_palette",
           "line": 118
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_import_theme",
+          "name": "admin_post_dsa_export_theme",
           "line": 119
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_activate_theme",
+          "name": "admin_post_dsa_import_theme",
           "line": 120
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_delete_theme",
+          "name": "admin_post_dsa_activate_theme",
           "line": 121
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_linked_bulk_cross_sells",
+          "name": "admin_post_dsa_delete_theme",
           "line": 122
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_linked_clear_cross_sells",
+          "name": "admin_post_dsa_linked_bulk_cross_sells",
           "line": 123
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_linked_rerun_mapping",
+          "name": "admin_post_dsa_linked_clear_cross_sells",
           "line": 124
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_linked_delete_mapping",
+          "name": "admin_post_dsa_linked_rerun_mapping",
           "line": 125
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_linked_bulk_upsells",
+          "name": "admin_post_dsa_linked_delete_mapping",
           "line": 126
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_linked_sync_co_purchase",
+          "name": "admin_post_dsa_linked_bulk_upsells",
           "line": 127
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_store_analytics_purge",
+          "name": "admin_post_dsa_linked_sync_co_purchase",
           "line": 128
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_email_test",
+          "name": "admin_post_dsa_store_analytics_purge",
           "line": 129
         },
         {
           "kind": "hook",
-          "name": "admin_post_kiwe_save_email",
+          "name": "admin_post_dsa_email_test",
           "line": 130
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_abandoned_cart_reminder",
+          "name": "admin_post_kiwe_save_email",
           "line": 131
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_send_notification_campaign",
+          "name": "admin_post_kiwe_verify_email_sender",
           "line": 132
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_export_bricks_tokens",
+          "name": "admin_post_dsa_abandoned_cart_reminder",
           "line": 133
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_apply_bricks_tokens",
+          "name": "admin_post_dsa_send_notification_campaign",
           "line": 134
         },
         {
           "kind": "hook",
-          "name": "wp_ajax_kiwe_compiler_import",
+          "name": "admin_post_dsa_export_bricks_tokens",
           "line": 135
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_apply_bricks_dark_palette",
+          "name": "admin_post_dsa_apply_bricks_tokens",
           "line": 136
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_apply_bricks_native_dark_colors",
+          "name": "wp_ajax_kiwe_compiler_import",
           "line": 137
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_toggle_accessibility_preview",
+          "name": "admin_post_dsa_apply_bricks_dark_palette",
           "line": 138
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_clear_framework",
+          "name": "admin_post_dsa_apply_bricks_native_dark_colors",
           "line": 139
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_create_ai_access_key",
+          "name": "admin_post_dsa_toggle_accessibility_preview",
           "line": 140
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_revoke_ai_access_key",
+          "name": "admin_post_dsa_clear_framework",
           "line": 141
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_export_site_graph",
+          "name": "admin_post_dsa_create_ai_access_key",
           "line": 142
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_save_site_graph_settings",
+          "name": "admin_post_dsa_revoke_ai_access_key",
           "line": 143
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_export_site_graph_calibration",
+          "name": "admin_post_dsa_export_site_graph",
           "line": 144
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_create_site_graph_calibration_pair",
+          "name": "admin_post_dsa_save_site_graph_settings",
           "line": 145
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_create_sitegraph_client_package",
+          "name": "admin_post_dsa_export_site_graph_calibration",
           "line": 146
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_revoke_sitegraph_task_capsule",
+          "name": "admin_post_dsa_create_site_graph_calibration_pair",
           "line": 147
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_sitegraph_staging_seed_preflight",
+          "name": "admin_post_dsa_create_sitegraph_client_package",
           "line": 148
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_sitegraph_staging_seed_pull",
+          "name": "admin_post_dsa_revoke_sitegraph_task_capsule",
           "line": 149
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_sitegraph_staging_seed_import",
+          "name": "admin_post_dsa_sitegraph_staging_seed_preflight",
           "line": 150
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_sitegraph_staging_seed_rollback",
+          "name": "admin_post_dsa_sitegraph_staging_seed_pull",
           "line": 151
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_sitegraph_staging_seed_accept",
+          "name": "admin_post_dsa_sitegraph_staging_seed_import",
           "line": 152
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_validate_binding_plan",
+          "name": "admin_post_dsa_sitegraph_staging_seed_rollback",
           "line": 153
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_download_apply_plan",
+          "name": "admin_post_dsa_sitegraph_staging_seed_accept",
           "line": 154
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_stage_apply_plan",
+          "name": "admin_post_dsa_validate_binding_plan",
           "line": 155
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_prove_apply_stage",
+          "name": "admin_post_dsa_download_apply_plan",
           "line": 156
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_authorize_apply_stage",
+          "name": "admin_post_dsa_stage_apply_plan",
           "line": 157
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_gate_apply_stage",
+          "name": "admin_post_dsa_prove_apply_stage",
           "line": 158
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_preview_apply_execution",
+          "name": "admin_post_dsa_authorize_apply_stage",
           "line": 159
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_confirm_apply_execution",
+          "name": "admin_post_dsa_gate_apply_stage",
           "line": 160
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_revalidate_apply_sitegraph",
+          "name": "admin_post_dsa_preview_apply_execution",
           "line": 161
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_build_rollback_readiness",
+          "name": "admin_post_dsa_confirm_apply_execution",
           "line": 162
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_resolve_apply_target",
+          "name": "admin_post_dsa_revalidate_apply_sitegraph",
           "line": 163
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_capture_apply_rollback",
+          "name": "admin_post_dsa_build_rollback_readiness",
           "line": 164
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_inspect_rendered_target",
+          "name": "admin_post_dsa_resolve_apply_target",
           "line": 165
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_build_minimal_adapter_shell",
+          "name": "admin_post_dsa_capture_apply_rollback",
           "line": 166
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_approve_final_save",
+          "name": "admin_post_dsa_inspect_rendered_target",
           "line": 167
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_build_controlled_executor",
+          "name": "admin_post_dsa_build_minimal_adapter_shell",
           "line": 168
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_prepare_bricks_controlled_adapter",
+          "name": "admin_post_dsa_approve_final_save",
           "line": 169
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_build_post_apply_verification",
+          "name": "admin_post_dsa_build_controlled_executor",
           "line": 170
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_clear_search_cache",
+          "name": "admin_post_dsa_prepare_bricks_controlled_adapter",
           "line": 171
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_save_menu_settings",
+          "name": "admin_post_dsa_build_post_apply_verification",
           "line": 172
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_save_dock_settings",
+          "name": "admin_post_dsa_clear_search_cache",
           "line": 173
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_developer_clear_runtime",
+          "name": "admin_post_dsa_save_menu_settings",
           "line": 174
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_developer_begin_clean_conversion_test",
+          "name": "admin_post_dsa_save_dock_settings",
           "line": 175
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_developer_restore_clean_conversion_test",
+          "name": "admin_post_dsa_developer_clear_runtime",
           "line": 176
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_developer_cleanup_bricks_batches",
+          "name": "admin_post_dsa_developer_begin_clean_conversion_test",
           "line": 177
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_developer_reset_settings",
+          "name": "admin_post_dsa_developer_restore_clean_conversion_test",
           "line": 178
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_developer_safe_persistence_cleanup",
+          "name": "admin_post_dsa_developer_cleanup_bricks_batches",
           "line": 179
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_developer_drop_legacy_tables",
+          "name": "admin_post_dsa_developer_reset_settings",
           "line": 180
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_developer_remove_orphan_files",
+          "name": "admin_post_dsa_developer_safe_persistence_cleanup",
           "line": 181
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_save_update_settings",
+          "name": "admin_post_dsa_developer_drop_legacy_tables",
           "line": 182
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_check_updates",
+          "name": "admin_post_dsa_developer_remove_orphan_files",
           "line": 183
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_install_update",
+          "name": "admin_post_dsa_save_update_settings",
           "line": 184
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_database_purge_cache",
+          "name": "admin_post_dsa_check_updates",
           "line": 185
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_database_capture_test_snapshot",
+          "name": "admin_post_dsa_install_update",
           "line": 186
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_database_restore_test_snapshot",
+          "name": "admin_post_dsa_database_purge_cache",
           "line": 187
         },
         {
           "kind": "hook",
-          "name": "admin_post_dsa_database_discard_test_snapshot",
+          "name": "admin_post_dsa_database_capture_test_snapshot",
           "line": 188
         },
         {
           "kind": "hook",
-          "name": "wp_ajax_dsa_search_menu_targets",
+          "name": "admin_post_dsa_database_restore_test_snapshot",
           "line": 189
+        },
+        {
+          "kind": "hook",
+          "name": "admin_post_dsa_database_discard_test_snapshot",
+          "line": 190
+        },
+        {
+          "kind": "hook",
+          "name": "wp_ajax_dsa_search_menu_targets",
+          "line": 191
         },
         {
           "kind": "method",
           "name": "menu",
-          "line": 192
+          "line": 194
         },
         {
           "kind": "method",
           "name": "render_overview_page",
-          "line": 247
+          "line": 249
         },
         {
           "kind": "method",
           "name": "render_context_page",
-          "line": 262
+          "line": 264
         },
         {
           "kind": "method",
           "name": "render_build_page",
-          "line": 269
+          "line": 271
         },
         {
           "kind": "method",
           "name": "render_appshell_page",
-          "line": 276
+          "line": 278
         },
         {
           "kind": "method",
           "name": "render_commerce_page",
-          "line": 286
+          "line": 288
         },
         {
           "kind": "method",
           "name": "render_security_page",
-          "line": 294
+          "line": 296
         },
         {
           "kind": "method",
           "name": "render_system_page",
-          "line": 300
+          "line": 302
         },
         {
           "kind": "method",
           "name": "render_hub_page",
-          "line": 309
+          "line": 311
         },
         {
           "kind": "method",
           "name": "database_admin_bar",
-          "line": 329
+          "line": 331
         },
         {
           "kind": "method",
           "name": "redirect_legacy_tokens_page",
-          "line": 344
+          "line": 346
         },
         {
           "kind": "method",
           "name": "assets",
-          "line": 365
+          "line": 367
         },
         {
           "kind": "method",
           "name": "handle_linked_bulk_cross_sells",
-          "line": 384
+          "line": 386
         },
         {
           "kind": "method",
           "name": "handle_linked_clear_cross_sells",
-          "line": 399
+          "line": 401
         },
         {
           "kind": "method",
           "name": "handle_linked_rerun_mapping",
-          "line": 411
+          "line": 413
         },
         {
           "kind": "method",
           "name": "handle_linked_delete_mapping",
-          "line": 418
+          "line": 420
         },
         {
           "kind": "method",
           "name": "handle_linked_bulk_upsells",
-          "line": 425
+          "line": 427
         },
         {
           "kind": "method",
           "name": "handle_linked_sync_co_purchase",
-          "line": 439
+          "line": 441
         },
         {
           "kind": "method",
           "name": "handle_store_analytics_purge",
-          "line": 455
+          "line": 457
         },
         {
           "kind": "method",
           "name": "handle_email_test",
-          "line": 462
+          "line": 464
         },
         {
           "kind": "method",
           "name": "handle_email_settings",
-          "line": 483
+          "line": 485
+        },
+        {
+          "kind": "method",
+          "name": "handle_email_sender_verification",
+          "line": 513
+        },
+        {
+          "kind": "method",
+          "name": "redirect_email_handoff",
+          "line": 522
         },
         {
           "kind": "method",
           "name": "handle_abandoned_cart_reminder",
-          "line": 502
+          "line": 527
         },
         {
           "kind": "method",
           "name": "render_page",
-          "line": 520
+          "line": 545
         },
         {
           "kind": "method",
           "name": "save_settings",
-          "line": 1299
+          "line": 1324
         },
         {
           "kind": "metadata",
           "name": "_dsa_redirect",
-          "line": 1347
-        },
-        {
-          "kind": "method",
-          "name": "handle_save_update_settings",
-          "line": 1362
-        },
-        {
-          "kind": "method",
-          "name": "handle_check_updates",
           "line": 1372
         },
         {
           "kind": "method",
+          "name": "handle_save_update_settings",
+          "line": 1387
+        },
+        {
+          "kind": "method",
+          "name": "handle_check_updates",
+          "line": 1397
+        },
+        {
+          "kind": "method",
           "name": "handle_install_update",
-          "line": 1395
+          "line": 1420
         },
         {
           "kind": "method",
           "name": "handle_developer_clear_runtime",
-          "line": 1418
+          "line": 1443
         },
         {
           "kind": "method",
           "name": "handle_developer_begin_clean_conversion_test",
-          "line": 1439
+          "line": 1464
         },
         {
           "kind": "method",
           "name": "handle_developer_restore_clean_conversion_test",
-          "line": 1471
+          "line": 1496
         },
         {
           "kind": "method",
           "name": "handle_developer_cleanup_bricks_batches",
-          "line": 1497
+          "line": 1522
         },
         {
           "kind": "method",
           "name": "handle_developer_reset_settings",
-          "line": 1530
+          "line": 1555
         },
         {
           "kind": "method",
           "name": "handle_developer_safe_persistence_cleanup",
-          "line": 1550
-        },
-        {
-          "kind": "method",
-          "name": "handle_developer_drop_legacy_tables",
           "line": 1575
         },
         {
           "kind": "method",
+          "name": "handle_developer_drop_legacy_tables",
+          "line": 1600
+        },
+        {
+          "kind": "method",
           "name": "handle_developer_remove_orphan_files",
-          "line": 1603
+          "line": 1628
         },
         {
           "kind": "method",
           "name": "handle_database_purge_cache",
-          "line": 1631
+          "line": 1656
         },
         {
           "kind": "method",
           "name": "handle_database_capture_test_snapshot",
-          "line": 1667
+          "line": 1692
         },
         {
           "kind": "method",
           "name": "handle_database_restore_test_snapshot",
-          "line": 1686
-        },
-        {
-          "kind": "method",
-          "name": "handle_database_discard_test_snapshot",
           "line": 1711
         },
         {
           "kind": "method",
+          "name": "handle_database_discard_test_snapshot",
+          "line": 1736
+        },
+        {
+          "kind": "method",
           "name": "export_profile",
-          "line": 1726
+          "line": 1751
         },
         {
           "kind": "method",
           "name": "export_theme",
-          "line": 1756
+          "line": 1781
         },
         {
           "kind": "method",
           "name": "import_theme",
-          "line": 1782
+          "line": 1807
         },
         {
           "kind": "method",
           "name": "activate_theme",
-          "line": 1824
+          "line": 1849
         },
         {
           "kind": "method",
           "name": "delete_theme",
-          "line": 1843
+          "line": 1868
         },
         {
           "kind": "method",
           "name": "export_bricks_tokens",
-          "line": 1862
+          "line": 1887
         },
         {
           "kind": "method",
           "name": "export_framework_profile",
-          "line": 1894
+          "line": 1919
         },
         {
           "kind": "method",
           "name": "import_framework_profile",
-          "line": 1926
+          "line": 1951
         },
         {
           "kind": "method",
           "name": "import_design_context_enhancement",
-          "line": 1973
+          "line": 1998
         },
         {
           "kind": "method",
           "name": "import_accessibility_palette",
-          "line": 2004
+          "line": 2029
         },
         {
           "kind": "method",
           "name": "create_ai_access_key",
-          "line": 2062
+          "line": 2087
         },
         {
           "kind": "method",
           "name": "revoke_ai_access_key",
-          "line": 2106
+          "line": 2131
         },
         {
           "kind": "method",
           "name": "export_site_graph",
-          "line": 2128
+          "line": 2153
         },
         {
           "kind": "method",
           "name": "save_site_graph_settings",
-          "line": 2168
+          "line": 2193
         },
         {
           "kind": "method",
           "name": "sitegraph_staging_seed_preflight",
-          "line": 2183
-        },
-        {
-          "kind": "method",
-          "name": "sitegraph_staging_seed_pull",
           "line": 2208
         },
         {
           "kind": "method",
+          "name": "sitegraph_staging_seed_pull",
+          "line": 2233
+        },
+        {
+          "kind": "method",
           "name": "sitegraph_staging_seed_import",
-          "line": 2232
-        },
-        {
-          "kind": "method",
-          "name": "sitegraph_staging_seed_rollback",
-          "line": 2245
-        },
-        {
-          "kind": "method",
-          "name": "sitegraph_staging_seed_accept",
           "line": 2257
         },
         {
           "kind": "method",
+          "name": "sitegraph_staging_seed_rollback",
+          "line": 2270
+        },
+        {
+          "kind": "method",
+          "name": "sitegraph_staging_seed_accept",
+          "line": 2282
+        },
+        {
+          "kind": "method",
           "name": "redirect_staging_seed_error",
-          "line": 2269
+          "line": 2294
         },
         {
           "kind": "method",
           "name": "export_site_graph_calibration",
-          "line": 2276
+          "line": 2301
         },
         {
           "kind": "method",
           "name": "create_site_graph_calibration_pair",
-          "line": 2298
+          "line": 2323
         },
         {
           "kind": "method",
           "name": "create_sitegraph_client_package",
-          "line": 2316
+          "line": 2341
         },
         {
           "kind": "method",
           "name": "revoke_sitegraph_task_capsule",
-          "line": 2404
+          "line": 2429
         },
         {
           "kind": "method",
           "name": "validate_binding_plan",
-          "line": 2416
+          "line": 2441
         },
         {
           "kind": "method",
           "name": "download_apply_plan",
-          "line": 2481
+          "line": 2506
         },
         {
           "kind": "method",
           "name": "stage_apply_plan",
-          "line": 2540
+          "line": 2565
         },
         {
           "kind": "method",
           "name": "prove_apply_stage",
-          "line": 2611
+          "line": 2636
         },
         {
           "kind": "method",
           "name": "authorize_apply_stage",
-          "line": 2657
+          "line": 2682
         },
         {
           "kind": "method",
           "name": "gate_apply_stage",
-          "line": 2717
+          "line": 2742
         },
         {
           "kind": "method",
           "name": "preview_apply_execution",
-          "line": 2777
+          "line": 2802
         },
         {
           "kind": "method",
           "name": "confirm_apply_execution",
-          "line": 2837
+          "line": 2862
         },
         {
           "kind": "method",
           "name": "revalidate_apply_sitegraph",
-          "line": 2907
+          "line": 2932
         },
         {
           "kind": "method",
           "name": "build_rollback_readiness",
-          "line": 2970
+          "line": 2995
         },
         {
           "kind": "method",
           "name": "resolve_apply_target",
-          "line": 3031
+          "line": 3056
         },
         {
           "kind": "method",
           "name": "capture_apply_rollback",
-          "line": 3102
+          "line": 3127
         },
         {
           "kind": "method",
           "name": "inspect_rendered_target",
-          "line": 3163
+          "line": 3188
         },
         {
           "kind": "method",
           "name": "build_minimal_adapter_shell",
-          "line": 3224
+          "line": 3249
         },
         {
           "kind": "method",
           "name": "approve_final_save",
-          "line": 3285
+          "line": 3310
         },
         {
           "kind": "method",
           "name": "build_controlled_executor",
-          "line": 3347
+          "line": 3372
         },
         {
           "kind": "method",
           "name": "prepare_bricks_controlled_adapter",
-          "line": 3408
+          "line": 3433
         },
         {
           "kind": "method",
           "name": "build_post_apply_verification",
-          "line": 3469
+          "line": 3494
         },
         {
           "kind": "method",
           "name": "apply_bricks_tokens",
-          "line": 3530
+          "line": 3555
         },
         {
           "kind": "method",
           "name": "apply_bricks_dark_palette",
-          "line": 3551
+          "line": 3576
         },
         {
           "kind": "method",
           "name": "apply_bricks_native_dark_colors",
-          "line": 3586
+          "line": 3611
         },
         {
           "kind": "method",
           "name": "toggle_accessibility_preview",
-          "line": 3653
+          "line": 3678
         },
         {
           "kind": "method",
           "name": "clear_framework",
-          "line": 3671
+          "line": 3696
         },
         {
           "kind": "method",
           "name": "is_kiwe_managed_bricks_variable",
-          "line": 3854
+          "line": 3879
         },
         {
           "kind": "method",
           "name": "is_kiwe_managed_bricks_variable_category",
-          "line": 3930
+          "line": 3955
         },
         {
           "kind": "method",
           "name": "is_kiwe_managed_bricks_palette",
-          "line": 3942
+          "line": 3967
         },
         {
           "kind": "method",
           "name": "is_kiwe_managed_bricks_theme_style",
-          "line": 3951
+          "line": 3976
         },
         {
           "kind": "method",
           "name": "is_kiwe_managed_bricks_class",
-          "line": 3966
+          "line": 3991
         },
         {
           "kind": "method",
           "name": "is_kiwe_managed_bricks_class_category",
-          "line": 3979
+          "line": 4004
         },
         {
           "kind": "method",
           "name": "normalize_bricks_variable_name",
-          "line": 3992
+          "line": 4017
         },
         {
           "kind": "method",
           "name": "legacy_kiwe_bricks_variable_category_keys",
-          "line": 3999
+          "line": 4024
         },
         {
           "kind": "method",
           "name": "import_profile",
-          "line": 4023
+          "line": 4048
         },
         {
           "kind": "method",
           "name": "search_menu_targets",
-          "line": 4075
+          "line": 4100
         },
         {
           "kind": "method",
           "name": "render_auth_page",
-          "line": 4091
+          "line": 4116
         },
         {
           "kind": "method",
           "name": "enable_phonekey",
-          "line": 4117
+          "line": 4142
         },
         {
           "kind": "method",
           "name": "render_app_page",
-          "line": 4128
+          "line": 4153
         },
         {
           "kind": "metadata",
           "name": "_dsa_redirect",
-          "line": 4166
+          "line": 4191
         },
         {
           "kind": "method",
           "name": "render_app_permission_settings",
-          "line": 4262
+          "line": 4287
         },
         {
           "kind": "metadata",
           "name": "_dsa_redirect",
-          "line": 4269
+          "line": 4294
         },
         {
           "kind": "method",
           "name": "render_games_page",
-          "line": 4305
+          "line": 4330
         },
         {
           "kind": "metadata",
           "name": "_dsa_redirect",
-          "line": 4315
+          "line": 4340
         },
         {
           "kind": "method",
           "name": "render_links_page",
-          "line": 4355
+          "line": 4380
         },
         {
           "kind": "metadata",
           "name": "_dsa_redirect",
-          "line": 4365
+          "line": 4390
         },
         {
           "kind": "method",
           "name": "render_haptic_page",
-          "line": 4382
+          "line": 4407
         },
         {
           "kind": "metadata",
           "name": "_dsa_redirect",
-          "line": 4394
+          "line": 4419
         },
         {
           "kind": "method",
           "name": "universal_tokens",
-          "line": 4428
+          "line": 4453
         },
         {
           "kind": "method",
           "name": "bricks_theme_style_options",
-          "line": 4433
+          "line": 4458
         },
         {
           "kind": "method",
           "name": "render_framework_page",
-          "line": 4443
+          "line": 4468
         },
         {
           "kind": "metadata",
           "name": "_dsa_redirect",
-          "line": 4633
+          "line": 4658
         },
         {
           "kind": "method",
           "name": "render_site_graph_page",
-          "line": 4693
+          "line": 4718
         },
         {
           "kind": "method",
           "name": "render_ai_page",
-          "line": 4698
+          "line": 4723
         },
         {
           "kind": "method",
           "name": "render_ai_companion_settings",
-          "line": 4704
+          "line": 4729
         },
         {
           "kind": "metadata",
           "name": "_dsa_redirect",
-          "line": 4750
+          "line": 4775
         },
         {
           "kind": "method",
           "name": "render_internal_ai_advisor",
-          "line": 4962
+          "line": 4987
         },
         {
           "kind": "method",
           "name": "render_binding_plan_report",
-          "line": 5129
+          "line": 5154
         },
         {
           "kind": "method",
           "name": "render_apply_plan_preview",
-          "line": 5179
+          "line": 5204
         },
         {
           "kind": "method",
           "name": "render_trusted_apply_stages",
-          "line": 5294
+          "line": 5319
         },
         {
           "kind": "method",
           "name": "render_trusted_adapter_proof_details",
-          "line": 5622
+          "line": 5647
         },
         {
           "kind": "method",
           "name": "render_guarded_apply_authorization_details",
-          "line": 5663
+          "line": 5688
         },
         {
           "kind": "method",
           "name": "render_pre_execution_gate_details",
-          "line": 5705
+          "line": 5730
         },
         {
           "kind": "method",
           "name": "render_trusted_execution_preview_details",
-          "line": 5756
+          "line": 5781
         },
         {
           "kind": "method",
           "name": "render_final_apply_confirmation_details",
-          "line": 5835
+          "line": 5860
         },
         {
           "kind": "method",
           "name": "render_fresh_sitegraph_revalidation_details",
-          "line": 5883
+          "line": 5908
         },
         {
           "kind": "method",
           "name": "render_rollback_readiness_details",
-          "line": 5948
+          "line": 5973
         },
         {
           "kind": "method",
           "name": "render_target_resolution_details",
-          "line": 5992
+          "line": 6017
         },
         {
           "kind": "method",
           "name": "render_rollback_capture_details",
-          "line": 6027
+          "line": 6052
         },
         {
           "kind": "method",
           "name": "render_rendered_target_inspection_details",
-          "line": 6077
+          "line": 6102
         },
         {
           "kind": "method",
           "name": "render_minimal_adapter_shell_details",
-          "line": 6147
+          "line": 6172
         },
         {
           "kind": "method",
           "name": "render_final_save_approval_details",
-          "line": 6219
+          "line": 6244
         },
         {
           "kind": "method",
           "name": "render_controlled_executor_details",
-          "line": 6290
+          "line": 6315
         },
         {
           "kind": "method",
           "name": "render_bricks_controlled_adapter_details",
-          "line": 6353
+          "line": 6378
         },
         {
           "kind": "method",
           "name": "render_post_apply_verification_details",
-          "line": 6431
+          "line": 6456
         },
         {
           "kind": "method",
           "name": "render_app_tabs",
-          "line": 6518
+          "line": 6543
         },
         {
           "kind": "method",
           "name": "handle_notification_campaign",
-          "line": 6536
+          "line": 6561
         },
         {
           "kind": "method",
           "name": "render_app_audience",
-          "line": 6550
+          "line": 6575
         },
         {
           "kind": "method",
           "name": "render_app_developer_reference",
-          "line": 6624
+          "line": 6649
         },
         {
           "kind": "method",
           "name": "render_attributes_page",
-          "line": 6698
+          "line": 6723
         },
         {
           "kind": "method",
           "name": "render_package_proof_fragment",
-          "line": 6708
+          "line": 6733
         },
         {
           "kind": "method",
           "name": "render_database_page",
-          "line": 6751
+          "line": 6776
         },
         {
           "kind": "method",
           "name": "render_persistence_maintenance_panel",
-          "line": 6890
+          "line": 6915
         },
         {
           "kind": "method",
           "name": "render_developer_page",
-          "line": 6924
+          "line": 6949
         },
         {
           "kind": "metadata",
           "name": "_dsa_redirect",
-          "line": 7179
+          "line": 7204
         },
         {
           "kind": "method",
           "name": "render_dock_page",
-          "line": 7224
+          "line": 7249
         },
         {
           "kind": "method",
           "name": "render_theme_page",
-          "line": 7326
+          "line": 7351
         },
         {
           "kind": "metadata",
           "name": "_dsa_redirect",
-          "line": 7415
+          "line": 7440
         },
         {
           "kind": "method",
           "name": "save_dock_settings",
-          "line": 7625
+          "line": 7650
         },
         {
           "kind": "method",
           "name": "render_search_page",
-          "line": 7637
+          "line": 7662
         },
         {
           "kind": "metadata",
           "name": "_dsa_redirect",
-          "line": 7649
+          "line": 7674
         },
         {
           "kind": "method",
           "name": "render_menu_page",
-          "line": 7676
+          "line": 7701
         },
         {
           "kind": "method",
           "name": "save_menu_settings",
-          "line": 7745
+          "line": 7770
         },
         {
           "kind": "method",
           "name": "clear_search_cache",
-          "line": 7758
+          "line": 7783
         },
         {
           "kind": "method",
           "name": "render_secure_page",
-          "line": 7772
+          "line": 7797
         },
         {
           "kind": "metadata",
           "name": "_dsa_redirect",
-          "line": 7809
+          "line": 7834
         },
         {
           "kind": "method",
           "name": "render_email_page",
-          "line": 7902
+          "line": 7927
         },
         {
           "kind": "method",
           "name": "render_abandoned_cart_page",
-          "line": 7952
+          "line": 8010
         },
         {
           "kind": "metadata",
           "name": "_dsa_redirect",
-          "line": 7986
-        },
-        {
-          "kind": "form-field",
-          "name": "abandoned_cart[manual_reminders_enabled]",
-          "line": 7988
-        },
-        {
-          "kind": "form-field",
-          "name": "abandoned_cart[automatic_whatsapp_enabled]",
-          "line": 7988
-        },
-        {
-          "kind": "form-field",
-          "name": "abandoned_cart[automatic_email_enabled]",
-          "line": 7988
-        },
-        {
-          "kind": "form-field",
-          "name": "abandoned_cart[inactivity_minutes]",
-          "line": 7989
-        },
-        {
-          "kind": "form-field",
-          "name": "abandoned_cart[heartbeat_minutes]",
-          "line": 7989
-        },
-        {
-          "kind": "form-field",
-          "name": "abandoned_cart[cooldown_hours]",
-          "line": 7989
-        },
-        {
-          "kind": "form-field",
-          "name": "abandoned_cart[max_reminders]",
-          "line": 7989
-        },
-        {
-          "kind": "form-field",
-          "name": "abandoned_cart[automation_batch_limit]",
-          "line": 7989
-        },
-        {
-          "kind": "form-field",
-          "name": "abandoned_cart[email_subject]",
-          "line": 7990
-        },
-        {
-          "kind": "form-field",
-          "name": "abandoned_cart[email_message]",
-          "line": 7990
-        },
-        {
-          "kind": "form-field",
-          "name": "abandoned_cart[channels][<?php echo esc_attr( $channel ); ?>][enabled]",
-          "line": 7991
-        },
-        {
-          "kind": "form-field",
-          "name": "abandoned_cart[channels][<?php echo esc_attr( $channel ); ?>][webhook_url]",
-          "line": 7991
-        },
-        {
-          "kind": "form-field",
-          "name": "abandoned_cart[channels][<?php echo esc_attr( $channel ); ?>][api_token]",
-          "line": 7991
-        },
-        {
-          "kind": "form-field",
-          "name": "abandoned_cart[channels][<?php echo esc_attr( $channel ); ?>][sender]",
-          "line": 7991
-        },
-        {
-          "kind": "form-field",
-          "name": "abandoned_cart[<?php echo esc_attr( $channel ); ?>_message]",
-          "line": 7991
-        },
-        {
-          "kind": "method",
-          "name": "render_woocommerce_page",
-          "line": 8000
-        },
-        {
-          "kind": "metadata",
-          "name": "_dsa_redirect",
-          "line": 8025
-        },
-        {
-          "kind": "form-field",
-          "name": "commerce[cart_surface_enabled]",
-          "line": 8034
-        },
-        {
-          "kind": "form-field",
-          "name": "commerce[cart_quantity_controls]",
           "line": 8044
         },
         {
           "kind": "form-field",
+          "name": "abandoned_cart[manual_reminders_enabled]",
+          "line": 8046
+        },
+        {
+          "kind": "form-field",
+          "name": "abandoned_cart[automatic_whatsapp_enabled]",
+          "line": 8046
+        },
+        {
+          "kind": "form-field",
+          "name": "abandoned_cart[automatic_email_enabled]",
+          "line": 8046
+        },
+        {
+          "kind": "form-field",
+          "name": "abandoned_cart[inactivity_minutes]",
+          "line": 8047
+        },
+        {
+          "kind": "form-field",
+          "name": "abandoned_cart[heartbeat_minutes]",
+          "line": 8047
+        },
+        {
+          "kind": "form-field",
+          "name": "abandoned_cart[cooldown_hours]",
+          "line": 8047
+        },
+        {
+          "kind": "form-field",
+          "name": "abandoned_cart[max_reminders]",
+          "line": 8047
+        },
+        {
+          "kind": "form-field",
+          "name": "abandoned_cart[automation_batch_limit]",
+          "line": 8047
+        },
+        {
+          "kind": "form-field",
+          "name": "abandoned_cart[email_subject]",
+          "line": 8048
+        },
+        {
+          "kind": "form-field",
+          "name": "abandoned_cart[email_message]",
+          "line": 8048
+        },
+        {
+          "kind": "form-field",
+          "name": "abandoned_cart[channels][<?php echo esc_attr( $channel ); ?>][enabled]",
+          "line": 8049
+        },
+        {
+          "kind": "form-field",
+          "name": "abandoned_cart[channels][<?php echo esc_attr( $channel ); ?>][webhook_url]",
+          "line": 8049
+        },
+        {
+          "kind": "form-field",
+          "name": "abandoned_cart[channels][<?php echo esc_attr( $channel ); ?>][api_token]",
+          "line": 8049
+        },
+        {
+          "kind": "form-field",
+          "name": "abandoned_cart[channels][<?php echo esc_attr( $channel ); ?>][sender]",
+          "line": 8049
+        },
+        {
+          "kind": "form-field",
+          "name": "abandoned_cart[<?php echo esc_attr( $channel ); ?>_message]",
+          "line": 8049
+        },
+        {
+          "kind": "method",
+          "name": "render_woocommerce_page",
+          "line": 8058
+        },
+        {
+          "kind": "metadata",
+          "name": "_dsa_redirect",
+          "line": 8083
+        },
+        {
+          "kind": "form-field",
+          "name": "commerce[cart_surface_enabled]",
+          "line": 8092
+        },
+        {
+          "kind": "form-field",
+          "name": "commerce[cart_quantity_controls]",
+          "line": 8102
+        },
+        {
+          "kind": "form-field",
           "name": "commerce[cart_badges_enabled]",
-          "line": 8053
-        },
-        {
-          "kind": "form-field",
-          "name": "commerce[stock_badge_alert_threshold]",
-          "line": 8063
-        },
-        {
-          "kind": "form-field",
-          "name": "commerce[stock_badge_urgent_threshold]",
-          "line": 8067
-        },
-        {
-          "kind": "form-field",
-          "name": "commerce[stock_badge_alert_text]",
-          "line": 8071
-        },
-        {
-          "kind": "form-field",
-          "name": "commerce[stock_badge_urgent_text]",
-          "line": 8075
-        },
-        {
-          "kind": "form-field",
-          "name": "commerce[cross_sells_enabled]",
-          "line": 8084
-        },
-        {
-          "kind": "form-field",
-          "name": "commerce[linked_products_enabled]",
-          "line": 8093
-        },
-        {
-          "kind": "form-field",
-          "name": "commerce[commerce_recommendations_enabled]",
-          "line": 8094
-        },
-        {
-          "kind": "form-field",
-          "name": "commerce[cross_sells_product_panel_enabled]",
-          "line": 8095
-        },
-        {
-          "kind": "form-field",
-          "name": "commerce[fbt_title]",
-          "line": 8104
-        },
-        {
-          "kind": "form-field",
-          "name": "commerce[fbt_max_products]",
-          "line": 8108
-        },
-        {
-          "kind": "form-field",
-          "name": "commerce[fbt_show_out_of_stock]",
           "line": 8111
         },
         {
           "kind": "form-field",
-          "name": "commerce[add_to_cart_mode]",
-          "line": 8122
+          "name": "commerce[stock_badge_alert_threshold]",
+          "line": 8121
         },
         {
           "kind": "form-field",
-          "name": "commerce[first_cart_confetti_enabled]",
+          "name": "commerce[stock_badge_urgent_threshold]",
+          "line": 8125
+        },
+        {
+          "kind": "form-field",
+          "name": "commerce[stock_badge_alert_text]",
           "line": 8129
         },
         {
           "kind": "form-field",
-          "name": "commerce[co_purchase_daily_sync_enabled]",
-          "line": 8137
+          "name": "commerce[stock_badge_urgent_text]",
+          "line": 8133
         },
         {
           "kind": "form-field",
-          "name": "commerce[co_purchase_daily_sync_depth]",
+          "name": "commerce[cross_sells_enabled]",
           "line": 8142
         },
         {
           "kind": "form-field",
-          "name": "commerce[co_purchase_daily_sync_mode]",
-          "line": 8146
+          "name": "commerce[linked_products_enabled]",
+          "line": 8151
         },
         {
           "kind": "form-field",
-          "name": "commerce[bestseller_enabled]",
-          "line": 8164
+          "name": "commerce[commerce_recommendations_enabled]",
+          "line": 8152
         },
         {
           "kind": "form-field",
-          "name": "commerce[bestseller_limit]",
+          "name": "commerce[cross_sells_product_panel_enabled]",
+          "line": 8153
+        },
+        {
+          "kind": "form-field",
+          "name": "commerce[fbt_title]",
+          "line": 8162
+        },
+        {
+          "kind": "form-field",
+          "name": "commerce[fbt_max_products]",
+          "line": 8166
+        },
+        {
+          "kind": "form-field",
+          "name": "commerce[fbt_show_out_of_stock]",
           "line": 8169
         },
         {
           "kind": "form-field",
-          "name": "commerce[bestseller_parent_label]",
-          "line": 8173
-        },
-        {
-          "kind": "form-field",
-          "name": "commerce[bestseller_parent_slug]",
-          "line": 8177
-        },
-        {
-          "kind": "form-field",
-          "name": "commerce[bestseller_sync_on_order]",
+          "name": "commerce[add_to_cart_mode]",
           "line": 8180
         },
         {
           "kind": "form-field",
+          "name": "commerce[first_cart_confetti_enabled]",
+          "line": 8187
+        },
+        {
+          "kind": "form-field",
+          "name": "commerce[co_purchase_daily_sync_enabled]",
+          "line": 8195
+        },
+        {
+          "kind": "form-field",
+          "name": "commerce[co_purchase_daily_sync_depth]",
+          "line": 8200
+        },
+        {
+          "kind": "form-field",
+          "name": "commerce[co_purchase_daily_sync_mode]",
+          "line": 8204
+        },
+        {
+          "kind": "form-field",
+          "name": "commerce[bestseller_enabled]",
+          "line": 8222
+        },
+        {
+          "kind": "form-field",
+          "name": "commerce[bestseller_limit]",
+          "line": 8227
+        },
+        {
+          "kind": "form-field",
+          "name": "commerce[bestseller_parent_label]",
+          "line": 8231
+        },
+        {
+          "kind": "form-field",
+          "name": "commerce[bestseller_parent_slug]",
+          "line": 8235
+        },
+        {
+          "kind": "form-field",
+          "name": "commerce[bestseller_sync_on_order]",
+          "line": 8238
+        },
+        {
+          "kind": "form-field",
           "name": "commerce[cod_gate][enabled]",
-          "line": 8197
+          "line": 8255
         },
         {
           "kind": "form-field",
           "name": "commerce[cod_gate][strikes_to_block]",
-          "line": 8202
+          "line": 8260
         },
         {
           "kind": "form-field",
           "name": "commerce[cod_gate][trusted_skip_after_completed]",
-          "line": 8206
+          "line": 8264
         },
         {
           "kind": "form-field",
           "name": "commerce[cod_gate][regain]",
-          "line": 8210
+          "line": 8268
         },
         {
           "kind": "form-field",
           "name": "commerce[cod_gate][block_message]",
-          "line": 8217
+          "line": 8275
         },
         {
           "kind": "form-field",
           "name": "commerce[cod_gate][allow_unverified_on_failure]",
-          "line": 8220
+          "line": 8278
         },
         {
           "kind": "method",
           "name": "render_store_analytics_page",
-          "line": 8246
+          "line": 8304
         },
         {
           "kind": "method",
           "name": "render_store_manager_notice",
-          "line": 8323
+          "line": 8381
         },
         {
           "kind": "method",
           "name": "render_store_manager_tabs",
-          "line": 8343
+          "line": 8401
         },
         {
           "kind": "method",
           "name": "render_store_tab_funnel",
-          "line": 8359
+          "line": 8417
         },
         {
           "kind": "method",
           "name": "render_store_tab_search",
-          "line": 8413
+          "line": 8471
         },
         {
           "kind": "method",
           "name": "refresh_saved_report",
-          "line": 8432
+          "line": 8490
         },
         {
           "kind": "method",
           "name": "render_store_tab_saved",
-          "line": 8441
+          "line": 8499
         },
         {
           "kind": "method",
           "name": "render_app_adoption",
-          "line": 8508
+          "line": 8566
         },
         {
           "kind": "method",
           "name": "render_store_tab_assign",
-          "line": 8623
+          "line": 8681
         },
         {
           "kind": "method",
           "name": "render_store_tab_clear",
-          "line": 8651
+          "line": 8709
         },
         {
           "kind": "method",
           "name": "render_store_tab_memory",
-          "line": 8666
+          "line": 8724
         },
         {
           "kind": "method",
           "name": "render_store_tab_bulk_upsells",
-          "line": 8692
+          "line": 8750
         },
         {
           "kind": "method",
           "name": "render_store_tab_current_upsells",
-          "line": 8719
+          "line": 8777
         },
         {
           "kind": "method",
           "name": "render_store_tab_co_purchase",
-          "line": 8744
+          "line": 8802
         },
         {
           "kind": "method",
           "name": "render_store_tab_cart_events",
-          "line": 8780
+          "line": 8838
         },
         {
           "kind": "method",
           "name": "render_store_tab_bestseller",
-          "line": 8842
+          "line": 8900
         },
         {
           "kind": "method",
           "name": "render_store_source_fields",
-          "line": 8855
+          "line": 8913
         },
         {
           "kind": "method",
           "name": "render_store_category_checks",
-          "line": 8868
+          "line": 8926
         },
         {
           "kind": "method",
           "name": "render_bricks_page",
-          "line": 8885
+          "line": 8943
         },
         {
           "kind": "method",
           "name": "render_simple_admin_tabs",
-          "line": 8916
-        },
-        {
-          "kind": "method",
-          "name": "assert_store_action",
-          "line": 8932
-        },
-        {
-          "kind": "method",
-          "name": "redirect_store_manager",
-          "line": 8941
-        },
-        {
-          "kind": "method",
-          "name": "clear_runtime_cache_records",
-          "line": 8954
-        },
-        {
-          "kind": "method",
-          "name": "auth_capability",
           "line": 8974
         },
         {
           "kind": "method",
+          "name": "assert_store_action",
+          "line": 8990
+        },
+        {
+          "kind": "method",
+          "name": "redirect_store_manager",
+          "line": 8999
+        },
+        {
+          "kind": "method",
+          "name": "clear_runtime_cache_records",
+          "line": 9012
+        },
+        {
+          "kind": "method",
+          "name": "auth_capability",
+          "line": 9032
+        },
+        {
+          "kind": "method",
           "name": "secure_tabs",
-          "line": 8978
+          "line": 9036
         },
         {
           "kind": "method",
           "name": "render_secure_tab",
-          "line": 8997
+          "line": 9055
         },
         {
           "kind": "method",
           "name": "profile_payload",
-          "line": 9006
+          "line": 9064
         },
         {
           "kind": "method",
           "name": "sanitize_profile_settings",
-          "line": 9051
+          "line": 9109
         },
         {
           "kind": "method",
           "name": "framework_profile_payload",
-          "line": 9161
+          "line": 9219
         },
         {
           "kind": "method",
           "name": "framework_profile_tokens_input",
-          "line": 9181
+          "line": 9239
         },
         {
           "kind": "method",
           "name": "redirect_profile_error",
-          "line": 9195
+          "line": 9253
         },
         {
           "kind": "method",
           "name": "redirect_framework_profile_error",
-          "line": 9200
+          "line": 9258
         },
         {
           "kind": "method",
           "name": "redirect_theme_error",
-          "line": 9205
+          "line": 9263
         },
         {
           "kind": "method",
           "name": "framework_profile_error_message",
-          "line": 9210
+          "line": 9268
         },
         {
           "kind": "method",
           "name": "theme_error_message",
-          "line": 9236
+          "line": 9294
         },
         {
           "kind": "method",
           "name": "apply_theme_record_to_settings",
-          "line": 9252
+          "line": 9310
         },
         {
           "kind": "method",
           "name": "redirect_binding_plan_error",
-          "line": 9284
+          "line": 9342
         },
         {
           "kind": "method",
           "name": "binding_plan_error_message",
-          "line": 9289
+          "line": 9347
         },
         {
           "kind": "method",
           "name": "framework_binding_report",
-          "line": 9301
+          "line": 9359
         },
         {
           "kind": "method",
           "name": "profile_error_message",
-          "line": 9317
+          "line": 9375
         },
         {
           "kind": "method",
           "name": "sanitize_style_settings",
-          "line": 9330
+          "line": 9388
         },
         {
           "kind": "method",
           "name": "sanitize_visual_effects",
-          "line": 9334
+          "line": 9392
         },
         {
           "kind": "method",
           "name": "sanitize_diagnostics_settings",
-          "line": 9374
+          "line": 9432
         },
         {
           "kind": "method",
           "name": "sanitize_dock_settings",
-          "line": 9405
+          "line": 9463
         },
         {
           "kind": "method",
           "name": "sanitize_menu_settings",
-          "line": 9409
+          "line": 9467
         },
         {
           "kind": "method",
           "name": "sanitize_menu_locations",
-          "line": 9413
+          "line": 9471
         },
         {
           "kind": "method",
           "name": "sanitize_heading_levels",
-          "line": 9417
+          "line": 9475
         },
         {
           "kind": "method",
           "name": "sanitize_haptic_settings",
-          "line": 9421
+          "line": 9479
         },
         {
           "kind": "method",
           "name": "sanitize_search_settings",
-          "line": 9448
+          "line": 9506
         },
         {
           "kind": "method",
           "name": "dock_module_labels",
-          "line": 9501
+          "line": 9559
         },
         {
           "kind": "method",
           "name": "dock_custom_item_labels",
-          "line": 9515
+          "line": 9573
         },
         {
           "kind": "method",
           "name": "dock_custom_items_for_admin",
-          "line": 9519
+          "line": 9577
         },
         {
           "kind": "method",
           "name": "sanitize_dock_custom_items",
-          "line": 9523
+          "line": 9581
         },
         {
           "kind": "method",
           "name": "sanitize_dsa_theme",
-          "line": 9527
+          "line": 9585
         },
         {
           "kind": "method",
           "name": "sanitize_token_settings",
-          "line": 9531
+          "line": 9589
         },
         {
           "kind": "method",
           "name": "sanitize_theme_screen_settings",
-          "line": 9547
+          "line": 9605
         },
         {
           "kind": "method",
           "name": "sanitize_games_settings",
-          "line": 9555
+          "line": 9613
         },
         {
           "kind": "method",
           "name": "sanitize_schema_geo_settings",
-          "line": 9596
+          "line": 9654
         },
         {
           "kind": "method",
           "name": "sanitize_metrics_settings",
-          "line": 9600
+          "line": 9658
         },
         {
           "kind": "method",
           "name": "sanitize_permissions_settings",
-          "line": 9604
+          "line": 9662
         },
         {
           "kind": "method",
           "name": "sanitize_protected_flow_settings",
-          "line": 9608
+          "line": 9666
         },
         {
           "kind": "method",
           "name": "sanitize_secure_settings",
-          "line": 9620
+          "line": 9678
         },
         {
           "kind": "method",
           "name": "sanitize_ai_settings",
-          "line": 9624
+          "line": 9682
         },
         {
           "kind": "method",
           "name": "save_securetrack_ai_settings",
-          "line": 9680
+          "line": 9738
         },
         {
           "kind": "method",
           "name": "sanitize_cidr_lines",
-          "line": 9740
+          "line": 9798
         },
         {
           "kind": "method",
           "name": "sanitize_email_settings",
-          "line": 9759
+          "line": 9817
         },
         {
           "kind": "method",
           "name": "sanitize_abandoned_cart_settings",
-          "line": 9809
+          "line": 9867
         },
         {
           "kind": "method",
           "name": "sanitize_commerce_settings",
-          "line": 9860
-        },
-        {
-          "kind": "method",
-          "name": "sanitize_cod_gate_settings",
-          "line": 9904
-        },
-        {
-          "kind": "method",
-          "name": "sanitize_bricks_settings",
           "line": 9918
         },
         {
           "kind": "method",
+          "name": "sanitize_cod_gate_settings",
+          "line": 9962
+        },
+        {
+          "kind": "method",
+          "name": "sanitize_bricks_settings",
+          "line": 9976
+        },
+        {
+          "kind": "method",
           "name": "sanitize_link_hub_settings",
-          "line": 9923
+          "line": 9981
         },
         {
           "kind": "method",
           "name": "sanitize_app_settings",
-          "line": 9953
+          "line": 10011
         },
         {
           "kind": "method",
           "name": "social_link_labels",
-          "line": 9957
+          "line": 10015
         },
         {
           "kind": "method",
           "name": "sanitize_menu_items",
-          "line": 9968
+          "line": 10026
         },
         {
           "kind": "method",
           "name": "sanitize_transition_messages",
-          "line": 9972
+          "line": 10030
         },
         {
           "kind": "method",
           "name": "menu_items_for_admin",
-          "line": 10007
+          "line": 10065
         },
         {
           "kind": "method",
           "name": "nav_menu_options",
-          "line": 10031
+          "line": 10089
         },
         {
           "kind": "method",
           "name": "transition_messages_for_admin",
-          "line": 10046
+          "line": 10104
         },
         {
           "kind": "method",
           "name": "menu_targets",
-          "line": 10059
+          "line": 10117
         }
       ]
     },

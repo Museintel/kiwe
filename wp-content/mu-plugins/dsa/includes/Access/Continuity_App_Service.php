@@ -96,6 +96,9 @@ final class Continuity_App_Service {
 		$profile = ( new Profile() )->current($area!=='services'); $values = [];
 		foreach ( $schemas[ $area ]['fields'] as $field ) $values[ $field['path'] ] = $this->value( $profile, $field['path'] );
 		$out = [ 'area'=>$area, 'title'=>$schemas[ $area ]['title'], 'fields'=>$schemas[ $area ]['fields'], 'values'=>$values, 'expected'=>hash( 'sha256', wp_json_encode( $profile ) ), 'commerce'=>( new Profile() )->commerce_available(), 'canUpload'=>current_user_can( 'upload_files' ) ];
+		if ( 'contact' === $area && ! empty( $values['contact.email'] ) && \DSA\Communications\Email_Service::can_manage() ) {
+			$out['emailSetupUrl'] = admin_url( 'admin.php?page=kiwe-email' );
+		}
 		// The existing card renderer follows the saved profile; hiding a card never clears its value.
 		$out['fields'] = array_values( array_filter( $out['fields'], static function ( array $field ) use ( $values ): bool {
 			$when = $field['hideWhen'] ?? null;

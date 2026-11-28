@@ -7,6 +7,11 @@ namespace DSA {
 		public function defaults(): array { return $this->all(); }
 		public function update( array $values ): void { $GLOBALS['email'] = $values['email']; }
 		public function update_selected( array $values ): void { $this->update( $values ); }
+		public function compare_and_update_selected( array $expected, array $values ): bool {
+			if ( $expected !== $this->all() ) return false;
+			$this->update( $values );
+			return true;
+		}
 	}
 }
 
@@ -19,6 +24,7 @@ namespace DSA\Site {
 namespace {
 	use DSA\Communications\Email_Service;
 	use DSA\Communications\Managed_Email_Transport as Managed;
+	use DSA\Communications\Sender_Handoff_Service as Handoff;
 
 	define( 'ABSPATH', __DIR__ );
 	define( 'DSA_OPTION_SETTINGS', 'native_settings' );
@@ -36,7 +42,20 @@ namespace {
 	class WP_Error { public function __construct( $code, private string $message ) {} public function get_error_message(): string { return $this->message; } }
 	function __( $value, $domain = '' ) { return $value; }
 	function is_wp_error( $value ) { return $value instanceof WP_Error; }
-	function get_option( $key, $fallback = null ) { return 'active_plugins' === $key ? $GLOBALS['plugins'] : []; }
+	function get_option( $key, $fallback = null ) {
+		return match ( $key ) {
+			'active_plugins' => $GLOBALS['plugins'],
+			DSA_OPTION_SETTINGS => [ 'email'=>$GLOBALS['email'] ],
+			default => $fallback,
+		};
+	}
+	function get_transient( $key ) { return $GLOBALS['transients'][$key] ?? false; }
+	function delete_transient( $key ) { unset( $GLOBALS['transients'][$key] ); }
+	function get_current_user_id() { return $GLOBALS['actor'] ?? 1; }
+	function wp_salt( $scheme ) { return 'fixture-salt'; }
+	function wp_cache_delete( ...$args ) {}
+	function wp_cache_get( ...$args ) { return false; }
+	function admin_url( $path ) { return 'https://example.invalid/wp-admin/' . $path; }
 	function update_option( $key, $value ) { $GLOBALS['failure'] = $value; }
 	function delete_option( $key ) {}
 	function get_current_blog_id() { return 1; }
@@ -66,6 +85,7 @@ namespace {
 	require dirname( $core ) . '/PhoneKey/PhoneKey_Bridge.php';
 	require $core . 'Managed_Email_Transport.php';
 	require $core . 'Email_Service.php';
+	require $core . 'Sender_Handoff_Service.php';
 	$service = new Email_Service( new \DSA\Settings() );
 
 	$plugins = [ 'wp-mail-smtp/wp_mail_smtp.php' ];
@@ -124,5 +144,26 @@ namespace {
 	proof( ! Email_Service::can_manage(), 'Notification-only staff cannot change the sender.' );
 	$caps[] = 'kiwe_manage_team';
 	proof( Email_Service::can_manage(), 'A client Administrator can configure the sender.' );
-	echo "20 managed email assertions passed. HTTP transport simulated.\n";
+	$email = ['enabled'=>true,'transport'=>'managed','from_email'=>$sender];
+	$businessContact = 'mail@example.invalid';
+	$code = 'aabbccdd12345678';
+	$fingerprint = static fn (array $value) => hash_hmac('sha256', serialize($value), wp_salt('auth'));
+	$candidate = ['enabled'=>true,'transport'=>'smtp','from_email'=>$businessContact,'verified_handoff'=>true,'smtp'=>['password'=>'ciphertext']];
+	$transients['dsa_pending_email_sender'] = ['user'=>1,'code'=>$fingerprint([$code]),'expected'=>$fingerprint($email),'email'=>$candidate];
+	$settings = new \DSA\Settings();
+	$projection = Handoff::status();
+	proof( $projection['pendingEmail'] === $businessContact && !str_contains(wp_json_encode($projection), 'ciphertext'), 'The MCP status omits SMTP secrets.' );
+	$actor = 2;
+	proof( Handoff::confirm($settings,$code) === 'expired' && Handoff::status()['pendingEmail'] === '', 'A different acting user cannot see or confirm the pending sender.' );
+	$actor = 1;
+	proof( Handoff::confirm($settings,'0000000000000000') === 'invalid-code' && $email['transport'] === 'managed', 'A wrong code keeps the managed sender.' );
+	$businessContact = 'changed@example.invalid';
+	proof( Handoff::confirm($settings,$code) === 'expired' && $email['transport'] === 'managed', 'A changed contact rejects the prior sender request.' );
+	$businessContact = $candidate['from_email'];
+	$email['from_name'] = 'Changed';
+	proof( Handoff::confirm($settings,$code) === 'changed' && $email['transport'] === 'managed', 'A stale request cannot overwrite an email settings edit.' );
+	unset($email['from_name']);
+	proof( Handoff::confirm($settings,$code) === 'verified' && $email === $candidate && Handoff::required($email), 'The verified SMTP settings become active.' );
+	proof( Handoff::confirm($settings,$code) === 'expired', 'A verification code is single-use.' );
+	echo "27 managed email and sender handoff assertions passed. HTTP transport simulated.\n";
 }
