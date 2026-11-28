@@ -1,9 +1,9 @@
 {
   "schema": "kiwe.authoring-kit.v1",
   "contractVersion": "9.12",
-  "releaseId": "9.12-9ecc11da6e79",
+  "releaseId": "9.12-dce9ca48dae2",
   "canonicalStart": "https://start.kiwelaunch.com/start.md",
-  "pinnedStart": "https://start.kiwelaunch.com/v/9.12-9ecc11da6e79/start.md",
+  "pinnedStart": "https://start.kiwelaunch.com/v/9.12-dce9ca48dae2/start.md",
   "firstPrompt": "PROMPT.txt",
   "sharedContext": "contracts/authoring-delivery.md",
   "files": [
@@ -170,12 +170,12 @@
     {
       "path": "README.md",
       "bytes": 1428,
-      "sha256": "40658c7be53f80211c5023c2269a9fc92bdff8dc818d0e211227555518dc2c73"
+      "sha256": "60506c75ef32ea3e8aaf6031c95a662fc32e8fccbbffb96bec198c71d239841a"
     },
     {
       "path": "reference/index.json",
       "bytes": 15545,
-      "sha256": "3a7e07f42bf6643df796beb6df994f6b8810a613f7221454d586f09dcafe2708"
+      "sha256": "e1d045800c4994932c1d4e4e936be39f28d094df7eb23179c9414f06d4691939"
     },
     {
       "path": "reference/source/docs/BRICKS-ICON-LIBRARY.md",
@@ -220,7 +220,7 @@
     {
       "path": "reference/source/packages/seam-contracts/generated/kiwe-token-catalog.json",
       "bytes": 14317,
-      "sha256": "8e0a48f41a770022e21d1e5cc4b80d3a8799e9d380c4b9bbbb4a1dfca0ec97fd"
+      "sha256": "893838aca6b29524d88ae15211628184046aef364d3605e8a16634e225b314fe"
     },
     {
       "path": "reference/source/packages/seam-contracts/schemas/kiwe.appsite-package.v1.schema.json",
@@ -404,6 +404,6 @@
     }
   ],
   "archive": "https://start.kiwelaunch.com/start-authoring-kit.zip",
-  "archiveBytes": 243258,
-  "archiveSha256": "51976fe5784b647d2602e8bbb7a5a4dceb4b1d7d3c39d667eab8c986ceda7269"
+  "archiveBytes": 243260,
+  "archiveSha256": "fe54a2cc99ab8eb210aea6804345a12c4fc2b4b1a398940a22b1b3c8fbd23fa1"
 }
