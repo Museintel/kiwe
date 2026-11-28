@@ -281,7 +281,10 @@ test('Start provisions the default sender and opens client pairing only with exp
   assert.equal(verified.structuredContent.approvalUrl, null);
   const route = '/projects/' + projectId + '/key-pair';
   const page = await f.request('/projects/' + projectId, { headers: { Cookie: session } });
-  assert.match(await page.text(), /Use your own WhatsApp number/);
+  const senderPage = await page.text();
+  assert.match(senderPage, /Use your own WhatsApp number/);
+  assert.match(senderPage, /Verify your email sender in WordPress/);
+  assert.equal((await project()).site.emailSettingsUrl, origin + '/wp-admin/admin.php?page=kiwe-email');
   const choice = { revision: target.revision, phone: '+12025550103' };
   assert.equal((await f.form(route, choice, { cookie: session })).status, 400);
   assert.equal(paired, false);

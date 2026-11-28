@@ -265,3 +265,7 @@ The runnable service uses `npm start` and the following environment variables.
 Route `/login/`, `/projects` and the MCP resource metadata path to the service. Serve the versioned Start guide through its existing static routes. Use a protected persistent directory for the database and a SQLite-consistent backup, including pending writes. The static public login status page is retained in `public/start-login` for deployment before the OIDC route is active.
 
 [Start ownership decision](../../docs/decisions/2026-11-23-start-purchased-projects.md)
+
+## Client sender handoff
+
+For a verified paid website, Start links to the site's private Kiwe Email screen. The `kiwe_start_project` MCP result returns the same `site.emailSettingsUrl`. On a managed site, continue using the default sender until the WordPress mailbox challenge is confirmed. For WhatsApp, either start pairing from the project page or call `kiwe_start_pair_whatsapp` with consent. Key verifies the client number, then switches that site's WhatsApp sender. No SMTP credentials are sent to Start or MCP.

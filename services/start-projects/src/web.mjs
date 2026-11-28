@@ -171,13 +171,13 @@ function keyStep(project, available, managedKey) {
   const messages = {
     awaiting_approval: 'Approve the website in Key to choose its account.',
     sender_ready: project.key?.siteAuthenticated
-      ? 'WhatsApp is connected to this WordPress site.'
+      ? (managedKey ? (project.key.sender === 'dedicated' ? 'Your WhatsApp sender is active.' : 'The Kiwe WhatsApp sender is active.') : 'WhatsApp is connected to this WordPress site.')
       : 'The Key sender is ready. Open Key for the one-time WordPress setup code.',
     sender_offline: managedKey ? 'The WhatsApp sender is temporarily offline.' : 'Open Key to reconnect the WhatsApp sender.',
     inactive: 'This Key website or account is inactive.',
   };
   const status = project.key ? `<p class="status">${escape(messages[project.key.state])}</p>` : '';
-  const pairing = project.key?.pairingPending ? '<p>The client number is waiting for a WhatsApp scan.</p>' : '';
+  const pairing = project.key?.pairingPending ? '<p>The client number is waiting for a WhatsApp scan in Key. Your current sender stays active during verification.</p>' : '';
   const label = project.key ? 'Check Key connection' : 'Connect Key';
   const manage = !managedKey && project.key?.manageUrl && project.key.state !== 'awaiting_approval'
     ? `<p><a href="${escape(project.key.manageUrl)}">Open Key</a></p>` : '';
@@ -279,7 +279,7 @@ ${selection}
 ${alert}${status}${domainForm}${siteSetupStep(project)}
 ${project.site ? '' : hostingStep(project, managed)}${domainSetupStep(project, verifyDomainKey)}${connect}${moving ? '' : keyStep(project, keyEnabled, managedKey)}
 ${clientAccessPanel(project, clientAccess, invitation)}
-${project.site && !moving ? `<p>${designContextButton(project.site)} <a class="button" href="/projects/${project.id}/pages">Pages &amp; Templates</a></p>` : ''}
+${project.site && !moving ? `<p>${designContextButton(project.site)} <a class="button" href="/projects/${project.id}/pages">Pages &amp; Templates</a></p>${purchased ? `<p><a href="${escape(project.site.emailSettingsUrl)}">Verify your email sender in WordPress</a></p>` : ''}` : ''}
 ${!moving && project.key?.siteAuthenticated && project.key.state !== 'inactive' ? `<p><a class="button" href="/projects/${project.id}/homepage">Homepage draft</a></p>` : ''}`, true);
 }
 

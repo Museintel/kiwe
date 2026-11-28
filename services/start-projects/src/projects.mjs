@@ -91,7 +91,7 @@ export const agencySpaceOutput = z.strictObject({
   }).nullable(),
 });
 const connectedSite = z.strictObject({
-  url: z.url(), coreVersion: z.string(), wordpressVersion: z.string(), verifiedAt: z.string(), designContextUrl: z.url(),
+  url: z.url(), coreVersion: z.string(), wordpressVersion: z.string(), verifiedAt: z.string(), designContextUrl: z.url(), emailSettingsUrl: z.url(),
 });
 const managedSite = z.strictObject({
   status: z.enum(['queued', 'provisioning', 'ready', 'needs_attention']), url: z.url().nullable(),
@@ -216,6 +216,7 @@ function view(row, launchWebsite, time) {
     url: row.site_url, coreVersion: row.core_version, wordpressVersion: row.wordpress_version,
     verifiedAt: moved ? new Date(row.move_verified_at).toISOString() : row.verified_at,
     designContextUrl: new URL('/wp-admin/admin.php?page=kiwe-design-context', row.site_url).href,
+    emailSettingsUrl: new URL('/wp-admin/admin.php?page=kiwe-email', row.site_url).href,
   } : null;
   const hosted = row.managed_status ? {
     status: row.managed_status, url: row.managed_status === 'ready' ? 'https://' + row.setup_domain : null,
