@@ -13,7 +13,11 @@ final class Managed_Email_Transport {
 		$status = PhoneKey_Bridge::managed_email();
 		$from = $status['fromEmail'] ?? '';
 		if ( ! is_string( $from ) || ! is_email( $from ) || ! str_ends_with( strtolower( $from ), '@kiwelaunch.com' ) ) return [];
-		return [ 'from_email'=>strtolower( $from ), 'managed_campaigns'=>true === ( $status['campaigns'] ?? false ) ];
+		return [
+			'from_email' => strtolower( $from ),
+			'managed_campaigns' => true === ( $status['campaigns'] ?? false ),
+			'managed_replies' => true === ( $status['replyTo'] ?? false ),
+		];
 	}
 
 	public static function enroll_default(): void {
@@ -37,7 +41,7 @@ final class Managed_Email_Transport {
 	}
 
 	/** Forward the campaign unsubscribe headers when the enrolled transport supports them. */
-	public static function message( array $mail, bool $campaigns ): ?array {
+	public static function message( array $mail, bool $campaigns, bool $replies = false ): ?array {
 		$to = $mail['to'] ?? [];
 		$to = is_array( $to ) ? array_values( $to ) : [ $to ];
 		$subject = $mail['subject'] ?? null;
@@ -48,6 +52,7 @@ final class Managed_Email_Transport {
 		$type = null;
 		$unsubscribe = null;
 		$one_click = false;
+		$reply_to = null;
 		$headers = $mail['headers'] ?? [];
 		$headers = is_array( $headers ) ? $headers : preg_split( '/\r?\n/', (string) $headers );
 		foreach ( array_filter( $headers ) as $header ) {
@@ -59,6 +64,10 @@ final class Managed_Email_Transport {
 				$unsubscribe = $match[1];
 			} elseif ( $campaigns && ! $one_click && preg_match( '/\AList-Unsubscribe-Post:[ \t]*List-Unsubscribe=One-Click\z/i', $header ) ) {
 				$one_click = true;
+			} elseif ( $replies && null === $reply_to && preg_match( '/\AReply-To:[ \t]*([^<>]*)\z/i', $header, $match ) && is_email( trim( $match[1] ) ) ) {
+				$reply_to = [ 'email'=>trim( $match[1] ), 'name'=>'' ];
+			} elseif ( $replies && null === $reply_to && preg_match( '/\AReply-To:[ \t]*([^<>]{0,120})<([^<>]+)>\z/i', $header, $match ) && is_email( trim( $match[2] ) ) ) {
+				$reply_to = [ 'email'=>trim( $match[2] ), 'name'=>sanitize_text_field( trim( $match[1], " \t\"" ) ) ];
 			} else {
 				return null;
 			}
@@ -66,6 +75,7 @@ final class Managed_Email_Transport {
 		if ( $one_click !== ( null !== $unsubscribe ) ) return null;
 		$message = [ 'to'=>$to[0], 'subject'=>$subject, ( $type ?? 'text' )=>$body ];
 		if ( null !== $unsubscribe ) $message['unsubscribe'] = $unsubscribe;
+		if ( null !== $reply_to ) $message['replyTo'] = $reply_to;
 		return $message;
 	}
 

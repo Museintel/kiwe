@@ -10,6 +10,12 @@ namespace DSA {
 	}
 }
 
+namespace DSA\Site {
+	final class Site_Identity_Service {
+		public static function store_email(): string { return $GLOBALS['businessContact']; }
+	}
+}
+
 namespace {
 	use DSA\Communications\Email_Service;
 	use DSA\Communications\Managed_Email_Transport as Managed;
@@ -24,6 +30,9 @@ namespace {
 	$status = 200;
 	$sender = 'fixture@kiwelaunch.com';
 	$campaigns = false;
+	$replies = false;
+	$businessContact = 'business@example.invalid';
+	class WC_Email { public function __construct( private bool $customer ) {} public function is_customer_email(): bool { return $this->customer; } }
 	class WP_Error { public function __construct( $code, private string $message ) {} public function get_error_message(): string { return $this->message; } }
 	function __( $value, $domain = '' ) { return $value; }
 	function is_wp_error( $value ) { return $value instanceof WP_Error; }
@@ -42,7 +51,7 @@ namespace {
 	function wp_safe_remote_post( $url, $args ) {
 		$GLOBALS['calls'][] = [ $url, $args ];
 		return [ 'status'=>$GLOBALS['status'], 'body'=>json_encode( [
-			'ok'=>true, 'fromEmail'=>$GLOBALS['sender'], 'campaigns'=>$GLOBALS['campaigns'],
+			'ok'=>true, 'fromEmail'=>$GLOBALS['sender'], 'campaigns'=>$GLOBALS['campaigns'], 'replyTo'=>$GLOBALS['replies'],
 		] ) ];
 	}
 	function wp_remote_retrieve_response_code( $response ) { return $response['status']; }
@@ -85,6 +94,7 @@ namespace {
 	proof( null === $service->send_managed( null, $campaign ) && $before === count( $calls ), 'A provider without header support leaves the campaign to native mail.' );
 	$email = [ 'enabled'=>false, 'transport'=>'wordpress', 'from_email'=>'', 'smtp'=>[ 'host'=>'' ] ];
 	$campaigns = true;
+	$replies = true;
 	$status = 200;
 	Managed::enroll_default();
 	proof( ! empty( $email['managed_campaigns'] ), 'Enroll campaign mail only after Key confirms support.' );
@@ -95,6 +105,16 @@ namespace {
 	$before = count( $calls );
 	proof( null === $service->send_managed( null, $payload + [ 'headers'=>[ 'List-Unsubscribe: <' . $unsubscribe . '>' ] ] )
 		&& $before === count( $calls ), 'A partial unsubscribe header pair stays with native mail.' );
+	$header = 'Reply-To: Business <' . $businessContact . '>';
+	proof( true === $service->send_managed( null, $payload + [ 'headers'=>[ $header ] ] ), 'Forward a single ordinary reply address through SMTP.' );
+	$sent = json_decode( end( $calls )[1]['body'], true );
+	proof( [ 'email'=>$businessContact, 'name'=>'Business' ] === $sent['replyTo'], 'Keep the business reply address separate from the verified sender.' );
+	proof( null === Managed::message( $payload + [ 'headers'=>[ "Reply-To: support@example.invalid\r\nBcc: hidden@example.invalid" ] ], true, true ), 'Reject folded envelope header injection.' );
+	proof( $service->woo_customer_reply_enabled( false, new WC_Email( true ) )
+		&& $businessContact === $service->woo_customer_reply_address( 'old@example.invalid', new WC_Email( true ) ), 'Use the current Design Context email for Woo customer replies.' );
+	proof( 'native@example.invalid' === $service->woo_customer_reply_address( 'native@example.invalid', new WC_Email( false ) ), 'Keep staff order reply routing.' );
+	$businessContact = '';
+	proof( ! $service->woo_customer_reply_enabled( false, new WC_Email( true ) ), 'An unconfigured contact does not override Woo settings.' );
 	$status = 429;
 	proof( false === $service->send_managed( null, $payload ) && ! empty( $GLOBALS['failure']['message'] ), 'A failed provider call cannot claim delivery.' );
 	$email = [ 'enabled'=>true, 'transport'=>'wordpress', 'sender_choice'=>true, 'from_email'=>'', 'smtp'=>[ 'host'=>'' ] ];
@@ -104,5 +124,5 @@ namespace {
 	proof( ! Email_Service::can_manage(), 'Notification-only staff cannot change the sender.' );
 	$caps[] = 'kiwe_manage_team';
 	proof( Email_Service::can_manage(), 'A client Administrator can configure the sender.' );
-	echo "14 managed email assertions passed. HTTP transport simulated.\n";
+	echo "20 managed email assertions passed. HTTP transport simulated.\n";
 }

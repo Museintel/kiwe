@@ -1,3 +1,8 @@
+## 8.0.0-rc.519 (2026-11-28)
+
+- Use the Design Context business email for customer replies in WooCommerce.
+- Forward ordinary Reply-To headers through compatible managed SMTP gateways.
+
 ## 8.0.0-rc.518 (2026-11-28)
 
 - Add **Apps → Email** for site administrators, with sender settings and delivery diagnostics.
