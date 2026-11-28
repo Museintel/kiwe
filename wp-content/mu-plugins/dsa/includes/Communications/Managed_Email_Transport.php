@@ -3,32 +3,14 @@
 namespace DSA\Communications;
 
 use DSA\Settings;
+use DSA\PhoneKey\PhoneKey_Bridge;
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 /** Uses the enrolled website's Key credential. Mailbox access stays on Key. */
 final class Managed_Email_Transport {
-	private static function request( string $path, array $payload ): ?array {
-		if ( ! function_exists( 'pk_website_setup_is_default' ) ) return null;
-		$settings = pk_settings();
-		$origin = untrailingslashit( home_url() );
-		if ( ! str_starts_with( $origin, 'https://' ) || ! pk_website_setup_is_default( $settings ) ) return null;
-		$body = wp_json_encode( [ 'origin' => $origin, ...$payload ] );
-		if ( ! is_string( $body ) || strlen( $body ) > 132000 ) return null;
-		$headers = pk_gateway_signed_headers( $settings, $body );
-		if ( ! $headers ) return null;
-		$headers['Origin'] = $origin;
-		$url = substr( pk_default_whatsapp_gateway_url(), 0, -strlen( '/v1/otp' ) ) . $path;
-		$response = wp_safe_remote_post( $url, [
-			'timeout'=>'/v1/email' === $path ? 12 : 5, 'redirection'=>0, 'limit_response_size'=>4096, 'headers'=>$headers, 'body'=>$body,
-		] );
-		if ( is_wp_error( $response ) || ! in_array( wp_remote_retrieve_response_code( $response ), [ 200, 202 ], true ) ) return null;
-		$decoded = json_decode( wp_remote_retrieve_body( $response ), true );
-		return is_array( $decoded ) && true === ( $decoded['ok'] ?? false ) ? $decoded : null;
-	}
-
 	public static function status(): array {
-		$status = self::request( '/v1/email-status', [] );
+		$status = PhoneKey_Bridge::managed_email();
 		$from = $status['fromEmail'] ?? '';
 		if ( ! is_string( $from ) || ! is_email( $from ) || ! str_ends_with( strtolower( $from ), '@kiwelaunch.com' ) ) return [];
 		return [ 'from_email'=>strtolower( $from ), 'managed_campaigns'=>true === ( $status['campaigns'] ?? false ) ];
@@ -88,6 +70,6 @@ final class Managed_Email_Transport {
 	}
 
 	public static function send( array $message ): bool {
-		return null !== self::request( '/v1/email', [ ...$message, 'requestId'=>wp_generate_password( 32, false, false ) ] );
+		return null !== PhoneKey_Bridge::managed_email( [ ...$message, 'requestId'=>wp_generate_password( 32, false, false ) ] );
 	}
 }

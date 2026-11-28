@@ -1089,16 +1089,16 @@
       "sha256": "2103d6aadabd5d934dab58e0ed3018b9454675d771e0990bb77467386a459a22"
     },
     "includes/Access/WordPress_Role_Access_Service.php": {
-      "bytes": 64231,
-      "sha256": "af83563f8826309fa0975e2377405af9aea55d15845491a6e805ecb46546bb66"
+      "bytes": 64294,
+      "sha256": "dfdeb3b41ec0f530b3f9a9b984f6234707e941975695328742f847b8cdd89f2e"
     },
     "includes/Access/Workspace_Activity_Service.php": {
       "bytes": 18552,
       "sha256": "4b1fb0512aae43570c466fb795ebb549aefb1baf3875c6cc52993b4e16c4d4e8"
     },
     "includes/Access/Workspace_Admin_Service.php": {
-      "bytes": 39327,
-      "sha256": "f59a76de5d712519d4df2fd63cdae60d7ef9d4225e31b19aac3f9ad22128853e"
+      "bytes": 39387,
+      "sha256": "a77958426e2938a679b0973895f594c96c27fd4c9939448864ba42bac1f4014b"
     },
     "includes/Access/Workspace_Chrome_Service.php": {
       "bytes": 5398,
@@ -1709,8 +1709,8 @@
       "sha256": "e05ec61adfac360356cbbc81ac6077c6136e358d5b14aa2f8994096e0b78991a"
     },
     "includes/Communications/Managed_Email_Transport.php": {
-      "bytes": 4745,
-      "sha256": "fe1d1863c4ac3e0ff58c7584011b303772b0812c273ab90c8be7d7e1a3444617"
+      "bytes": 3622,
+      "sha256": "6aae09a8c9290a2cf5b0e538a6b9a7aa8b9c2ae722acca77f3ab0bd4c9845b71"
     },
     "includes/Design/Seam_Token_Service.php": {
       "bytes": 70382,
@@ -2165,8 +2165,8 @@
       "sha256": "3c76332c4ea213b8169c579b9ea4f28438ffc92514c4c9013ee3052c593db813"
     },
     "includes/PhoneKey/PhoneKey_Bridge.php": {
-      "bytes": 25268,
-      "sha256": "f0dd236bf957171e663965cabaa0c18ed7fa1471e153de651286f97b096038bc"
+      "bytes": 26595,
+      "sha256": "56bab7421de1f71277066d12bfd7661ba28c2fc0aaa799869c8a2014a9c447e6"
     },
     "includes/PhoneKey/PhoneKey_Core_Loader.php": {
       "bytes": 464,

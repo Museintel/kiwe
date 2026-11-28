@@ -54,6 +54,7 @@ namespace {
 	function current_user_can( $cap ) { return in_array( $cap, $GLOBALS['caps'], true ); }
 	function proof( bool $ok, string $label ): void { if ( ! $ok ) throw new RuntimeException( $label ); }
 	$core = dirname( __DIR__, 2 ) . '/wp-content/mu-plugins/dsa/includes/Communications/';
+	require dirname( $core ) . '/PhoneKey/PhoneKey_Bridge.php';
 	require $core . 'Managed_Email_Transport.php';
 	require $core . 'Email_Service.php';
 	$service = new Email_Service( new \DSA\Settings() );

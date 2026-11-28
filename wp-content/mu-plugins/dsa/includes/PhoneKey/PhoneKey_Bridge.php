@@ -53,6 +53,28 @@ final class PhoneKey_Bridge {
 
 	/** Private settings adapter; the tested engine keeps validation, roles and encryption. */
 	public static function admin_settings(): array { return function_exists( 'pk_settings' ) ? (array) \pk_settings() : []; }
+
+	/** Use the site's existing Key signature with the fixed managed email endpoints. */
+	public static function managed_email( ?array $message = null ): ?array {
+		if ( ! function_exists( 'pk_website_setup_is_default' ) ) return null;
+		$settings = self::admin_settings();
+		$origin = untrailingslashit( home_url() );
+		if ( ! str_starts_with( $origin, 'https://' ) || ! pk_website_setup_is_default( $settings ) ) return null;
+		$body = wp_json_encode( array_replace( $message ?? [], [ 'origin'=>$origin ] ) );
+		if ( ! is_string( $body ) || strlen( $body ) > 132000 ) return null;
+		$headers = pk_gateway_signed_headers( $settings, $body );
+		if ( ! $headers ) return null;
+		$headers['Origin'] = $origin;
+		$path = null === $message ? '/v1/email-status' : '/v1/email';
+		$url = substr( pk_default_whatsapp_gateway_url(), 0, -strlen( '/v1/otp' ) ) . $path;
+		$response = wp_safe_remote_post( $url, [
+			'timeout'=>null === $message ? 5 : 12, 'redirection'=>0, 'limit_response_size'=>4096, 'headers'=>$headers, 'body'=>$body,
+		] );
+		if ( is_wp_error( $response ) || ! in_array( wp_remote_retrieve_response_code( $response ), [ 200, 202 ], true ) ) return null;
+		$decoded = json_decode( wp_remote_retrieve_body( $response ), true );
+		return is_array( $decoded ) && true === ( $decoded['ok'] ?? false ) ? $decoded : null;
+	}
+
 	public static function signup_roles(): array {
 		$out = [];
 		foreach ( (array) ( wp_roles()->roles ?? [] ) as $id=>$role ) if ( function_exists( 'pk_role_is_high_privilege_role' ) && ! \pk_role_is_high_privilege_role( $id ) ) $out[$id] = translate_user_role( $role['name'] );
