@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 /** Uses the enrolled website's Key credential. Mailbox access stays on Key. */
 final class Managed_Email_Transport {
+	private const MAX_PDF_BYTES = 512 * 1024;
 	public static function status(): array {
 		$status = PhoneKey_Bridge::managed_email();
 		$from = $status['fromEmail'] ?? '';
@@ -17,6 +18,7 @@ final class Managed_Email_Transport {
 			'from_email' => strtolower( $from ),
 			'managed_campaigns' => true === ( $status['campaigns'] ?? false ),
 			'managed_replies' => true === ( $status['replyTo'] ?? false ),
+			'managed_attachments' => true === ( $status['pdfAttachment'] ?? false ),
 		];
 	}
 
@@ -41,12 +43,12 @@ final class Managed_Email_Transport {
 	}
 
 	/** Forward the campaign unsubscribe headers when the enrolled transport supports them. */
-	public static function message( array $mail, bool $campaigns, bool $replies = false ): ?array {
+	public static function message( array $mail, bool $campaigns, bool $replies = false, bool $attachments = false ): ?array {
 		$to = $mail['to'] ?? [];
 		$to = is_array( $to ) ? array_values( $to ) : [ $to ];
 		$subject = $mail['subject'] ?? null;
 		$body = $mail['message'] ?? null;
-		if ( count( $to ) !== 1 || ! is_string( $to[0] ) || ! is_email( $to[0] ) || ! empty( $mail['attachments'] )
+		if ( count( $to ) !== 1 || ! is_string( $to[0] ) || ! is_email( $to[0] )
 			|| ! empty( $mail['embeds'] ) || ! is_string( $subject ) || '' === $subject || strlen( $subject ) > 240
 			|| preg_match( '/[\r\n]/', $subject ) || ! is_string( $body ) || '' === $body || strlen( $body ) > 65536 ) return null;
 		$type = null;
@@ -76,7 +78,27 @@ final class Managed_Email_Transport {
 		$message = [ 'to'=>$to[0], 'subject'=>$subject, ( $type ?? 'text' )=>$body ];
 		if ( null !== $unsubscribe ) $message['unsubscribe'] = $unsubscribe;
 		if ( null !== $reply_to ) $message['replyTo'] = $reply_to;
+		if ( ! empty( $mail['attachments'] ) ) {
+			$attachment = $attachments ? self::pdf_attachment( $mail['attachments'] ) : null;
+			if ( null === $attachment ) return null;
+			$message['attachment'] = $attachment;
+		}
 		return $message;
+	}
+
+	/** Read only a bounded PDF from the originating site's own uploads directory. */
+	private static function pdf_attachment( $paths ): ?array {
+		$paths = is_string( $paths ) ? preg_split( '/\r?\n/', trim( $paths ) ) : $paths;
+		if ( ! is_array( $paths ) || 1 !== count( $paths ) ) return null;
+		$file = reset( $paths );
+		if ( ! is_string( $file ) || ! preg_match( '/\A[A-Za-z0-9][A-Za-z0-9_. -]{0,99}\.pdf\z/iD', basename( $file ) ) ) return null;
+		$uploads = wp_get_upload_dir();
+		$base = ! empty( $uploads['basedir'] ) && is_string( $uploads['basedir'] ) ? realpath( $uploads['basedir'] ) : false;
+		$path = realpath( $file );
+		if ( ! $base || ! $path || ! str_starts_with( wp_normalize_path( $path ), trailingslashit( wp_normalize_path( $base ) ) ) || ! is_file( $path ) ) return null;
+		$data = @file_get_contents( $path, false, null, 0, self::MAX_PDF_BYTES + 1 );
+		if ( ! is_string( $data ) || strlen( $data ) > self::MAX_PDF_BYTES || ! str_starts_with( $data, '%PDF-' ) ) return null;
+		return [ 'name'=>basename( $file ), 'data'=>base64_encode( $data ) ];
 	}
 
 	public static function send( array $message ): bool {

@@ -9835,6 +9835,7 @@ final class Admin {
 		$from = sanitize_email( (string) ( $input['from_email'] ?? '' ) );
 		$managed_campaigns = false;
 		$managed_replies = false;
+		$managed_attachments = false;
 		if ( 'managed' === $transport ) {
 			$provider = \DSA\Communications\Managed_Email_Transport::status();
 			if ( ! $provider && 'managed' !== ( $current['transport'] ?? '' ) ) {
@@ -9843,6 +9844,7 @@ final class Admin {
 			$from = $provider['from_email'] ?? $current['from_email'] ?? '';
 			$managed_campaigns = $provider['managed_campaigns'] ?? ! empty( $current['managed_campaigns'] );
 			$managed_replies = $provider['managed_replies'] ?? ! empty( $current['managed_replies'] );
+			$managed_attachments = $provider['managed_attachments'] ?? ! empty( $current['managed_attachments'] );
 		}
 
 		return [
@@ -9851,6 +9853,7 @@ final class Admin {
 			'sender_choice' => true,
 			'managed_campaigns' => $managed_campaigns,
 			'managed_replies' => $managed_replies,
+			'managed_attachments' => $managed_attachments,
 			'from_name'  => sanitize_text_field( (string) ( $input['from_name'] ?? '' ) ),
 			'from_email' => $from,
 			'smtp'       => [

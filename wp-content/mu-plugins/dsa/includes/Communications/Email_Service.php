@@ -53,7 +53,7 @@ final class Email_Service {
 		if ( null !== $answer ) return $answer;
 		$config = $this->config();
 		if ( empty( $config['enabled'] ) || 'managed' !== $config['transport'] ) return null;
-		$message = Managed_Email_Transport::message( $mail, ! empty( $config['managed_campaigns'] ), ! empty( $config['managed_replies'] ) );
+		$message = Managed_Email_Transport::message( $mail, ! empty( $config['managed_campaigns'] ), ! empty( $config['managed_replies'] ), ! empty( $config['managed_attachments'] ) );
 		if ( null === $message ) return null;
 		if ( Managed_Email_Transport::send( $message ) ) return true;
 		$this->record_failure( new \WP_Error( 'kiwe_managed_email_unavailable', __( 'The Kiwe managed sender could not accept this email.', 'dsa' ) ) );

@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Forward one verified PDF attachment through compatible managed Key SMTP.
+
 - Keep managed mail active until the client’s SMTP address is verified in WordPress. Show sender verification in Design Context and expose status through MCP.
 
 ## 8.0.0-rc.519 (2026-11-28)
@@ -1142,43 +1144,57 @@ Add a persistent private completion strip and resumable checklist across canonic
 - Package the previously source-accepted bounded native capture, same-connection supervision, CLI handoff, authenticated review stream and default-off shared Backups controls. Retain the native option loading-policy correction.
 - RC267 was not installed: the full baseline had 99 passes and eight failures. Its immutable candidate and failed evidence remain retained; RC268 supersedes it with the optional-module fix and normal metadata correction. [Current test status](docs/PROTECTED-CAPTURE-RC268-2026-10-05.md).
 
-## Unreleased complete native capture and connection supervision, 5 October 2026
+## Unreleased
+
+- Forward one verified PDF attachment through compatible managed Key SMTP. complete native capture and connection supervision, 5 October 2026
 
 - Supervise the same native database connection throughout capture and inspect its owned read view during long file work; refuse idle reconnects or lost views and retire partial ciphertext without changing database defaults.
 - Keep public failures generic; trusted operator diagnostics retain only a safe immediate library filename/line, never the original message, SQL, path or external callback exception.
 - Actual complete lab capture/authentication passes for 17,643 files and 68 tables, with 364 affected local/six syntax checks, thirty native checks and 55 independent retirement checks. Prior failed attempts are retained as evidence. Source is unpackaged/uninstalled; lab RC266/Ascendants RC55.5 unchanged; five launch gates remain open and original preservation unresolved. [Evidence and remaining acceptance](docs/PORTABLE-FULL-CAPTURE-2026-10-05.md).
 
-## Unreleased default-off site capture controls, 5 October 2026
+## Unreleased
+
+- Forward one verified PDF attachment through compatible managed Key SMTP. default-off site capture controls, 5 October 2026
 
 - Add bounded account-owned attempt listing, narrow native REST/attachment adapters and CLI-only queueing; retain current owner, nonce/Origin/expiry/source/stream authority and cleanup after access loss.
 - Add compact preview cards/shared dialogs, safe reconciliation after a lost queue response, private phrase memory, paused polling and phone/keyboard targets; feature-off installations register no capture entrance or automatic worker.
 - 225 local/seven syntax checks, 51 native WordPress/23 wrapper and twelve final Chrome mock checks pass; nineteen native/seven local retirement checks pass. Actual protected native browser/original-site capture and destination recovery remain unaccepted. Source is unpackaged/uninstalled; lab RC266/Ascendants RC55.5 unchanged; five launch gates open and original preservation unresolved. [Evidence](docs/PORTABLE-CAPTURE-CONTROLS-2026-10-05.md).
 
-## Unreleased protected offline capture transport, 5 October 2026
+## Unreleased
+
+- Forward one verified PDF attachment through compatible managed Key SMTP. protected offline capture transport, 5 October 2026
 
 - Add bounded private review streams, busy-aware status and one-pass checksum completion withholding through existing native job/account/storage owners.
 - Replace the unpublished source-bound observation seal with strict portable-frame authentication; preserve selective same-site encryption and refuse unproved source consistency or full recovery readiness.
 - 429 affected local and native 21/53 account/transport checks pass; both failed native receipts retained, host-disabled link tests unexecuted, all exact helpers/jobs/crons retired. Source uninstalled; lab RC266/Ascendants RC55.5 unchanged; five launch gates open and original preservation unresolved. [Evidence](docs/PORTABLE-CAPTURE-DOWNLOAD-2026-10-05.md).
 
-## Unreleased native database traversal, 5 October 2026
+## Unreleased
+
+- Forward one verified PDF attachment through compatible managed Key SMTP. native database traversal, 5 October 2026
 
 - Replace growing row offsets with typed primary-key range traversal; require native plans and preserve exact numeric, Unicode/collation, binary and temporal keys. Alias every projection to fix the native WordPress duplicate-result-name row-shape failure.
 - Add explicit v2 256 KiB large-row chunks up to 16 MiB, complete row/table/transport authentication and strict interruption refusal. Preserve legacy v1 reading and native owner/session boundaries.
 - 356 affected local checks and native 29/42/65 database/traversal/recovery checks pass; both earlier failed results retained, owned artifacts/crons retired. Source uninstalled; lab RC266/Ascendants RC55.5 unchanged; five launch gates open and original preservation unresolved. [Evidence](docs/PORTABLE-DATABASE-TRAVERSAL-2026-10-05.md).
 
-## Unreleased native capture handoff, 5 October 2026
+## Unreleased
+
+- Forward one verified PDF attachment through compatible managed Key SMTP. native capture handoff, 5 October 2026
 
 - Add one-use encrypted capture handoff through the existing Secret Store and private backup vault, driven by native CLI WordPress cron with observed readiness, expiry, nonblocking locks and one attempt per invocation. Keep recovery passphrases out of journals, scheduler arguments and output.
 - Recheck initiating native account access after closing the database read view and before retaining completion; restore the prior cron principal on refusal/success. Fail safely for expired, damaged, missing, mismatched or replayed handoffs. Require private checkpoint permissions and keep request passphrase validation cheap.
 - 310 affected local checks, 31 actual WordPress handoff checks, 18 wrapper and 10 retirement checks pass. All exact owned artifacts/cron are retired. This supersedes the earlier prototype’s no-handoff limitation, but browser capture/download, full-source proof and destination restore remain unfinished. Source is unpackaged; lab RC266/Ascendants RC55.5 unchanged; five launch gates remain open and original preservation unresolved. [Scope and evidence](docs/PORTABLE-CAPTURE-HANDOFF-2026-10-05.md).
 
-## Unreleased private capture jobs, 5 October 2026
+## Unreleased
+
+- Forward one verified PDF attachment through compatible managed Key SMTP. private capture jobs, 5 October 2026
 
 - Pair source file drift checks with one inspected native database read view; source observation remains distinct from an atomic writer freeze.
 - Add private capture attempts through the existing Backups/vault owners, with native account/source binding, quotas, nonblocking locks, redacted failure journals and fresh-attempt restart. Private outer/member verification precedes retaining the ciphertext. Repair Windows open-lock retirement and failed checkpoint temporary cleanup.
 - 236 affected local and 150 native boundary checks pass, with exact owned cleanup; shared content/media regression passes. The prototype exposes no worker handoff, client full-site download or destination restore route and requires a new complete release before installation. All five launch gates remain open; original RC266 aggregate preservation remains unresolved. [Scope and evidence](docs/PORTABLE-CAPTURE-JOBS-2026-10-05.md).
 
-## Unreleased portable backup foundations, 4 October 2026
+## Unreleased
+
+- Forward one verified PDF attachment through compatible managed Key SMTP. portable backup foundations, 4 October 2026
 
 - Preserve literal POSIX filenames with an authenticated source name policy and add a bounded database/files/layout recovery-set transport. The original lab filename/layout blocker is resolved. 257 current local checks and focused native runs of 160 and 90 checks pass; source consistency, capture jobs/download and destination recovery remain unfinished. [Current evidence](docs/PORTABLE-NAMES-AND-RECOVERY-SET-2026-10-04.md).
 
@@ -2785,6 +2801,8 @@ Installed the unchanged RC58 artifact on the disposable lab; 36 real WordPress c
 All notable pre-1.0 release-candidate changes are recorded here. Architectural history remains in `docs/DSA-ARCHITECTURE.md`.
 
 ## Unreleased
+
+- Forward one verified PDF attachment through compatible managed Key SMTP.
 
 - Added an explicit Raw Convert Test Mode in Kiwe Developer that suppresses public AppShell assets and Surface markup while leaving WordPress and native Bricks page content active for uncontaminated source-to-output visual acceptance.
 - Kept the mode independent from diagnostic logging so a test site can isolate conversion output without enabling frontend debug data or console traces.

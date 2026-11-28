@@ -1133,8 +1133,8 @@
       "sha256": "65140e5c7043f7c73b72fc4f0707e5ce00db1523d815581ac4350268fd9f4c7a"
     },
     "includes/Admin/Admin.php": {
-      "bytes": 664151,
-      "sha256": "c6a8ee7b0778b2e7ff3a169813b52f0b2e87f9e1a1275e070b3052ddfd1b1731"
+      "bytes": 664339,
+      "sha256": "679c76e3d91a7a1677e2a01b3f116b57b23a379797430229a783d271cfcc36f2"
     },
     "includes/Admin/Legacy_Settings.php": {
       "bytes": 12551,
@@ -1705,12 +1705,12 @@
       "sha256": "fe28302e0a5caf2497275ee0789a4b393cb562dc02c886dde96f788642837ad9"
     },
     "includes/Communications/Email_Service.php": {
-      "bytes": 5673,
-      "sha256": "1a98a9d52af0c3af02ed9bf2f994e287cfe656341052317814df45284b7c4f7d"
+      "bytes": 5716,
+      "sha256": "6771c0ad1a9631f893e7ed13095b35e54258a4a4663ab7f10106910a29363d68"
     },
     "includes/Communications/Managed_Email_Transport.php": {
-      "bytes": 4286,
-      "sha256": "2a49dda5752bea7904d50a2395bb604fda7454def034f45dd9d758ba189a65fb"
+      "bytes": 5687,
+      "sha256": "9e9cae20c2d0106c43373911af24773587a7b0a93a7f6a093ad7546963eec3f9"
     },
     "includes/Communications/Sender_Handoff_Service.php": {
       "bytes": 5917,
@@ -2169,8 +2169,8 @@
       "sha256": "3c76332c4ea213b8169c579b9ea4f28438ffc92514c4c9013ee3052c593db813"
     },
     "includes/PhoneKey/PhoneKey_Bridge.php": {
-      "bytes": 26595,
-      "sha256": "56bab7421de1f71277066d12bfd7661ba28c2fc0aaa799869c8a2014a9c447e6"
+      "bytes": 26642,
+      "sha256": "eed4081ebca8d40fccd72c300013d96f7c7ef406a623796665ed8c40e160ac6a"
     },
     "includes/PhoneKey/PhoneKey_Core_Loader.php": {
       "bytes": 464,

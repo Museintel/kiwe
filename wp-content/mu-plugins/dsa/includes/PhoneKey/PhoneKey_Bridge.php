@@ -61,7 +61,7 @@ final class PhoneKey_Bridge {
 		$origin = untrailingslashit( home_url() );
 		if ( ! str_starts_with( $origin, 'https://' ) || ! pk_website_setup_is_default( $settings ) ) return null;
 		$body = wp_json_encode( array_replace( $message ?? [], [ 'origin'=>$origin ] ) );
-		if ( ! is_string( $body ) || strlen( $body ) > 132000 ) return null;
+		if ( ! is_string( $body ) || strlen( $body ) > ( isset( $message['attachment'] ) ? 800000 : 132000 ) ) return null;
 		$headers = pk_gateway_signed_headers( $settings, $body );
 		if ( ! $headers ) return null;
 		$headers['Origin'] = $origin;

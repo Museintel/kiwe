@@ -78,6 +78,9 @@ namespace {
 	function wp_generate_password( $length, ...$unused ) { return str_repeat( 'a', $length ); }
 	function is_email( $value ) { return filter_var( $value, FILTER_VALIDATE_EMAIL ); }
 	function sanitize_text_field( $value ) { return strip_tags( $value ); }
+	function wp_get_upload_dir() { return ['basedir'=>$GLOBALS['pdfDir']??'']; }
+	function wp_normalize_path($path) { return str_replace('\\','/',$path); }
+	function trailingslashit($path) { return rtrim($path,'/') . '/'; }
 	function current_time( $kind ) { return 'fixture'; }
 	function current_user_can( $cap ) { return in_array( $cap, $GLOBALS['caps'], true ); }
 	function proof( bool $ok, string $label ): void { if ( ! $ok ) throw new RuntimeException( $label ); }
@@ -165,5 +168,28 @@ namespace {
 	unset($email['from_name']);
 	proof( Handoff::confirm($settings,$code) === 'verified' && $email === $candidate && Handoff::required($email), 'The verified SMTP settings become active.' );
 	proof( Handoff::confirm($settings,$code) === 'expired', 'A verification code is single-use.' );
-	echo "27 managed email and sender handoff assertions passed. HTTP transport simulated.\n";
+	$pdfDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'kiwe-mail-' . bin2hex(random_bytes(6));
+	mkdir($pdfDir, 0700);
+	$pdfPath = $pdfDir . DIRECTORY_SEPARATOR . 'Invoice-01.pdf';
+	$oversize = $pdfDir . DIRECTORY_SEPARATOR . 'Oversize.pdf';
+	$data = "%PDF-1.4\nKiwe fixture\n%%EOF";
+	file_put_contents($pdfPath, $data);
+	file_put_contents($oversize, "%PDF-" . str_repeat('a', 512 * 1024));
+	try {
+		$invoice = $payload + ['attachments'=>[$pdfPath], 'headers'=>['Reply-To: billing@example.invalid']];
+		proof(Managed::message($invoice, false, true) === null, 'Older gateways use the native attachment path.');
+		$attached = Managed::message($invoice, false, true, true);
+		proof(($attached['attachment'] ?? null) === ['name'=>'Invoice-01.pdf','data'=>base64_encode($data)]
+			&& $attached['replyTo']['email'] === 'billing@example.invalid', 'Only the PDF bytes and safe filename cross the gateway.');
+		proof(Managed::message(array_replace($invoice,['attachments'=>[$oversize]]),false,true,true) === null, 'Oversize PDF falls back to the native mail path.');
+		$origUpload = $pdfDir;
+		$pdfDir = __DIR__;
+		proof(Managed::message($invoice,false,true,true) === null, 'A PDF outside this site’s uploads never crosses the gateway.');
+		$pdfDir = $origUpload;
+	} finally {
+		unlink($pdfPath);
+		unlink($oversize);
+		rmdir(dirname($pdfPath));
+	}
+	echo "31 managed email and sender handoff assertions passed. HTTP transport simulated.\n";
 }

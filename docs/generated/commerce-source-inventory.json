@@ -633,7 +633,7 @@
     },
     {
       "source": "wp-content/mu-plugins/dsa/includes/Admin/Admin.php",
-      "sha256": "c6a8ee7b0778b2e7ff3a169813b52f0b2e87f9e1a1275e070b3052ddfd1b1731",
+      "sha256": "679c76e3d91a7a1677e2a01b3f116b57b23a379797430229a783d271cfcc36f2",
       "symbols": [
         {
           "kind": "method",
@@ -2468,67 +2468,67 @@
         {
           "kind": "method",
           "name": "sanitize_abandoned_cart_settings",
-          "line": 9867
+          "line": 9870
         },
         {
           "kind": "method",
           "name": "sanitize_commerce_settings",
-          "line": 9918
+          "line": 9921
         },
         {
           "kind": "method",
           "name": "sanitize_cod_gate_settings",
-          "line": 9962
+          "line": 9965
         },
         {
           "kind": "method",
           "name": "sanitize_bricks_settings",
-          "line": 9976
+          "line": 9979
         },
         {
           "kind": "method",
           "name": "sanitize_link_hub_settings",
-          "line": 9981
+          "line": 9984
         },
         {
           "kind": "method",
           "name": "sanitize_app_settings",
-          "line": 10011
+          "line": 10014
         },
         {
           "kind": "method",
           "name": "social_link_labels",
-          "line": 10015
+          "line": 10018
         },
         {
           "kind": "method",
           "name": "sanitize_menu_items",
-          "line": 10026
+          "line": 10029
         },
         {
           "kind": "method",
           "name": "sanitize_transition_messages",
-          "line": 10030
+          "line": 10033
         },
         {
           "kind": "method",
           "name": "menu_items_for_admin",
-          "line": 10065
+          "line": 10068
         },
         {
           "kind": "method",
           "name": "nav_menu_options",
-          "line": 10089
+          "line": 10092
         },
         {
           "kind": "method",
           "name": "transition_messages_for_admin",
-          "line": 10104
+          "line": 10107
         },
         {
           "kind": "method",
           "name": "menu_targets",
-          "line": 10117
+          "line": 10120
         }
       ]
     },
@@ -8810,7 +8810,7 @@
     },
     {
       "source": "wp-content/mu-plugins/dsa/includes/PhoneKey/PhoneKey_Bridge.php",
-      "sha256": "56bab7421de1f71277066d12bfd7661ba28c2fc0aaa799869c8a2014a9c447e6",
+      "sha256": "eed4081ebca8d40fccd72c300013d96f7c7ef406a623796665ed8c40e160ac6a",
       "symbols": [
         {
           "kind": "method",
