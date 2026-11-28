@@ -16,6 +16,10 @@ namespace DSA\Access {
  final class Task_Workspace_UI {public static function text($v,$max){return substr(strip_tags((string)$v),0,$max);}}
 }
 namespace DSA\Onboarding {final class Design_Context_Profile_Service {public static function identity_fields(){return['siteName'=>['type'=>'text','maxLength'=>200],'futureLabel'=>['type'=>'text','maxLength'=>100]];}public function identity_projection(){return['siteName'=>'Fixture','futureLabel'=>'Native added field','expected'=>str_repeat('d',64)];}}}
+namespace DSA\Communications {
+ final class Email_Service {public static function can_manage(){return$GLOBALS['role']&&$GLOBALS['mailAdmin'];}}
+ final class Sender_Handoff_Service {public static function status(){return['transport'=>'managed','activeEmail'=>'managed@example.test','publicEmail'=>'public@example.test','pendingEmail'=>'','verifyInWordPress'=>admin_url('admin.php?page=kiwe-email')];}}
+}
 namespace DSA\MCP {final class Credentials {public static function actor_allowed($id){return$GLOBALS['role'];}}}
 namespace DSA\Apps {
  final class Native_State {public static function allowed(){return$GLOBALS['role'];}}
@@ -23,18 +27,25 @@ namespace DSA\Apps {
  final class Owner {public static function enabled(){return true;}}
 }
 namespace {
- define('ABSPATH',__DIR__.'/');define('DSA_VERSION','8.0.0-rc.479');$role=true;$mission='Native original';$nativeCalls=[];$denyPost=false;$checks=[];
+ define('ABSPATH',__DIR__.'/');define('DSA_VERSION','8.0.0-rc.479');$role=true;$mailAdmin=false;$mission='Native original';$nativeCalls=[];$denyPost=false;$checks=[];
  function get_current_user_id(){return 1;}function current_user_can($cap,...$args){return$GLOBALS['role']&&($cap!=='edit_post'||!$GLOBALS['denyPost']);}function admin_url($v=''){return'https://fixture.example/wp-admin/'.$v;}function wp_json_encode($v){return json_encode($v);}function is_wp_error($v){return$v instanceof WP_Error;}class WP_Error{public function __construct(public $code){}public function get_error_message(){return$this->code;}}
  class WP_REST_Response{}
  $root=dirname(__DIR__,3).'/wp-content/mu-plugins/dsa/includes/';foreach(['Apps/Runtime_Contract','Apps/MCP_Provider_Contract','Apps/Signed_Packet','MCP/Schema','MCP/Operation_Registry','MCP/Setup_Service','MCP/Setup_Provider']as$f)require$root.$f.'.php';
  use DSA\MCP\{Schema,Operation_Registry as Registry,Setup_Provider,Setup_Service};
  $check=static function($v,$label)use(&$checks){$checks[$label]=(bool)$v;if(!$v)throw new RuntimeException('FAIL '.$label);};
- $r=new Registry();$ops=Setup_Provider::operations($r);$check(count($ops)===18,'Eighteen version-gated native setup contracts');
+ $r=new Registry();$ops=Setup_Provider::operations($r);$check(count($ops)===19&&isset($ops['mcp.sender.email.read']),'Version-gated native setup includes sender status');
  foreach($ops as$id=>$op){$check(Schema::contract($op['inputSchema'])&&Schema::contract($op['outputSchema']),'Closed native contract '.$id);if($op['effect']==='write')$check(is_callable($op['prepare'])&&is_callable($op['current']),'Write has native review and preimage '.$id);}
  $r->register('mcp',1,static fn()=>['schema'=>'kiwe.mcp-provider.v1','api'=>1,'app'=>'mcp','setup'=>['state'=>'ready','needs'=>[]],'operations'=>$ops]);$scopes=$r->scopes();$pins=$r->freeze($scopes);$s=new Setup_Service($r);
  $read=$r->read('mcp.setup.read',['area'=>'story'],$scopes,$pins);$check(!is_wp_error($read)&&count($read['fields'])===2,'Only native public business field definitions are projected');
  $check(!str_contains(wp_json_encode($read),'founder.userId'),'Native account linkage is omitted from the AI field catalogue');
  $check($read['fields'][1]['path']==='about.futurePublicFact','Future public fields follow the native schema automatically');
+ $check(is_wp_error($r->read('mcp.sender.email.read',[],$scopes,$pins)),'A context editor cannot read private email sender status');
+ $mailAdmin=true;
+ $mailPins=$r->freeze($scopes);
+ $sender=$r->read('mcp.sender.email.read',[],$scopes,$mailPins);
+ $check(!is_wp_error($sender)&&$sender['transport']==='managed'&&$sender['verifyInWordPress']===admin_url('admin.php?page=kiwe-email'),'An admitted mail administrator can read sender status and the private screen link');
+ $check(is_wp_error($r->read('mcp.sender.email.read',[],['mcp.start.context'],$mailPins)),'The isolated Start context scope cannot read private sender settings');
+ $mailAdmin=false;
  $starterScopes=['mcp.start.context'];
  $starterPins=$r->freeze($starterScopes);
  $check(array_column($r->describe($starterScopes,$starterPins),'id')===['mcp.start.context.read','mcp.start.context.change'],'Start scope grants only its two Design Context operations');
