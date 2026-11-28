@@ -94,8 +94,9 @@ export function createKeyConnections(projects, provider) {
       if (!request) return true;
       const status = await provider.prepareManaged(request);
       if (status.state !== 'sender_ready' || (!status.siteAuthenticated && !status.setupCode)) return false;
-      await connectSite(new URL(request.origin).hostname, status.setupCode);
-      return (await provider.prepareManaged(request)).siteAuthenticated;
+      if (await connectSite(new URL(request.origin).hostname, status.setupCode) === false) return false;
+      const confirmed = await provider.prepareManaged(request);
+      return confirmed.state === 'sender_ready' && confirmed.siteAuthenticated;
     },
     async verifyDomainMove(accountId, input, connectSite) {
       if (!provider?.managed || !connectSite) throw unavailable();

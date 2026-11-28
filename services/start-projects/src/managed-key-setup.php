@@ -17,6 +17,14 @@ $status = pk_website_setup_connect(pk_website_setup_is_configured(pk_settings())
 if ($status !== 'verified') WP_CLI::error('Key could not verify this WordPress site.');
 
 if (getenv('KIWE_MANAGED_ENABLE_AUTH') === 'yes') {
+    $mail = (new \DSA\Settings())->all()['email'];
+    $available = \DSA\Communications\Managed_Email_Transport::status();
+    if (empty($mail['enabled']) || 'managed' !== ($mail['transport'] ?? '')
+        || empty($available['from_email']) || $available['from_email'] !== ($mail['from_email'] ?? '')) {
+        echo "managed-email-pending\n";
+        return;
+    }
+
     $settings = get_option(DSA_OPTION_SETTINGS, []);
     if (!is_array($settings)) WP_CLI::error('Review the existing Kiwe settings before enabling Auth.');
     if (empty($settings['phonekey']['enabled'])) {

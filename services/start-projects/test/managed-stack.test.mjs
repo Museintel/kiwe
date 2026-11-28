@@ -203,6 +203,8 @@ test('Start provisions the default sender and opens client pairing only with exp
   const setupCode = 'S'.repeat(43);
   const pairUrl = keyOrigin + '/start/pair/' + 'i'.repeat(43);
   let wordpress = false;
+  let mailReady = false;
+  const setupAttempts = [];
   let paired = false;
   let lastWorkspace;
   const keyProvider = createKeyProvider({
@@ -232,9 +234,11 @@ test('Start provisions the default sender and opens client pairing only with exp
       reserve: async () => site, status: async () => 'completed', wordpressReady: async () => true,
       prepareWordPress: async (domain, retail, mode) => assert.ok(domain === site && retail && mode === 'both'),
       connectKey: async (domain, code) => {
+        setupAttempts.push(code);
         assert.equal(domain, site);
-        assert.equal(code, setupCode);
+        assert.equal(code, wordpress ? null : setupCode);
         wordpress = true;
+        return mailReady;
       },
     },
     keyProvider,
@@ -255,8 +259,15 @@ test('Start provisions the default sender and opens client pairing only with exp
   const target = { projectId, revision: (await project()).revision };
   const setup = await mcp.callTool({ name: 'kiwe_start_set_site_setup', arguments: { ...target, mode: 'both' } });
   target.revision = setup.structuredContent.project.revision;
+  const pending = await mcp.callTool({ name: 'kiwe_start_provision_site', arguments: target });
+  assert.equal(pending.structuredContent.project.managedSite.status, 'provisioning');
+  assert.equal(wordpress, true);
+  target.revision = pending.structuredContent.project.revision;
+
+  mailReady = true;
   const provisioned = await mcp.callTool({ name: 'kiwe_start_provision_site', arguments: target });
   assert.equal(provisioned.structuredContent.project.managedSite.status, 'ready', provisioned.content?.[0]?.text);
+  assert.deepEqual(setupAttempts, [setupCode, null]);
   assert.ok(!JSON.stringify(provisioned).includes(setupCode));
   const authorization = await mcp.callTool({ name: 'kiwe_start_connect_site', arguments: target });
   const link = new URL(authorization.structuredContent.authorizationUrl);

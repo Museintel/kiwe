@@ -69,7 +69,9 @@ function managedProvider() {
     const response = await command(['eval-file', setup], {
       KIWE_MANAGED_KEY_CODE: code ?? '', KIWE_MANAGED_SITE_ORIGIN: 'https://' + domain, KIWE_MANAGED_ENABLE_AUTH: enableAuth ? 'yes' : 'no',
     });
+    if (response === 'managed-email-pending') return false;
     if (response !== 'verified') throw new Error('The site could not confirm its Key connection.');
+    return true;
   };
   return createHostingerProvider({ token, orderId, username, adminEmail, prepareWordPress, connectKey });
 }
