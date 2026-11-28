@@ -78,6 +78,9 @@ $startCallback = static function (string $action, array $data) use ($buyer, $dra
         $charges++;
         return ['projectId' => $fixtureProject];
     }
+    if ($action === 'handoffs') {
+        kiwe_checkout_expect(($data['verifiedEmail'] ?? null) === $buyer['email'] && count($data) === 3, 'A verified handoff forwards the buyer address alongside the exact purchase and account.');
+    }
     if ($action === 'purchase-delivery') return ['projectId' => $fixtureProject, 'readyAt' => $readyAt];
     if ($action === 'domain-registration') {
         $domainConfirmation = $data;
@@ -172,7 +175,7 @@ $billing->ingest($event, hash_hmac('sha256', $event, $secret), 'hosted-fixture')
 $delivery = $billing->deliverPending();
 kiwe_checkout_expect($delivery === ['delivered' => 1, 'retry' => 0, 'errors' => []], 'One payment receives a Start project.');
 $billingState = $billing->status($buyer['id']);
-kiwe_checkout_expect($charges === 1 && strlen($billing->handoff($buyer['id'])['ticket']) === 43, 'Start handoff reuses the receipt.');
+kiwe_checkout_expect($charges === 1 && strlen($billing->handoff($buyer['id'], null, $buyer['email'])['ticket']) === 43, 'Start handoff reuses the receipt.');
 $rejectDomain(fn () => $billing->registerDomain($registrar, $purchaseId, 'different.in', $contact), 409, 'Wrong paid domain is denied.');
 $rejectDomain(fn () => $billing->registerDomain($registrar, $purchaseId, 'eligible.in', $contact + 1), 409, 'Wrong owner contact is denied.');
 $belowBudget = new KiweRegistration($registrarFixture, 123, 54000, 90000);

@@ -42,9 +42,11 @@ After consent, Start reads the site's identity and runtime versions, saves the c
 
 The first release targets single-site WordPress at the root of the saved HTTPS domain. The site needs signed Kiwe MCP App 1.2.0-rc.3 or a later release that advertises the connection scope. Start follows the native authorization metadata on the selected domain and pins outbound requests to verified public addresses.
 
-When the Shared or Cloud adapter marks the managed stack ready, Start can run the same owner-consent flow on the provider-assigned temporary address. The custom domain stays a requested domain until its own verified hostname, TLS and migration. The registrar purchase and domain attachment integrations remain pending.
+When the Shared or Cloud adapter marks the managed stack ready, Start can run the same owner-consent flow on the provider-assigned temporary address. The custom domain stays a requested domain until its own verified hostname, TLS and migration. Live registrar and domain cutover acceptance remains pending.
 
 ## Managed WordPress package
+
+Fresh managed sites use the verified Launch buyer email for the original WordPress administrator. Start verifies that account at the reserved origin before continuing. When the site is ready, the buyer uses **Set your WordPress password** or the `managedSite.ownerSetupUrl` in MCP, then approves the native site connection and opens Design Context. The operator email remains available for older legacy fixtures. [Batch 7 handover qualification](../../docs/LAUNCH-HOSTING-QUALIFICATION-2026-11-29.md)
 
 The buyer chooses **Services or portfolio**, **Online store**, **Paid memberships**, or **Online store and memberships** in the project before setting up hosting. The dashboard and `kiwe_start_set_site_setup` use the same owner and project revision checks. Provisioning saves a durable request and locks the selected setup. Existing connected sites use their native installation.
 
@@ -157,7 +159,7 @@ The project reports `activating` while Start waits for the Key receipt. Keep the
 ## Checkout handoff
 
 1. After verifying the payment, account, any referral and the domain selection, the trusted Launch backend sends JSON to `POST /projects/api/purchases` with the separate purchase service credential. Supply `entitlementId`, `purchaseId`, `accountId`, `accountType: "client"`, `planId: "kiwe-client-managed-v1"`, `hostingIncluded: true` and a `clientOrder`. Use the payment provider's stable payment identifier as `purchaseId`.
-2. After authenticating the purchasing account on Kiwe Launch, send its `accountId` and `entitlementId` to `POST /projects/api/handoffs` from that backend. The response contains a one-time ticket, its expiration and the Start form action.
+2. After authenticating the purchasing account on Kiwe Launch, send its `accountId`, `entitlementId` and verified account email as `verifiedEmail` to `POST /projects/api/handoffs` from that backend. The response contains a one-time ticket, its expiration and the Start form action. Update Start before enabling the matched Launch sender.
 3. Render a top-level browser form on the configured Kiwe Launch origin. POST the ticket in the form body to the returned action as `application/x-www-form-urlencoded`. The Start service verifies origin, consumes the ticket and redirects the buyer into the saved project with a secure session cookie. A new ticket for the same account reopens the same project after sign-out.
 
 For a direct order selecting a new domain, the `clientOrder` object has the following shape.

@@ -620,11 +620,13 @@ final class KiweBilling
         return $this->purchase($purchase['id'])['start_project_id'];
     }
 
-    public function handoff(string $accountId, ?string $purchaseId = null): array
+    public function handoff(string $accountId, ?string $purchaseId = null, ?string $verifiedEmail = null): array
     {
         if (!$this->deliver($accountId, $purchaseId)) throw new KiweCheckoutError('Start opens after the first-year payment is confirmed.', 409);
         $purchase = $this->ownedPurchase($accountId, $purchaseId);
-        $reply = ($this->start)('handoffs', ['entitlementId' => $purchase['id'], 'accountId' => $accountId]);
+        $input = ['entitlementId' => $purchase['id'], 'accountId' => $accountId];
+        if ($verifiedEmail !== null) $input['verifiedEmail'] = kiwe_checkout_email($verifiedEmail);
+        $reply = ($this->start)('handoffs', $input);
         $action = $this->startOrigin . '/projects/open';
         if (($reply['action'] ?? '') !== $action || !is_string($reply['ticket'] ?? null)
             || !preg_match('/^[A-Za-z0-9_-]{43}$/D', $reply['ticket'])) {

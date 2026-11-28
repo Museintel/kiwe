@@ -52,6 +52,7 @@ export const domainActivationInput = domainMoveReviewInput.extend({
 export const ticketInput = z.strictObject({ ticket: z.string().regex(/^[A-Za-z0-9_-]{43}$/) });
 export const claimInput = z.strictObject({ projectId: z.uuid() });
 const verifiedEmail = z.string().trim().toLowerCase().max(254).pipe(z.email());
+const buyerHandoffInput = handoffInput.extend({ verifiedEmail: verifiedEmail.optional() });
 export const clientInvitationInput = claimInput.extend({ email: verifiedEmail, revision: z.number().int().positive() });
 const clientHandoffInput = z.union([
   z.strictObject({ accountId: id, inviteCode: ticketInput.shape.ticket, verifiedEmail }),
@@ -95,6 +96,7 @@ const connectedSite = z.strictObject({
 });
 const managedSite = z.strictObject({
   status: z.enum(['queued', 'provisioning', 'ready', 'needs_attention']), url: z.url().nullable(),
+  ownerSetupUrl: z.url().optional(),
 });
 const domainSetup = z.discriminatedUnion('mode', [
   z.strictObject({ mode: z.literal('register'), status: z.enum(['awaiting_registration', 'registered']) }),
@@ -220,6 +222,8 @@ function view(row, launchWebsite, time) {
   } : null;
   const hosted = row.managed_status ? {
     status: row.managed_status, url: row.managed_status === 'ready' ? 'https://' + row.setup_domain : null,
+    ...(row.managed_status === 'ready' && row.managed_owner_verified_at
+      ? { ownerSetupUrl: new URL('/wp-login.php?action=lostpassword', 'https://' + row.setup_domain).href } : {}),
   } : null;
   const allowedModes = websitePlanFor(row.plan_id)?.siteSetupModes;
   const setup = managedClient(row) ? { mode: row.setup_mode,
@@ -332,6 +336,12 @@ export function openProjects(filename, { now = Date.now, launchWebsite = 'https:
       reserved_at INTEGER,
       hold_until INTEGER NOT NULL DEFAULT 0,
       CHECK(status = 'queued' OR setup_domain IS NOT NULL)
+    ) STRICT;
+    CREATE TABLE IF NOT EXISTS managed_site_owner (
+      project_id TEXT PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE,
+      email TEXT,
+      verified_at INTEGER,
+      CHECK((email IS NOT NULL) <> (verified_at IS NOT NULL))
     ) STRICT;
     CREATE TABLE IF NOT EXISTS project_domain_setup (
       project_id TEXT PRIMARY KEY REFERENCES projects(id),
@@ -478,7 +488,7 @@ export function openProjects(filename, { now = Date.now, launchWebsite = 'https:
   const consumeLogin = db.prepare('DELETE FROM browser_logins WHERE digest = ? AND browser_digest = ? AND expires_at > ? RETURNING pending');
   const ownerOfProject = db.prepare('SELECT account_id FROM projects WHERE id = ?');
   const projection = 'SELECT p.*, s.site_url, s.core_version, s.wordpress_version, s.verified_at, '
-    + 'm.status AS managed_status, m.setup_domain, '
+    + 'm.status AS managed_status, m.setup_domain, u.verified_at AS managed_owner_verified_at, '
     + "json_extract(o.details, '$.domain.mode') AS domain_mode, "
     + 'd.registered_domain, d.dns_challenge, d.dns_expires_at, d.owner_verified_at, '
     + 'v.id AS move_id, v.project_revision AS move_revision, v.source_url AS move_source_url, '
@@ -489,6 +499,7 @@ export function openProjects(filename, { now = Date.now, launchWebsite = 'https:
     + 'k.manage_url AS key_manage_url, k.pairing_pending AS key_pairing_pending, '
     + 'a.name AS agency_name, a.website AS agency_website FROM projects p '
     + 'LEFT JOIN project_sites s ON p.id = s.project_id LEFT JOIN managed_sites m ON p.id = m.project_id '
+    + 'LEFT JOIN managed_site_owner u ON p.id = u.project_id '
     + 'LEFT JOIN project_client_orders o ON p.id = o.project_id LEFT JOIN project_domain_setup d ON p.id = d.project_id '
     + 'LEFT JOIN project_domain_moves v ON p.id = v.project_id '
     + 'LEFT JOIN project_domain_activations x ON v.id = x.move_id '
@@ -671,6 +682,12 @@ export function openProjects(filename, { now = Date.now, launchWebsite = 'https:
     }
   }
 
+  const captureManagedOwner = db.prepare(
+    'INSERT INTO managed_site_owner(project_id,email) VALUES (?,?) ON CONFLICT(project_id) DO UPDATE SET email=excluded.email '
+    + 'WHERE verified_at IS NULL AND NOT EXISTS (SELECT 1 FROM managed_sites WHERE project_id=excluded.project_id AND setup_domain IS NOT NULL)',
+  );
+  const managedOwner = db.prepare('SELECT email FROM managed_site_owner WHERE project_id = ?');
+  const confirmManagedOwner = db.prepare('UPDATE managed_site_owner SET email=NULL, verified_at=? WHERE project_id=? AND email IS NOT NULL');
   const managedJob = db.prepare('SELECT status, setup_domain AS domain, reserved_at AS reservedAt, hold_until AS holdUntil FROM managed_sites WHERE project_id = ?');
   const addManaged = db.prepare('INSERT INTO managed_sites(project_id, status) VALUES (?, ?) ON CONFLICT(project_id) DO NOTHING');
   const reserveManaged = db.prepare(
@@ -951,10 +968,11 @@ export function openProjects(filename, { now = Date.now, launchWebsite = 'https:
     },
 
     issueHandoff(input) {
-      const { entitlementId, accountId } = parse(handoffInput, input);
+      const { entitlementId, accountId, verifiedEmail: buyerEmail } = parse(buyerHandoffInput, input);
       return transaction(() => {
         const row = byEntitlement.get(entitlementId);
         if (!row || row.account_id !== accountId) throw missingProject();
+        if (buyerEmail && managedClient(row) && /^launch:[a-f0-9]{32}$/.test(accountId)) captureManagedOwner.run(row.id, buyerEmail);
         const ticket = secret();
         const expiresAt = now() + handoffLifetime;
         pruneHandoffs.run(now());
@@ -1353,7 +1371,8 @@ export function openProjects(filename, { now = Date.now, launchWebsite = 'https:
           throw new StartError(409, 'site_setup_required', 'Choose what your website needs before setting up hosting.');
         }
         addManaged.run(row.id, 'queued');
-        return { ...managedJob.get(row.id), registeredDomain: row.registered_domain, setupMode: row.setup_mode };
+        return { ...managedJob.get(row.id), registeredDomain: row.registered_domain, setupMode: row.setup_mode,
+          retail: managedClient(row), buyerEmail: managedOwner.get(row.id)?.email ?? null };
       });
     },
 
@@ -1365,7 +1384,7 @@ export function openProjects(filename, { now = Date.now, launchWebsite = 'https:
         }
         ensureMoveOriginAvailable('https://' + domain, row.id);
         reserveManaged.run(domain, now(), row.id);
-        return managedJob.get(row.id);
+        return { ...managedJob.get(row.id), buyerEmail: managedOwner.get(row.id)?.email ?? null };
       });
     },
 
@@ -1380,10 +1399,11 @@ export function openProjects(filename, { now = Date.now, launchWebsite = 'https:
       return claimManaged.run(time + 90_000, row.id, time).changes === 1;
     },
 
-    saveManagedStatus(accountId, details, status) {
+    saveManagedStatus(accountId, details, status, buyerVerified = false) {
       return transaction(() => {
         const row = requireManagedTarget(accountId, details);
-        updateManaged.run(status, row.id);
+        const saved = updateManaged.run(status, row.id);
+        if (saved.changes === 1 && status === 'ready' && buyerVerified) confirmManagedOwner.run(now(), row.id);
         return projectView(owned.get(row.id, accountId));
       });
     },

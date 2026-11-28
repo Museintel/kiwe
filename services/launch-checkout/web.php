@@ -147,7 +147,7 @@ function kiwe_checkout_action(
                 return 'Automatic renewal is cancelled. Your paid term is recorded below.';
             case 'open-start':
                 $checkout->limit('start-handoff', $account['id'], 20, 900);
-                return ['handoff' => $billing->handoff($account['id'], $purchaseId)];
+                return ['handoff' => $billing->handoff($account['id'], $purchaseId, $account['email'])];
             case 'request-withdrawal':
                 $_SESSION['tab'] = 'partner';
                 $checkout->limit('partner-withdrawal', $account['id'], 20, 3600);

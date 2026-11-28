@@ -277,7 +277,7 @@ ${selection}
 </form>`;
   return page(purchased ? project.domain : 'Choose your domain', `<p><a href="/projects">All projects</a>${project.workspace.type === 'agency' ? ` · <a href="/projects/agency">${escape(project.workspace.name)}</a>` : ' · Kiwe Launch'}</p>
 ${alert}${status}${domainForm}${siteSetupStep(project)}
-${project.site ? '' : hostingStep(project, managed)}${domainSetupStep(project, verifyDomainKey)}${connect}${moving ? '' : keyStep(project, keyEnabled, managedKey)}
+${project.site ? '' : hostingStep(project, managed)}${domainSetupStep(project, verifyDomainKey)}${!moving && project.managedSite?.ownerSetupUrl && !project.site ? `<p><a class="button" href="${escape(project.managedSite.ownerSetupUrl)}">Set your WordPress password</a> Use the email you verified when you started hosting, then return to connect WordPress.</p>` : ''}${connect}${moving ? '' : keyStep(project, keyEnabled, managedKey)}
 ${clientAccessPanel(project, clientAccess, invitation)}
 ${project.site && !moving ? `<p>${designContextButton(project.site)} <a class="button" href="/projects/${project.id}/pages">Pages &amp; Templates</a></p>${purchased ? `<p><a href="${escape(project.site.emailSettingsUrl)}">Verify your email sender in WordPress</a></p>` : ''}` : ''}
 ${!moving && project.key?.siteAuthenticated && project.key.state !== 'inactive' ? `<p><a class="button" href="/projects/${project.id}/homepage">Homepage draft</a></p>` : ''}`, true);

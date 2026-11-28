@@ -63,6 +63,14 @@ function managedProvider() {
     }
     return true;
   };
+  const ownerCheck = fileURLToPath(new URL('./managed-owner-check.php', import.meta.url));
+  const verifyWordPressOwner = async (domain, buyerEmail) => {
+    const command = await resolveSite(domain);
+    const response = await command(['eval-file', ownerCheck], {
+      KIWE_MANAGED_SITE_ORIGIN: 'https://' + domain, KIWE_MANAGED_BUYER_EMAIL: buyerEmail,
+    });
+    return response === 'verified';
+  };
   const setup = fileURLToPath(new URL('./managed-key-setup.php', import.meta.url));
   const connectKey = async (domain, code, { enableAuth = true } = {}) => {
     const command = await resolveSite(domain);
@@ -73,7 +81,7 @@ function managedProvider() {
     if (response !== 'verified') throw new Error('The site could not confirm its Key connection.');
     return true;
   };
-  return createHostingerProvider({ token, orderId, username, adminEmail, prepareWordPress, connectKey });
+  return createHostingerProvider({ token, orderId, username, adminEmail, prepareWordPress, verifyWordPressOwner, connectKey });
 }
 
 const startOrigin = configuredUrl('KIWE_START_ORIGIN', true);

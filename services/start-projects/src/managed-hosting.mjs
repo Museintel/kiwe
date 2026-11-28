@@ -10,7 +10,7 @@ function providerUnavailable() {
   return new StartError(502, 'hosting_unavailable', 'The hosting provider is temporarily unavailable. Check this project again to resume.');
 }
 
-export function createHostingerProvider({ token, orderId, username, adminEmail, prepareWordPress, connectKey, http = fetch, probe = requestSite }) {
+export function createHostingerProvider({ token, orderId, username, adminEmail, prepareWordPress, verifyWordPressOwner, connectKey, http = fetch, probe = requestSite }) {
   async function call(endpoint, init = {}) {
     const response = await http(api + endpoint, {
       ...init, redirect: 'error', signal: AbortSignal.timeout(10000),
@@ -45,7 +45,7 @@ export function createHostingerProvider({ token, orderId, username, adminEmail, 
   }
 
   return {
-    prepareWordPress, connectKey,
+    prepareWordPress, verifyWordPressOwner, connectKey,
     async reserve() {
       const reserved = await call('/domains/free-subdomains', { method: 'POST' });
       if (!freeDomain.test(reserved?.domain ?? '')) throw providerUnavailable();
@@ -66,7 +66,7 @@ export function createHostingerProvider({ token, orderId, username, adminEmail, 
       return entry ? result(entry, domain) : null;
     },
 
-    async start(domain) {
+    async start(domain, buyerEmail) {
       const accepted = await call('/orders/' + orderId + '/onboardings', {
         method: 'POST',
         body: JSON.stringify({
@@ -75,7 +75,7 @@ export function createHostingerProvider({ token, orderId, username, adminEmail, 
             language: 'en_US',
             admin: {
               user: 'kiwe_owner_' + randomBytes(5).toString('hex'),
-              email: adminEmail,
+              email: buyerEmail || adminEmail,
               password: 'Ki9!' + randomBytes(22).toString('base64url'),
             },
           },
@@ -100,7 +100,11 @@ export function createManagedHosting(projects, provider, keyConnections) {
 
   async function advance(accountId, details, job) {
     const project = { projectId: details.projectId };
-    let { domain, status, holdUntil } = job;
+    let { domain, status, holdUntil, buyerEmail } = job;
+    const handoff = job.retail && Boolean(provider.verifyWordPressOwner);
+    if (handoff && !buyerEmail) {
+      throw new StartError(409, 'managed_owner_required', 'Reopen this project from your verified Kiwe Launch account before setting up hosting.');
+    }
     if (!domain) {
       let reserved = job.registeredDomain;
       if (reserved) {
@@ -110,7 +114,7 @@ export function createManagedHosting(projects, provider, keyConnections) {
       } else {
         reserved = await provider.reserve();
       }
-      ({ domain, status, holdUntil } = projects.reserveManagedSite(accountId, details, reserved));
+      ({ domain, status, holdUntil, buyerEmail } = projects.reserveManagedSite(accountId, details, reserved));
     }
     const primary = domain === job.registeredDomain;
     const current = await provider.status(domain);
@@ -118,6 +122,9 @@ export function createManagedHosting(projects, provider, keyConnections) {
     if (current === 'failed') return projects.saveManagedStatus(accountId, details, 'needs_attention');
     if (current === 'completed') {
       let ready = await provider.wordpressReady(domain);
+      if (ready && handoff && !(await provider.verifyWordPressOwner(domain, buyerEmail))) {
+        return projects.saveManagedStatus(accountId, details, 'needs_attention');
+      }
       if (ready && provider.prepareWordPress) {
         const retail = Boolean(job.setupMode) || /^launch:[a-f0-9]{32}$/.test(accountId);
         ready = await provider.prepareWordPress(domain, retail, job.setupMode) !== false;
@@ -125,7 +132,7 @@ export function createManagedHosting(projects, provider, keyConnections) {
       if (ready && provider.connectKey && keyConnections?.managed) {
         ready = await keyConnections.provision(accountId, details, provider.connectKey);
       }
-      return projects.saveManagedStatus(accountId, details, ready ? 'ready' : 'provisioning');
+      return projects.saveManagedStatus(accountId, details, ready ? 'ready' : 'provisioning', ready && handoff);
     }
     if (current === 'running') return projects.saveManagedStatus(accountId, details, 'provisioning');
     if (projects.managedReservationExpired(accountId, details)) {
@@ -137,7 +144,7 @@ export function createManagedHosting(projects, provider, keyConnections) {
       return projects.saveManagedStatus(accountId, details, 'needs_attention');
     }
 
-    const accepted = await provider.start(domain);
+    const accepted = await provider.start(domain, handoff ? buyerEmail : undefined);
     return projects.saveManagedStatus(accountId, details, accepted === 'failed' ? 'needs_attention' : 'provisioning');
   }
 
