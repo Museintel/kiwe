@@ -1056,7 +1056,7 @@ final class KiweBilling
             || ($invoice['amount'] ?? null) !== $mandate['amount'] || ($invoice['amount_paid'] ?? null) !== $mandate['amount']
             || !$this->validPayment($payment, $mandate['amount'], 'INR')
             || !is_int($start) || !is_int($end) || $start < $mandate['start_at'] || $end <= $start
-            || ($pass ? ($end - $start < 365 * 86400 || $end - $start > 366 * 86400) : $end - $start > 32 * 86400)) {
+            || ($pass ? !kiwe_billing_annual_period_matches($start, $end) : $end - $start > 32 * 86400)) {
             throw new KiweCheckoutError('The paid renewal invoice does not match the approved amount or period.', 409);
         }
 

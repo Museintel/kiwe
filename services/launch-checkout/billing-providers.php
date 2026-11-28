@@ -72,3 +72,14 @@ function kiwe_billing_month_end(int $time, int $months): int
     return $next->setDate((int) $next->format('Y'), (int) $next->format('n'), min((int) $day->format('j'), (int) $next->format('t')))
         ->getTimestamp();
 }
+
+function kiwe_billing_annual_period_matches(int $start, int $end): bool
+{
+    $duration = $end - $start;
+    if ($duration >= 365 * 86400 && $duration <= 366 * 86400) return true;
+
+    // Razorpay can close the invoice period at midnight on its anniversary in India.
+    $anniversary = kiwe_billing_month_end($start, 12);
+    $midnight = (new DateTimeImmutable('@' . $anniversary))->setTimezone(new DateTimeZone('Asia/Kolkata'))->setTime(0, 0);
+    return $end === $midnight->getTimestamp();
+}

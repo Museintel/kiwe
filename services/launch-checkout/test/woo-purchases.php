@@ -179,10 +179,26 @@ $send = static function (string $name, string $id, array $payload) use ($billing
 $renewal = ['id' => 'pay_WebsiteCycle', 'invoice_id' => 'inv_WebsiteCycle', 'order_id' => 'order_WebsiteCycle',
     'amount' => $amountA, 'currency' => 'INR', 'status' => 'captured', 'amount_refunded' => 0];
 $through = kiwe_billing_month_end($starts, 1);
-$invoices['/invoices/' . $renewal['invoice_id']] = ['id' => $renewal['invoice_id'], 'payment_id' => $renewal['id'],
+$monthlyInvoicePath = '/invoices/' . $renewal['invoice_id'];
+$paidInvoice = ['id' => $renewal['invoice_id'], 'payment_id' => $renewal['id'],
     'order_id' => $renewal['order_id'], 'subscription_id' => $subA['id'], 'currency' => 'INR', 'status' => 'paid',
     'amount' => $amountA, 'amount_paid' => $amountA, 'billing_start' => $starts, 'billing_end' => $through];
-$send('subscription.charged', 'site-a-month-one', ['subscription' => ['entity' => [...$subA, 'status' => 'active']], 'payment' => ['entity' => $renewal]]);
+$invoices[$monthlyInvoicePath] = [...$paidInvoice, 'payment_id' => null, 'status' => 'issued', 'amount_paid' => 0];
+$send('subscription.pending', 'site-a-first-attempt-failed', [
+    'subscription' => ['entity' => [...$subA, 'status' => 'pending']],
+    'payment' => ['entity' => [...$renewal, 'id' => 'pay_WebsiteFirstAttempt', 'status' => 'failed']],
+]);
+$monthlyEvent = ['subscription' => ['entity' => [...$subA, 'status' => 'active']], 'payment' => ['entity' => $renewal]];
+expectWooDenied(fn () => $send('subscription.charged', 'site-a-month-one', $monthlyEvent), 409);
+$pending = $billing->status($buyer, $initial);
+expectWoo($pending['mandate']['status'] === 'pending' && $pending['paidThrough'] === $starts && !$pending['renewals'],
+    'An issued invoice and failed attempt must leave coverage unchanged.');
+$invoices[$monthlyInvoicePath] = $paidInvoice;
+$send('subscription.charged', 'site-a-month-one', $monthlyEvent);
+$send('subscription.charged', 'site-a-month-one', $monthlyEvent);
+$retried = $billing->status($buyer, $initial);
+expectWoo($retried['mandate']['status'] === 'active' && $retried['paidThrough'] === $through && count($retried['renewals']) === 1,
+    'A captured retry of the same invoice must restore the mandate and extend coverage once.');
 kiwe_checkout_action($checkout, $billing, ['id' => $buyer], 'cancel-renewal', $initial);
 expectWoo($billing->status($buyer, $initial)['mandate']['status'] === 'cancelled' && $billing->status($buyer, $initial)['paidThrough'] === $through
     && $billing->status($buyer, $second)['mandate']['status'] === 'created', 'Cancelling one site preserves the paid term and other mandate.');
@@ -240,6 +256,25 @@ $send('subscription.charged', 'pass-year-one', $annualEvent);
 expectWoo(count($billing->status($buyer, $passId)['renewals']) === 1
     && $billing->status($buyer, $passId)['paidThrough'] === $yearEnd
     && $billing->freelancerPass($buyer)['paidThrough'] === $passStart, 'Only a paid annual invoice extends future coverage once.');
+
+$india = new DateTimeZone('Asia/Kolkata');
+$nonLeapYear = (new DateTimeImmutable('@' . $yearEnd))->setTimezone($india)->modify('first day of January next year');
+if ($nonLeapYear->format('L') === '1') $nonLeapYear = $nonLeapYear->modify('+1 year');
+$boundary = $nonLeapYear->setTime(20, 18, 14);
+$boundaryEnd = $boundary->modify('+1 year')->setTime(0, 0);
+$nextAnnualPayment = [...$annualPayment, 'id' => 'pay_AnnualMidnight', 'invoice_id' => 'inv_AnnualMidnight',
+    'order_id' => 'order_AnnualMidnight'];
+$boundaryPath = '/invoices/' . $nextAnnualPayment['invoice_id'];
+$invoices[$boundaryPath] = [...$invoices[$invoicePath], 'id' => $nextAnnualPayment['invoice_id'],
+    'payment_id' => $nextAnnualPayment['id'], 'order_id' => $nextAnnualPayment['order_id'],
+    'billing_start' => $boundary->getTimestamp(), 'billing_end' => $boundaryEnd->modify('-1 day')->getTimestamp()];
+$boundaryEvent = [...$annualEvent, 'payment' => ['entity' => $nextAnnualPayment]];
+expectWooDenied(fn () => $send('subscription.charged', 'pass-midnight-renewal', $boundaryEvent), 409);
+$invoices[$boundaryPath]['billing_end'] = $boundaryEnd->getTimestamp();
+$send('subscription.charged', 'pass-midnight-renewal', $boundaryEvent);
+expectWoo($billing->status($buyer, $passId)['paidThrough'] === $boundaryEnd->getTimestamp()
+    && $billing->freelancerPass($buyer)['paidThrough'] === $passStart,
+    'Razorpay’s midnight anniversary must settle the exact annual period without granting future coverage early.');
 $billing->cancelRenewal($buyer, $passId);
 expectWoo($billing->freelancerPass($buyer)['active'] && $billing->status($buyer, $passId)['mandate']['status'] === 'cancelled',
     'Ending automatic renewal preserves paid access.');
