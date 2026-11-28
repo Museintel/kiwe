@@ -407,7 +407,7 @@
     },
     {
       "source": "wp-content/mu-plugins/dsa/includes/Access/WordPress_Role_Access_Service.php",
-      "sha256": "af83563f8826309fa0975e2377405af9aea55d15845491a6e805ecb46546bb66",
+      "sha256": "dfdeb3b41ec0f530b3f9a9b984f6234707e941975695328742f847b8cdd89f2e",
       "symbols": [
         {
           "kind": "method",
@@ -617,17 +617,17 @@
         {
           "kind": "method",
           "name": "guard_ajax",
-          "line": 589
+          "line": 590
         },
         {
           "kind": "method",
           "name": "guard_rest",
-          "line": 609
+          "line": 610
         },
         {
           "kind": "method",
           "name": "deny",
-          "line": 707
+          "line": 708
         }
       ]
     },
@@ -8795,7 +8795,7 @@
     },
     {
       "source": "wp-content/mu-plugins/dsa/includes/PhoneKey/PhoneKey_Bridge.php",
-      "sha256": "f0dd236bf957171e663965cabaa0c18ed7fa1471e153de651286f97b096038bc",
+      "sha256": "56bab7421de1f71277066d12bfd7661ba28c2fc0aaa799869c8a2014a9c447e6",
       "symbols": [
         {
           "kind": "method",
@@ -8824,178 +8824,183 @@
         },
         {
           "kind": "method",
+          "name": "managed_email",
+          "line": 58
+        },
+        {
+          "kind": "method",
           "name": "signup_roles",
-          "line": 56
+          "line": 78
         },
         {
           "kind": "method",
           "name": "save_admin_settings",
-          "line": 61
+          "line": 83
         },
         {
           "kind": "hook",
           "name": "pre_update_option_pk_settings_v3",
-          "line": 80
+          "line": 102
         },
         {
           "kind": "method",
           "name": "discussion_configuration",
-          "line": 87
+          "line": 109
         },
         {
           "kind": "method",
           "name": "discussion_device_key",
-          "line": 91
+          "line": 113
         },
         {
           "kind": "method",
           "name": "discussion_own_contact",
-          "line": 100
+          "line": 122
         },
         {
           "kind": "method",
           "name": "discussion_start_identity",
-          "line": 108
+          "line": 130
         },
         {
           "kind": "hook",
           "name": "option_pk_settings_v3",
-          "line": 121
+          "line": 143
         },
         {
           "kind": "hook",
           "name": "default_option_pk_settings_v3",
-          "line": 121
+          "line": 143
         },
         {
           "kind": "method",
           "name": "normalize_public_phone",
-          "line": 126
+          "line": 148
         },
         {
           "kind": "method",
           "name": "campaign_contact",
-          "line": 131
+          "line": 153
         },
         {
           "kind": "method",
           "name": "__construct",
-          "line": 146
+          "line": 168
         },
         {
           "kind": "method",
           "name": "is_available",
-          "line": 150
+          "line": 172
         },
         {
           "kind": "method",
           "name": "account_verified",
-          "line": 154
-        },
-        {
-          "kind": "method",
-          "name": "verified_accounts",
-          "line": 159
-        },
-        {
-          "kind": "method",
-          "name": "security_completion",
           "line": 176
         },
         {
           "kind": "method",
-          "name": "can_send_email_verification",
-          "line": 179
-        },
-        {
-          "kind": "method",
-          "name": "email_verified",
-          "line": 180
-        },
-        {
-          "kind": "method",
-          "name": "send_email_verification",
+          "name": "verified_accounts",
           "line": 181
         },
         {
           "kind": "method",
-          "name": "admin_enrollment_steps",
-          "line": 186
+          "name": "security_completion",
+          "line": 198
         },
         {
           "kind": "method",
-          "name": "admin_enrollment_url",
-          "line": 197
-        },
-        {
-          "kind": "method",
-          "name": "verified_factors",
+          "name": "can_send_email_verification",
           "line": 201
         },
         {
           "kind": "method",
-          "name": "provider_ready",
+          "name": "email_verified",
+          "line": 202
+        },
+        {
+          "kind": "method",
+          "name": "send_email_verification",
+          "line": 203
+        },
+        {
+          "kind": "method",
+          "name": "admin_enrollment_steps",
           "line": 208
         },
         {
           "kind": "method",
-          "name": "notification_ready",
-          "line": 212
+          "name": "admin_enrollment_url",
+          "line": 219
         },
         {
           "kind": "method",
-          "name": "send_notification",
-          "line": 216
+          "name": "verified_factors",
+          "line": 223
         },
         {
           "kind": "method",
-          "name": "report_fallback",
-          "line": 224
-        },
-        {
-          "kind": "method",
-          "name": "public_data",
+          "name": "provider_ready",
           "line": 230
         },
         {
           "kind": "method",
+          "name": "notification_ready",
+          "line": 234
+        },
+        {
+          "kind": "method",
+          "name": "send_notification",
+          "line": 238
+        },
+        {
+          "kind": "method",
+          "name": "report_fallback",
+          "line": 246
+        },
+        {
+          "kind": "method",
+          "name": "public_data",
+          "line": 252
+        },
+        {
+          "kind": "method",
           "name": "boot_data",
-          "line": 245
+          "line": 267
         },
         {
           "kind": "method",
           "name": "config_data",
-          "line": 276
+          "line": 298
         },
         {
           "kind": "method",
           "name": "user_data",
-          "line": 296
+          "line": 318
         },
         {
           "kind": "method",
           "name": "purchase_gate_state",
-          "line": 397
+          "line": 419
         },
         {
           "kind": "method",
           "name": "avatar_url",
-          "line": 402
+          "line": 424
         },
         {
           "kind": "method",
           "name": "cart_data",
-          "line": 416
+          "line": 438
         },
         {
           "kind": "method",
           "name": "account_links",
-          "line": 422
+          "line": 444
         },
         {
           "kind": "method",
           "name": "request_uri",
-          "line": 444
+          "line": 466
         }
       ]
     },
