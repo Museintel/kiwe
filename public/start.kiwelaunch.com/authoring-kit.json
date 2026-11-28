@@ -1,9 +1,9 @@
 {
   "schema": "kiwe.authoring-kit.v1",
   "contractVersion": "9.12",
-  "releaseId": "9.12-9ecc11da6e79",
+  "releaseId": "9.12-ed67ea1b7040",
   "canonicalStart": "https://start.kiwelaunch.com/start.md",
-  "pinnedStart": "https://start.kiwelaunch.com/v/9.12-9ecc11da6e79/start.md",
+  "pinnedStart": "https://start.kiwelaunch.com/v/9.12-ed67ea1b7040/start.md",
   "firstPrompt": "PROMPT.txt",
   "sharedContext": "contracts/authoring-delivery.md",
   "files": [
@@ -170,12 +170,12 @@
     {
       "path": "README.md",
       "bytes": 1428,
-      "sha256": "40658c7be53f80211c5023c2269a9fc92bdff8dc818d0e211227555518dc2c73"
+      "sha256": "1414c3434450b39a32c140f45fb635cec5306a057371e5a2fd4926bcf5829b39"
     },
     {
       "path": "reference/index.json",
       "bytes": 15545,
-      "sha256": "3a7e07f42bf6643df796beb6df994f6b8810a613f7221454d586f09dcafe2708"
+      "sha256": "01752ee86d574ff696c4198cdf628663e672cf847ad3654185a91c93ef2ad5e7"
     },
     {
       "path": "reference/source/docs/BRICKS-ICON-LIBRARY.md",
@@ -199,8 +199,8 @@
     },
     {
       "path": "reference/source/docs/FRONTEND-ATTRIBUTES.md",
-      "bytes": 13528,
-      "sha256": "a5b157113430ecc7c784160d88bf701bdc0fe09f25be809addb78fd1a9398fd1"
+      "bytes": 13893,
+      "sha256": "ba913393e0dc6f0ee958c60a9a2831a08c6d84eda68b111eeaeb48b24c2ee3fd"
     },
     {
       "path": "reference/source/kiwe-ai-toolkit/reference/bricks-elements.json",
@@ -220,7 +220,7 @@
     {
       "path": "reference/source/packages/seam-contracts/generated/kiwe-token-catalog.json",
       "bytes": 14317,
-      "sha256": "8e0a48f41a770022e21d1e5cc4b80d3a8799e9d380c4b9bbbb4a1dfca0ec97fd"
+      "sha256": "aca2b4b572a1da078ae64fb67bdeb3586d28265481ff66ab2b9e4b475832e1c5"
     },
     {
       "path": "reference/source/packages/seam-contracts/schemas/kiwe.appsite-package.v1.schema.json",
@@ -404,6 +404,6 @@
     }
   ],
   "archive": "https://start.kiwelaunch.com/start-authoring-kit.zip",
-  "archiveBytes": 243258,
-  "archiveSha256": "51976fe5784b647d2602e8bbb7a5a4dceb4b1d7d3c39d667eab8c986ceda7269"
+  "archiveBytes": 243405,
+  "archiveSha256": "facf7a9cc7ba28135675aa3b7a06ac718c2e7501bfc90b76ca200ca37fc86781"
 }
