@@ -15,9 +15,9 @@ final class Design_Service {
  private function guide():array {
   $store=Store_App_Service::enabled();
   return['schema'=>'kiwe.mcp-design-guide.v1','website'=>Urls::issuer(),'readOnly'=>true,
-   'start'=>['entry'=>'https://start.kiwelaunch.com/start.md','manifest'=>'https://start.kiwelaunch.com/command-manifest.json','kit'=>'https://start.kiwelaunch.com/start-authoring-kit.zip','library'=>'https://start.kiwelaunch.com/library/catalog.json','versionPolicy'=>'Read and pin the actual matching Start release and resource hashes once. Installed Core/MCP versions do not identify a Start release.'],
+   'start'=>['entry'=>'https://start.kiwelaunch.com/start.md','manifest'=>'https://start.kiwelaunch.com/command-manifest.json','kit'=>'https://start.kiwelaunch.com/start-authoring-kit.zip','library'=>'https://start.kiwelaunch.com/library/catalog.json','skill'=>'https://start.kiwelaunch.com/library/source/kiwe-ai-toolkit/skills/kiwe/SKILL.md','versionPolicy'=>'Read and pin the actual matching Start release and resource hashes once. Installed Core/MCP versions do not identify a Start release.'],
    'workflow'=>['/ideate writes the page-relevant brief from the current native facts.','/preview approves that brief and creates runnable raw source, real assets and a closed semantic map.','After acceptance, /seam prepares a separate design-preserving Framework source package.','Only Seam emits production Bricks JSON. Native import and publication need separate exact review.'],
-   'capture'=>['operation'=>'mcp.design.read','areas'=>['sitegraph','framework','catalogue'],'chunkBytes'=>self::CHUNK_BYTES,'maximumBytes'=>self::MAX_BYTES,'continuation'=>'Start at part0. For every later part repeat the exact selection and first response sha256 as expected. Decode base64, concatenate in part order and verify total bytes/hash. A changed native state refuses continuation.','cataloguePolicy'=>'Native public selected-media and published records only. Posts/pages/media/products use eight records per page; terms/menus use one bounded native result and reject later pages. Use search for narrower term sets. No draft, account, order or arbitrary metadata export.'],
+   'capture'=>['operation'=>'mcp.design.read','areas'=>['sitegraph','framework','catalogue','authoring'],'chunkBytes'=>self::CHUNK_BYTES,'maximumBytes'=>self::MAX_BYTES,'continuation'=>'Start at part0. For every later part repeat the exact selection and first response sha256 as expected. Decode base64, concatenate in part order and verify total bytes/hash. A changed native state refuses continuation.','cataloguePolicy'=>'Native public selected-media and published records only. Posts/pages/media/products use eight records per page; terms/menus use one bounded native result and reject later pages. Use search for narrower term sets. No draft, account, order or arbitrary metadata export.'],
    'storeAvailable'=>$store,'bricksAvailable'=>defined('BRICKS_VERSION'),
    'pageChecklist'=>array_merge(['Home','Header','Footer','About when applicable','Contact and named Forms','Posts index, Single Post and post archives when applicable','Search/empty/error states','Privacy and Terms with owner-provided policies'], $store?['Shop','Product category/archive with active category rail','Single Product including weight, bookmark/wishlist, Share and contextual Chat','Native Cart and Checkout','Native Order payment and Thank-you endpoints','Account and order recovery states']:[]),
    'deliverables'=>['Runnable HTML, CSS and JavaScript','Real used assets and provenance','ideate/kiwe-ideate-discovery.json','seam/seam-map.json and unchanged seam/site-graph.json when cited','authoring/mcp-design-receipt.json','Pinned start/ kit and bootstrap receipt','Truthful preview/browser receipt and responsive evidence'],
@@ -45,6 +45,7 @@ final class Design_Service {
   return$selection;
  }
  private function document(array $selection):array {
+  if ($selection['area'] === 'authoring') return $this->homepage_graph(true, true);
   $plugin=\DSA\Plugin::instance();
   if($selection['area']==='sitegraph'){
    $graph=new \DSA\AI\Site_Graph_Service($plugin->settings(),$plugin->modules());
@@ -154,7 +155,7 @@ final class Design_Service {
   return ['resultJson'=>$json];
  }
 
- public function homepage(bool $document = false): array {
+ private function homepage_graph(bool $document, bool $authoring): array {
   if (!self::allowed()) throw new \RuntimeException('Public design evidence is unavailable.');
   $plugin = \DSA\Plugin::instance();
   $graph = new \DSA\AI\Site_Graph_Service($plugin->settings(), $plugin->modules());
@@ -194,13 +195,13 @@ final class Design_Service {
   $tags = [];
   foreach ((array)($bricks['dynamicTags'] ?? []) as $tag) {
    $name = trim((string)($tag['name'] ?? ''), '{}');
-   if (in_array($name, $labels, true)) $tags[] = ['name'=>'{'.$name.'}'];
+   if ($authoring || in_array($name, $labels, true)) $tags[] = ['name'=>'{'.$name.'}'];
   }
   $modules = $packet['siteGraph']['kiwe']['modules'] ?? [];
   $enabled = [];
   foreach ((array)($modules['items'] ?? []) as $module) {
    $id = $module['id'] ?? '';
-   if (in_array($id, ['search','cart'], true) && false !== ($module['enabled'] ?? true)) $enabled[] = ['id'=>$id];
+   if (($authoring || in_array($id, ['search','cart'], true)) && $id !== '' && false !== ($module['enabled'] ?? true)) $enabled[] = ['id'=>$id];
   }
   $fields = (array)($packet['dynamicBindings']['fields'] ?? []);
   $store = Store_App_Service::enabled();
@@ -239,7 +240,49 @@ final class Design_Service {
    $brief['dynamicBindings']['fields'] += array_intersect_key($fields, array_fill_keys(
     ['contact.email','contact.phone','contact.emailUrl','contact.phoneUrl','about.story'], true));
   }
+  if ($authoring) {
+   $brief['seamDesignContext'] = $packet['seamDesignContext'];
+   unset($brief['seamDesignContext']['about']['founder']['userId']);
+   if ($store && !empty($brief['seamDesignContext']['contentPlan']['highlightBestsellers'])) {
+    $visibility = wc_get_product_visibility_term_ids();
+    $exclude = array_filter([$visibility['exclude-from-catalog'] ?? 0, 'yes' === get_option('woocommerce_hide_out_of_stock_items') ? ($visibility['outofstock'] ?? 0) : 0]);
+    $args = ['post_type'=>'product','post_status'=>'publish','has_password'=>false,'posts_per_page'=>4,
+     'fields'=>'ids','no_found_rows'=>true,'meta_key'=>'total_sales','orderby'=>'meta_value_num','order'=>'DESC'];
+    if ($exclude) $args['tax_query'] = [['taxonomy'=>'product_visibility','field'=>'term_taxonomy_id','terms'=>$exclude,'operator'=>'NOT IN']];
+    $brief['catalog']['bestsellers'] = [];
+    foreach ((new \WP_Query($args))->posts as $id) {
+     $product = wc_get_product($id);
+     if (!$product || $product->get_total_sales() < 1) continue;
+     $image = $product->get_image_id();
+     $brief['catalog']['bestsellers'][] = ['id'=>$id,'title'=>$clean($product->get_name(),160),'url'=>get_permalink($id),
+      'image'=>$image ? (string)wp_get_attachment_image_url($image,'large') : '', 'alt'=>$clean(get_post_meta($image,'_wp_attachment_image_alt',true),200)];
+    }
+   }
+   $brief['dynamicBindings'] = $packet['dynamicBindings'];
+   $brief['siteGraph']['bricks']['queryLoopTypes'] = array_values(array_filter(array_column((array)($bricks['queryLoopTypes'] ?? []), 'objectType')));
+   $brief['siteGraph']['kiwe']['apps'] = $packet['siteGraph']['kiwe']['apps'] ?? [];
+   $brief['siteGraph']['kiwe']['links'] = $packet['siteGraph']['kiwe']['links'] ?? [];
+   $vocabulary = \DSA\Design\Seam_Vocabulary_Schema::contract();
+   $semantics = [];
+   foreach (($vocabulary['attributes'] ?? []) as $definition) {
+    if (!empty($definition['attribute']) && !empty($definition['values'])) $semantics[$definition['attribute']] = $definition['values'];
+   }
+   $install = $vocabulary['capabilityAttributes']['groups']['appInstall'] ?? [];
+   $brief['authoring'] = [
+    'schema'=>'kiwe.page-design-evidence.v1', 'assets'=>Authoring_Media::collect($brief['seamDesignContext']),
+    'semanticAttributes'=>$semantics,
+    'nativeActions'=>(($install['status'] ?? '') === 'live' ? array_column($install['attributes'],'attribute') : []),
+    'commands'=>['/ideate','/preview','/seam'], 'entry'=>'https://start.kiwelaunch.com/start.md',
+   ];
+  } else {
+   $brief['authoringEvidence'] = ['operation'=>'mcp.design.read', 'area'=>'authoring'];
+  }
   $brief['revision'] = 'sha256:'.hash('sha256', (string)wp_json_encode($brief));
+  return $brief;
+ }
+
+ public function homepage(bool $document = false): array {
+  $brief = $this->homepage_graph($document, false);
   $json = wp_json_encode($brief, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
   if (!is_string($json) || strlen($json) > 24000) throw new \RuntimeException('The homepage brief exceeds its allowed size.');
   return ['resultJson'=>$json];

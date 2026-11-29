@@ -183,6 +183,7 @@
         "includes/MCP/App_Guidance.php",
         "includes/MCP/Audit_Service.php",
         "includes/MCP/Auth_Context.php",
+        "includes/MCP/Authoring_Media.php",
         "includes/MCP/Authoring_Provider.php",
         "includes/MCP/Authoring_Service.php",
         "includes/MCP/Authorization_Service.php",

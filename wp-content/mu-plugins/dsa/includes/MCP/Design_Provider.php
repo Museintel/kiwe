@@ -7,7 +7,7 @@ final class Design_Provider {
  public static function input_schema():array {
   $text=static fn($n)=>['type'=>'string','maxLength'=>$n];
   return['type'=>'object','properties'=>[
-   'area'=>['type'=>'string','enum'=>['guide','sitegraph','framework','catalogue'],'maxLength'=>30],
+   'area'=>['type'=>'string','enum'=>['guide','sitegraph','framework','catalogue','authoring'],'maxLength'=>30],
    'resource'=>['type'=>'string','enum'=>['products','posts','pages','media','terms','menus'],'maxLength'=>30],
    'page'=>['type'=>'integer','minimum'=>1,'maximum'=>1000],
    'search'=>$text(80),'taxonomy'=>$text(80),'postType'=>$text(80),
