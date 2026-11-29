@@ -376,7 +376,9 @@ ${error}${nativeNote}${designContext}${request}`, true);
   }
   const ready = draft.status !== 'waiting_for_design';
   const coverage = draft.bindings?.coverage;
-  const evidence = coverage ? `<p>Reviewed ${Number(coverage.considered)} image references. This page uses ${Number(coverage.placed)}. The design record assigns the others to their intended surfaces.</p>` : '';
+  const evidence = coverage ? `<p>Reviewed ${Number(coverage.considered)} client and site image references. This page uses ${Number(coverage.placed)}.${
+    coverage.creative ? ' Creative media added: ' + Number(coverage.creative) + '.' : ''
+  }${coverage.omitted ? ' Deliberate omissions recorded: ' + Number(coverage.omitted) + '.' : ''}</p>` : '';
   const status = draft.status === 'approved' ? 'Approved for Seam conversion.'
     : ready ? 'Ready for your review.' : options.generator ? 'The design request is saved.' : 'Waiting for your connected AI to prepare the design.';
   const preview = ready ? `<iframe class="homepage-preview" title="${escape(label)} preview" sandbox="allow-scripts"

@@ -241,7 +241,7 @@ function mcpTools(projects, siteConnections, managedHosting, domainProof, keyCon
     description: 'Design the current homepage using the supplied Kiwe skill, native evidence, asset dispositions, authored HTML and CSS. Return the private owner review link.',
     inputSchema: homeSubmitInput,
     annotations: { destructiveHint: false, idempotentHint: true },
-  }, (input) => run(() => result('Homepage preview is ready for owner review', homepage.submit(accountId, input))));
+  }, (input) => run(async () => result('Homepage preview is ready for owner review', await homepage.submit(accountId, input))));
   server.registerTool('kiwe_start_revise_homepage', {
     description: 'Start one further homepage revision using the exact feedback requested by the owner. Use the fresh WordPress authorization tool to update its business facts.',
     inputSchema: homeRevisionInput,
@@ -263,7 +263,7 @@ function mcpTools(projects, siteConnections, managedHosting, domainProof, keyCon
     description: 'Design the selected page from the approved homepage direction and the native Design Context. Preserve its native controls and return the owner review link.',
     inputSchema: documentSubmitInput,
     annotations: { destructiveHint: false, idempotentHint: true },
-  }, (input) => run(() => result('Document preview is ready for owner review', homepage.submit(accountId, input))));
+  }, (input) => run(async () => result('Document preview is ready for owner review', await homepage.submit(accountId, input))));
   server.registerTool('kiwe_start_revise_document', {
     description: 'Revise one requested document using the human’s feedback. Set regenerate to start with a new layout from the same approved homepage direction.',
     inputSchema: documentRevisionInput,
@@ -663,7 +663,8 @@ export function createStartServer({ projects, startOrigin, checkoutOrigin, launc
         const mediaOrigin = previewImageOrigins(files,project.site.url).join(' ');
         const hash = (contents) => "'sha256-" + createHash('sha256').update(contents).digest('base64') + "'";
         response.setHeader('Content-Security-Policy', "sandbox allow-scripts; default-src 'none'; script-src " + hash(files['preview.js'])
-          + "; style-src " + hash(files['styles.css']) + "; img-src " + mediaOrigin + "; form-action 'none'; base-uri 'none'; frame-ancestors 'self'");
+          + "; style-src " + hash(files['styles.css']) + "; img-src " + mediaOrigin
+          + "; media-src " + new URL(project.site.url).origin + "; form-action 'none'; base-uri 'none'; frame-ancestors 'self'");
         response.setHeader('X-Robots-Tag', 'noindex, nofollow');
         response.setHeader('Referrer-Policy', 'no-referrer');
         return send(response, 200, previewSource(files));

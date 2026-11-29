@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {buildAuthored} from '../src/authored-design.mjs';
 import {homepageBrief, previewSource, seamSource, fingerprint} from '../src/homepage-source.mjs';
-import {readAuthoringGraph,previewImageOrigins} from '../src/design-evidence.mjs';
+import {readAuthoringGraph,previewImageOrigins,verifyCreativeMedia} from '../src/design-evidence.mjs';
 const origin='https://design.example';
 function fixture(){
  const profile='https://media.design.example/owner.png';
@@ -39,4 +39,50 @@ test('an incomplete or altered multi-part native snapshot cannot open an authore
  };
  assert.deepEqual(JSON.parse(await readAuthoringGraph(read,origin)),graph);
  await assert.rejects(readAuthoringGraph(args=>{const result=read(args);const row=JSON.parse(result.resultJson);if(args.part)row.dataBase64='';return {resultJson:JSON.stringify(row)}},origin));
+});
+
+test('a real named illustration can inspire a new pose, alongside factual photography and a new headline',()=>{
+ const {graph,proposal,build}=fixture();
+ graph.authoring.assets['home-mascot']={url:origin+'/mascot.png',source:'published-home',role:'mascot'};
+ proposal.plan.assets.push({keys:['home-mascot'],use:'other-surface',surface:'About',reason:'Keep the original in the brand history.'});
+ proposal.html=proposal.html.replace('</main>','<img data-kiwe-design-asset="creative-pose" src="'+origin+'/wp-content/uploads/pose.webp" alt="The illustrated mascot in a new pose"></main>');
+ proposal.plan.creativeMedia={'creative-pose':{mediaId:50,url:origin+'/wp-content/uploads/pose.webp',
+   type:'image',provenance:'adapted',basedOn:['home-mascot'],reason:'A profile view makes the mascot part of the composition.'}};
+ assert.deepEqual(build().notes.coverage,{considered:2,placed:1,otherSurfaces:1,creative:1});
+ proposal.plan.creativeMedia['creative-pose'].basedOn=[];
+ assert.throws(build,/original artwork/);
+});
+
+test('an intentional omission of old artwork can open for review',()=>{
+ const {graph,proposal,build}=fixture();
+ graph.authoring.assets['home-mascot']={url:origin+'/mascot.png',source:'published-home',role:'mascot'};
+ proposal.plan.assets.push({keys:['home-mascot'],use:'other-surface',surface:'About',reason:'Retain the original in its history.'});
+ assert.throws(build,/mascot/);
+ proposal.plan.assets.at(-1).use='omitted';
+ proposal.plan.assets.at(-1).surface='Homepage';
+ proposal.plan.assets.at(-1).reason='A looping studio film will establish the art direction for this proposal.';
+ assert.equal(build().notes.coverage.omitted,1);
+});
+
+test('hosted films use real same-site media with controls',async()=>{
+ const {proposal,build}=fixture();
+ const url=origin+'/wp-content/uploads/studio.mp4';
+ const key='creative-film';
+ proposal.html=proposal.html.replace('</main>','<video controls preload="metadata" aria-label="A studio tour" data-kiwe-design-asset="'+key+'" src="'+url+'"></video></main>');
+ const media={[key]:{mediaId:127,url,type:'video',provenance:'original',reason:'A short studio tour introduces the space.'}};
+ proposal.plan.creativeMedia=media;
+ assert.match(build().files['index.html'],/<video controls=""/);
+ const seen=[];
+ const request=async(site,target,{method='GET'}={})=>{
+  seen.push(method);
+  assert.equal(site,origin);
+  return method==='HEAD'?{type:'video/mp4'}:{body:JSON.stringify({id:127,source_url:url,mime_type:'video/mp4'})};
+ };
+ await verifyCreativeMedia(origin,media,request);
+ assert.deepEqual(seen,['GET','HEAD']);
+ await assert.rejects(verifyCreativeMedia(origin,media,async()=>({body:'{"id":128}'})),/Verify the public WordPress Media/);
+ proposal.html=proposal.html.replace(' controls','');
+ assert.throws(build,/accessible controls/);
+ proposal.plan.creativeMedia[key].url='https://other.example/wp-content/uploads/studio.mp4';
+ assert.throws(build,/Invalid website endpoint/);
 });

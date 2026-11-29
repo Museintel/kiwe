@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { parseFragment } from 'parse5';
-import { checkDesignCoverage } from './design-evidence.mjs';
+import { checkDesignCoverage, creativeMediaUrl } from './design-evidence.mjs';
 import { escape, fingerprint, homepageDesign, seamBindings, seamPackage } from './homepage-source.mjs';
 import { buildDocument } from './document-source.mjs';
 
@@ -12,10 +12,18 @@ export const authoredDesign = z.strictObject({
   plan: z.strictObject({
     revision: z.string(), target: z.string(), direction: note,
     context: z.record(z.string(),note),
-    assets: z.array(z.strictObject({keys:z.array(z.string()).min(1), use:z.enum(['placed','other-surface']), surface:note, reason:note})),
+    assets: z.array(z.strictObject({keys:z.array(z.string()).min(1), use:z.enum(['placed','other-surface','omitted']), surface:note, reason:note})),
+    creativeMedia: z.record(z.string().regex(/^creative-[a-z0-9][a-z0-9-]{0,59}$/), z.strictObject({
+      mediaId: z.int().positive(),
+      url: z.string().max(2048),
+      type: z.enum(['image','video']),
+      provenance: z.enum(['original','generated','adapted']),
+      basedOn: z.array(z.string()).max(12).optional(),
+      reason: note,
+    })).refine(media=>Object.keys(media).length<=12,'Submit up to 12 original media files per page.').optional(),
   }),
 });
-const elements = new Set('main section article div picture img header footer nav aside h1 h2 h3 h4 h5 h6 p dl dt dd ul ol li a span strong b em i small figure figcaption blockquote br hr button'.split(' '));
+const elements = new Set('main section article div picture img video header footer nav aside h1 h2 h3 h4 h5 h6 p dl dt dd ul ol li a span strong b em i small figure figcaption blockquote br hr button'.split(' '));
 const attributes = new Set('id class lang dir title role href src alt width height loading decoding fetchpriority type data-dsa-hide-dock data-kiwe-design-asset'.split(' '));
 const voids = new Set(['img','hr','br']);
 const projectUrl = (origin, value) => {
@@ -27,6 +35,10 @@ const projectUrl = (origin, value) => {
 // Preserve the designer's HTML hierarchy and CSS. Native stitches are constructed only from the captured site.
 export function buildAuthored(brief, graphText, input) {
   const design = authoredDesign.parse(input);
+  const creative = design.plan.creativeMedia ?? {};
+  for (const medium of Object.values(creative)) {
+    if (creativeMediaUrl(brief.website,medium.url) !== medium.url) throw Error('Use the exact file URL from WordPress Media.');
+  }
   const graph = JSON.parse(graphText);
   const target = brief.target?.id ?? 'home';
   const bindings = seamBindings(graph);
@@ -107,18 +119,26 @@ export function buildAuthored(brief, graphText, input) {
         ['single-post','single-product'].includes(target) && (v !== 'wishlist' || (target === 'single-product' && graph.siteGraph.woocommerce.active));
       const record = k === 'data-kiwe-save-id' && v === '{post_id}' && attrs['data-kiwe-save'] && bindings.tags.has('{post_id}');
       const semantic = graph.authoring.semanticAttributes?.[k]?.includes(v);
-      if (!attributes.has(k) && !/^aria-[a-z-]+$/.test(k) && !installer && !save && !record && !semantic) throw Error('Unsupported design attribute: ' + k);
+      const videoSetting = name === 'video' && (['controls','playsinline','muted','loop','autoplay'].includes(k)
+        || k === 'preload' && ['none','metadata'].includes(v));
+      if (!attributes.has(k) && !/^aria-[a-z-]+$/.test(k) && !installer && !save && !record && !semantic && !videoSetting) throw Error('Unsupported design attribute: ' + k);
       if (k === 'href' && !v.startsWith('#')) projectUrl(brief.website,v);
       if (k === 'src') {
         const url = new URL(v);
-        if (name !== 'img' || url.protocol !== 'https:' || url.username || url.password) throw Error('Use a public native image URL.');
+        if (!['img','video'].includes(name) || url.protocol !== 'https:' || url.username || url.password) throw Error('Use a public native media URL.');
       }
       if (!record && /[{}\[\]<>]/.test(v)) throw Error('Use literal page attributes.');
       return ' ' + k + '="' + escape(v) + '"';
     }).join('');
     if (name === 'img') {
-      if (!attrs.src || attrs.alt === undefined || !attrs['data-kiwe-design-asset']) throw Error('Identify the native source and alternative text for this image.');
+      if (!attrs.src || attrs.alt === undefined || !attrs['data-kiwe-design-asset']) throw Error('Identify the media source and alternative text for this image.');
       pictures.push({url: attrs.src, keys:attrs['data-kiwe-design-asset'].split(/\s+/)});
+    }
+    if (name === 'video') {
+      const id = attrs['data-kiwe-design-asset'];
+      if (!Object.hasOwn(creative,id) || !attrs.src || !Object.hasOwn(attrs,'controls')
+        || Object.hasOwn(attrs,'autoplay') && !Object.hasOwn(attrs,'muted')) throw Error('Use verified creative video with accessible controls.');
+      pictures.push({url:attrs.src, keys:[id], type:'video'});
     }
     return '<' + name + publicAttrs + extra + '>' + (voids.has(name) ? '' : (text ?? children()) + '</' + name + '>');
   }

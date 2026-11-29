@@ -1,7 +1,41 @@
 import { createHash } from 'node:crypto';
+import { requestSite, siteUrl } from './site-network.mjs';
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 export const designSkill = 'https://start.kiwelaunch.com/library/source/kiwe-ai-toolkit/skills/kiwe/SKILL.md';
+
+const mediaTypes = {
+  image: new Set(['image/jpeg','image/png','image/webp','image/gif','image/avif']),
+  video: new Set(['video/mp4','video/webm']),
+};
+
+export function creativeMediaUrl(website, value) {
+  const url = siteUrl(new URL(website).origin, value);
+  if (url.search || !url.pathname.startsWith('/wp-content/uploads/')) {
+    throw Error('Use the public file URL of the website’s WordPress Media record.');
+  }
+  return url.href;
+}
+
+export async function verifyCreativeMedia(website, media = {}, request = requestSite) {
+  const origin = new URL(website).origin;
+  await Promise.all(Object.entries(media).map(async ([key, entry]) => {
+    try {
+      const url = creativeMediaUrl(origin, entry.url);
+      const endpoint = new URL('/wp-json/wp/v2/media/' + entry.mediaId, origin);
+      endpoint.searchParams.set('_fields', 'id,source_url,mime_type');
+      const { body } = await request(origin, endpoint.href);
+      const record = JSON.parse(body);
+      if (record.id !== entry.mediaId || record.source_url !== url || !mediaTypes[entry.type]?.has(record.mime_type)) {
+        throw Error('Media record differs from the proposal.');
+      }
+      const { type } = await request(origin,url,{method:'HEAD',headers:{Accept:record.mime_type}});
+      if (type.split(';')[0].trim() !== record.mime_type) throw Error('The media file differs from its WordPress record.');
+    } catch {
+      throw Error('Verify the public WordPress Media record and file for ' + key + '.');
+    }
+  }));
+}
 
 export function previewImageOrigins(files, website) {
   const origins = new Set([new URL(website).origin]);
@@ -64,10 +98,15 @@ export function checkDesignCoverage(graph, target, plan, pictures) {
     fail('The design decisions must describe this page and native revision.');
   }
   const assets = graph.authoring.assets;
+  const creative = plan.creativeMedia ?? {};
+  for (const [key, entry] of Object.entries(creative)) {
+    if (Object.hasOwn(assets,key) || (entry.provenance === 'adapted' && !entry.basedOn?.length)
+        || entry.basedOn?.some(id => !Object.hasOwn(assets,id))) fail('Record the original artwork for ' + key + '.');
+  }
   const choices = new Map();
   for (const group of plan.assets ?? []) {
     if (!Array.isArray(group.keys) || !group.keys.length || !group.reason?.trim() ||
-        !['placed','other-surface'].includes(group.use) || !group.surface?.trim()) fail('Describe where each asset belongs and why.');
+        !['placed','other-surface','omitted'].includes(group.use) || !group.surface?.trim()) fail('Describe where each asset belongs and why.');
     for (const key of group.keys) {
       if (!Object.hasOwn(assets, key) || choices.has(key)) fail('An asset decision is unknown or repeated: ' + key);
       choices.set(key, group);
@@ -76,8 +115,15 @@ export function checkDesignCoverage(graph, target, plan, pictures) {
   const missing = Object.keys(assets).filter(key => !choices.has(key));
   if (missing.length) fail('Review the remaining native assets: ' + missing.slice(0, 12).join(', '));
   const used = new Set();
+  const creativeUsed = new Set();
   for (const picture of pictures) {
     for (const key of picture.keys) {
+      if (Object.hasOwn(creative,key)) {
+        const media = creative[key];
+        if (media.url !== picture.url || media.type !== (picture.type ?? 'image')) fail('The rendered creative media differs from its record: ' + key);
+        creativeUsed.add(key);
+        continue;
+      }
       if (choices.get(key)?.use !== 'placed' || assets[key]?.url !== picture.url) fail('The rendered image differs from its design decision: ' + key);
       used.add(key);
     }
@@ -85,12 +131,19 @@ export function checkDesignCoverage(graph, target, plan, pictures) {
   for (const [key, value] of choices) {
     if (value.use === 'placed' && !used.has(key)) fail('A planned asset is absent from the page: ' + key);
   }
+  for (const key of Object.keys(creative)) {
+    if (!creativeUsed.has(key)) fail('The creative media has no rendered placement: ' + key);
+  }
   if (target === 'home') {
     const mascots = Object.keys(assets).filter(key => assets[key].source === 'published-home' && assets[key].role === 'mascot');
-    if (mascots.length && !mascots.some(key => used.has(key))) fail('The established homepage mascot is missing. Review the original hero artwork.');
+    const considered = key => used.has(key) || choices.get(key)?.use === 'omitted'
+      || [...creativeUsed].some(id => creative[id].provenance === 'adapted' && creative[id].basedOn.includes(key));
+    if (mascots.length && !mascots.some(considered)) fail('Place or reinterpret the mascot, or explain its deliberate omission.');
   }
   for (const key of designContextSections) {
     if (graph.seamDesignContext[key] && !plan.context?.[key]?.trim()) fail('Record the page decision for Design Context: ' + key);
   }
-  return { considered: choices.size, placed: used.size, otherSurfaces: choices.size - used.size };
+  const omitted = [...choices.values()].filter(choice => choice.use === 'omitted').length;
+  return { considered: choices.size, placed: used.size, otherSurfaces: choices.size - used.size - omitted,
+    ...(creativeUsed.size ? { creative: creativeUsed.size } : {}), ...(omitted ? { omitted } : {}) };
 }

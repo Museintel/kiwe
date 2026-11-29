@@ -10,6 +10,8 @@ Put one recognizable client asset where it reads immediately. Use founder images
 
 ## Layout and type
 
+Develop the visual idea before choosing assets. A photograph can establish the place or texture, an illustration can express the brand's personality, and a short film can show an action the visitor needs to understand. Write original headlines and narrative around facts the client provided. A real founder's name and image, verifiable product appearance and required legal details retain their intended meaning. If brand art is open to exploration, draw the character in another pose or medium and compare the recognizable details in the preview.
+
 Choose a visual hierarchy from the page's job. A retail homepage needs a route from recognition to a real catalogue. A news page needs story prominence and publication rhythm. A portfolio needs work samples and a way to enquire. Fit the principal heading to real phone widths. Vary the scale, density and pacing of subsequent sections while carrying recognizable type and colors across pages. Reuse the approved homepage's design language on each later template.
 
 Use a spatial or editorial reference through observable features such as the crop, proportion, contrast, block order or alignment. Record which properties the reference contributes and which belong to the client. Track the evidence behind factual claims and testimonials. [Open Design reference contract](https://github.com/nexu-io/open-design/blob/10f3f96e7d3cadcadd25b2b2f3a188c96877be0e/skills/reference-design-contract/SKILL.md)

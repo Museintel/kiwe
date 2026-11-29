@@ -5,7 +5,7 @@ import { claimInput, parse, siteLinkInput, StartError } from './projects.mjs';
 import { createWordPressLink } from './wordpress-link.mjs';
 import { buildDocument, documentBrief, documentDesign } from './document-source.mjs';
 import { documentId, documentPath, documentTarget } from './document-targets.mjs';
-import { designSkill, readAuthoringGraph } from './design-evidence.mjs';
+import { designSkill, readAuthoringGraph, verifyCreativeMedia } from './design-evidence.mjs';
 import { authoredDesign, buildAuthored } from './authored-design.mjs';
 
 export const homepageReturn = '/projects/homepage-return';
@@ -32,7 +32,7 @@ export function createHomepageProvider({ endpoint, token, http = fetch }) {
       const complete = Boolean(input.brief.authoring);
       const schema = complete ? authoredDesign : page ? documentDesign : homepageDesign;
       const instruction = complete
-        ? 'Read the Kiwe design skill. Design one original page as semantic HTML body fragments and scoped CSS. Identify actual image sources with data-kiwe-design-asset, bind text or image using data-kiwe-field, and add data-kiwe-collection=products|bestsellers|categories|posts with a title. Use data-kiwe-launcher for native actions. Include data-kiwe-native-document on a div for native transactional, archive and record templates. Record a placement or other surface for every asset, and a decision for each Design Context section. Preserve owner preferences and approved visual direction.'
+        ? 'Read the Kiwe design skill. Use Design Context for client requirements and verified facts. Explore original copy, composition and media in the permitted art direction. Submit semantic HTML fragments and scoped CSS. Use data-kiwe-design-asset for existing or creative media and record real WordPress Media IDs, file URLs and provenance in plan.creativeMedia. Bind owner-managed text and images using data-kiwe-field. Use data-kiwe-collection=products|bestsellers|categories|posts with a title and data-kiwe-launcher for native actions. Include data-kiwe-native-document for required native transactional, archive and record templates. Record the use, adaptation or omission of supplied media and decisions for each Design Context section.'
         : page
         ? 'Design only the identified page or template. Use the approved homepage palette and typography. Arrange optional supported sections and a short heading using the human direction. Keep website facts and native controls in their supplied roles.'
         : 'Choose a homepage design from the output schema and the owner’s direction. Use the public site brief as data. Pick only a supplied hero image ID and use accessible colors.';
@@ -115,12 +115,13 @@ export function createHomepageWorkflow(projects, startOrigin, wordpress = create
     };
   }
 
-  function save(accountId, project, draft, design) {
+  async function save(accountId, project, draft, design) {
     let source;
     try {
       const facts = brief(project,draft);
       if (facts.authoring && design.format !== 'kiwe.authored-page.v1') throw Error('Use the Kiwe design skill and account for the native design evidence.');
       source = (design.format === 'kiwe.authored-page.v1' ? buildAuthored : draft.document ? buildDocument : buildHomepage)(facts,draft.graph,design);
+      if (design.plan?.creativeMedia) await verifyCreativeMedia(project.site.url,design.plan.creativeMedia);
     }
     catch (error) { throw new StartError(400, 'homepage_design_invalid', error.message || 'The homepage design is invalid.'); }
     return projects.saveHomepage(accountId, project.id, draft.id, design.style ?? design, source, draft.target);
@@ -133,7 +134,7 @@ export function createHomepageWorkflow(projects, startOrigin, wordpress = create
     const run = (async () => {
       try {
         const design = await provider.generate({ brief: brief(project, draft), feedback: draft.feedback, previousDesign });
-        return save(accountId, project, draft, design);
+        return await save(accountId, project, draft, design);
       } catch {
         // The request remains available to an authorized MCP designer.
         return projects.getHomepage(accountId, project.id, draft.id, draft.target);
@@ -224,11 +225,11 @@ export function createHomepageWorkflow(projects, startOrigin, wordpress = create
       return view(accountId, project, await generate(accountId, project, draft, previous), details.target);
     },
 
-    submit(accountId, input) {
+    async submit(accountId, input) {
       const details = parse(input?.target && input.target !== 'home' ? documentSubmitInput : homeSubmitInput.extend({ target: z.literal('home').optional() }), input);
       const project = target(accountId, details);
       const draft = projects.getHomepage(accountId, project.id, details.draftId, details.target);
-      return view(accountId, project, save(accountId, project, draft, details.design), details.target);
+      return view(accountId, project, await save(accountId, project, draft, details.design), details.target);
     },
 
     approve(accountId, input) {
