@@ -226,7 +226,7 @@ function mcpTools(projects, siteConnections, managedHosting, domainProof, keyCon
     annotations: { destructiveHint: false, openWorldHint: true },
   }, (input) => run(async () => result('Agency website verified', await agencySpaces.verify(accountId, input))));
   server.registerTool('kiwe_start_homepage', {
-    description: 'Read this one homepage request, the scoped public Design Context, and its current owner review link.',
+    description: 'Read the homepage request, public Design Context, installed Kiwe capabilities, feature guide and private review link.',
     inputSchema: claimInput,
     annotations: { readOnlyHint: true },
   }, (input) => run(() => result('Homepage draft', homepage.status(accountId, input))));
@@ -248,7 +248,7 @@ function mcpTools(projects, siteConnections, managedHosting, domainProof, keyCon
     annotations: { destructiveHint: false },
   }, (input) => run(async () => result('Homepage revision opened', await homepage.revise(accountId, input))));
   server.registerTool('kiwe_start_document', {
-    description: 'Read one page or template from the website checklist, with its scoped public brief, approved homepage design direction and review link.',
+    description: 'Read one page or template with its public brief, installed Kiwe capabilities, approved design direction and review link.',
     inputSchema: claimInput.extend({ target: documentId }),
     annotations: { readOnlyHint: true },
   }, (input) => run(() => result('Document draft', homepage.status(accountId, input))));

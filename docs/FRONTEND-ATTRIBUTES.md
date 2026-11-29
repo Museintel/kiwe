@@ -1,6 +1,6 @@
 # Kiwe frontend attributes
 
-Current authoring contract: RC356, extending the [RC319 acceptance](BRICKS-AUTOMATIC-RC319-2026-10-11.md). In Bricks, open **Style → Attributes** on a real button/link and enter the name and value in their separate fields. Dynamic tags go in the value. Use `type="button"` for buttons inside forms; give icon-only controls an `aria-label`. Kiwe frontend actions require the Kiwe frontend runtime; native Bricks dynamic tags and element integrations are available independently of dock visibility.
+In Bricks, open **Style → Attributes** on a real button or link and enter the name and value in their separate fields. Dynamic tags go in the value. Use `type="button"` for buttons inside forms and give icon-only controls an `aria-label`. Confirm the installed feature in the site's current SiteGraph. Kiwe frontend actions require the frontend runtime. Native Bricks dynamic tags and element integrations also work when the Dock is hidden.
 
 ## Actions: name and value
 
@@ -22,6 +22,9 @@ Contextual **Comments/Reviews** below require Core451 and, for product reviews, 
 | `data-kiwe-save-title` | `{post_title}` or plain text | Optional saved-item title. |
 | `data-kiwe-save-url` | `{post_url}` or a public URL | Optional saved-item destination. |
 | `data-kiwe-save-image` | Public image URL or a dynamic image URL | Optional saved-item thumbnail URL. |
+| `data-kiwe-share` | `native`, `copy`, or an installed channel in the Links contract | Shares the current canonical public product or post. Other pages use the business website. |
+| `data-kiwe-chat` | A configured Links enquiry channel such as `whatsapp` | Opens the existing enquiry sheet, then hands off to the configured recipient. |
+| `data-kiwe-subject-id` | `{post_id}` within a native post or product loop | Identifies the current item for Share or Chat. Leave it out on a single record or general contact surface. |
 | `data-kiwe-contact` | `phone`, `email`, `whatsapp`, `directions` | Uses the public contact details configured in Kiwe. Prefer a native link with the corresponding dynamic URL as its fallback. |
 | `data-kiwe-contact-message` | Plain text, up to 500 characters | Optional prefilled WhatsApp message. |
 | `data-kiwe-social` | `facebook`, `instagram`, `x`, `youtube`, `pinterest`, `linkedin` | Opens the configured public social profile. |
@@ -92,7 +95,7 @@ For section navigation, use a real section with a stable `id`, `data-role="secti
 
 Bricks emits its own query/product/cart identity attributes and Kiwe emits registry IDs automatically. Do not copy generated IDs or cart keys between sites or manually add these to custom buttons. Use the public add attribute above instead. Older `data-dsa-notifications` and `data-dsa-permission="notifications"` aliases remain accepted; use `data-kiwe-notifications` for new designs.
 
-`data-kiwe-share`, `data-kiwe-compare`, `data-kiwe-recently-viewed`, `data-kiwe-follow`, `data-kiwe-ai-context`, `data-kiwe-feedback` and `data-kiwe-offer` are candidate contracts, not working public controls. `data-seam-*` shadow/state-binding metadata and dashboard/cart/auth implementation markers are not supported page-author APIs.
+`data-kiwe-share` and `data-kiwe-chat` require the installed `kiwe.links.actions.v1` descriptor and the relevant action in it. Use an accessible button with the installed Kiwe Icon and the indicated attribute. `data-kiwe-compare`, `data-kiwe-recently-viewed`, `data-kiwe-follow`, `data-kiwe-ai-context`, `data-kiwe-feedback` and `data-kiwe-offer` remain candidates. The verified checkout offer action uses `data-kiwe-checkout-offer`. Only the documented public markers are available to page authors. [Links contract](../kiwe-ai-toolkit/contracts/links.md)
 
 Authoritative sources: `Design/Seam_Vocabulary_Schema.php`, frontend `surface.js`, native `Bricks/Bricks_Integration.php`, and the native Woo cart controller. Dynamic tags such as `{kiwe_site_logo}` are values selected through Bricks Dynamic Data, not HTML attribute names.
 

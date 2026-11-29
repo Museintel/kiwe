@@ -3,6 +3,42 @@ import { requestSite, siteUrl } from './site-network.mjs';
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 export const designSkill = 'https://start.kiwelaunch.com/library/source/kiwe-ai-toolkit/skills/kiwe/SKILL.md';
+const featureGuide = new URL('references/native-capabilities.md', designSkill).href;
+
+export function designFeatureBrief(graph) {
+  const site = graph.siteGraph;
+  const store = site.woocommerce?.active === true;
+  const modules = new Set(site.kiwe?.modules?.items?.filter(item=>item.enabled !== false).map(item=>item.id));
+  const tags = new Set(site.bricks?.dynamicTags?.map(item=>item.name));
+  const queries = new Set(site.bricks?.queryLoopTypes);
+  const links = site.kiwe?.links;
+  const linksReady = modules.has('links') && links?.schema === 'kiwe.links.actions.v1' && links?.attributes?.subject === 'data-kiwe-subject-id';
+  const hasLinkAction = (key, attribute) => linksReady && links.attributes[key]?.available === true && links.attributes[key].name === attribute;
+  const collections = graph.dynamicBindings?.collections ?? {};
+  const recordActions = {
+    wishlist: store && modules.has('saved'), bookmark: modules.has('saved'),
+    share: hasLinkAction('share','data-kiwe-share'),
+    enquiries: hasLinkAction('enquiry','data-kiwe-chat') ? (links.configuredEnquiries ?? []) : [],
+    recordContext: tags.has('{post_id}'),
+  };
+  return { featureGuide, featureCapabilities: {
+    recordActions,
+    navigation: [...modules].filter(id=>['menu','search','saved','cart','profile','links','notifications','theme'].includes(id)),
+    install: graph.authoring?.nativeActions?.includes('data-dsa-install-pwa') === true,
+    discussion: modules.has('comments') ? 'discover-context' : 'unavailable',
+    testimonials: queries.has('kiwe_testimonials') && Boolean(collections.testimonials),
+    ...(store ? { commerce: {
+      productRelationships: collections['commerce.relationships']?.relations ?? [],
+      configuredPairs: Boolean(collections['commerce.offers']),
+      salesRankedSample: Boolean(graph.catalog?.bestsellers?.length),
+      billingModes: collections['commerce.products']?.billingModes ?? [],
+      checkoutSavings: tags.has('{kiwe_checkout_savings}'),
+      checkoutOffers: queries.has('kiwe_checkout_offers') && tags.has('{kiwe_checkout_offer_id}'),
+      checkoutAddress: tags.has('{kiwe_checkout_address}'),
+      readPublicMerchandising: { operation:'mcp.design.read', area:'sitegraph' },
+    } } : {}),
+  } };
+}
 
 const mediaTypes = {
   image: new Set(['image/jpeg','image/png','image/webp','image/gif','image/avif']),

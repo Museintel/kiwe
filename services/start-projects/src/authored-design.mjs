@@ -70,7 +70,9 @@ export function buildAuthored(brief, graphText, input) {
     if (list !== undefined) {
       if (!['categories','products','bestsellers','posts'].includes(list) || collections.has(list)) throw Error('Unknown or duplicate collection.');
       collections.add(list);
-      const section = bindings.collection(brief[list],list,escape(attrs.title || list));
+      const actions = take('data-kiwe-card-actions');
+      const controls = actions?.trim() ? [...new Set(actions.trim().split(/\s+/))] : [];
+      const section = bindings.collection(brief[list],list,escape(attrs.title || list),false,controls);
       // Only count record images actually present in the generated preview.
       const images = parseFragment(section);
       function noteImage(node) {
@@ -100,6 +102,14 @@ export function buildAuthored(brief, graphText, input) {
       return body[1].replace('<p class="start-preview-feedback" aria-live="polite"></p>','');
     }
     let extra = '';
+    const share = attrs['data-kiwe-share'];
+    const chat = attrs['data-kiwe-chat'];
+    if (share !== undefined || chat !== undefined) {
+      if (key !== undefined || attrs['data-kiwe-save'] !== undefined || share !== undefined && chat !== undefined || name !== 'button' || attrs.type !== 'button') {
+        throw Error('Give contextual Share and Chat their own button.');
+      }
+      extra = bindings.linkAction('link.' + bindings.stitches.length,share !== undefined ? 'share' : 'chat',share ?? chat);
+    }
     let text;
     if (key !== undefined) {
       const field = graph.dynamicBindings?.fields?.[key];
@@ -119,9 +129,10 @@ export function buildAuthored(brief, graphText, input) {
         ['single-post','single-product'].includes(target) && (v !== 'wishlist' || (target === 'single-product' && graph.siteGraph.woocommerce.active));
       const record = k === 'data-kiwe-save-id' && v === '{post_id}' && attrs['data-kiwe-save'] && bindings.tags.has('{post_id}');
       const semantic = graph.authoring.semanticAttributes?.[k]?.includes(v);
+      const link = k === 'data-kiwe-share' || k === 'data-kiwe-chat';
       const videoSetting = name === 'video' && (['controls','playsinline','muted','loop','autoplay'].includes(k)
         || k === 'preload' && ['none','metadata'].includes(v));
-      if (!attributes.has(k) && !/^aria-[a-z-]+$/.test(k) && !installer && !save && !record && !semantic && !videoSetting) throw Error('Unsupported design attribute: ' + k);
+      if (!attributes.has(k) && !/^aria-[a-z-]+$/.test(k) && !installer && !save && !record && !semantic && !videoSetting && !link) throw Error('Unsupported design attribute: ' + k);
       if (k === 'href' && !v.startsWith('#')) projectUrl(brief.website,v);
       if (k === 'src') {
         const url = new URL(v);

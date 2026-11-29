@@ -1,9 +1,9 @@
 {
   "schema": "kiwe.authoring-kit.v1",
   "contractVersion": "9.12",
-  "releaseId": "9.12-d53cf4933b4a",
+  "releaseId": "9.12-baf6d8b63e3e",
   "canonicalStart": "https://start.kiwelaunch.com/start.md",
-  "pinnedStart": "https://start.kiwelaunch.com/v/9.12-d53cf4933b4a/start.md",
+  "pinnedStart": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e/start.md",
   "firstPrompt": "PROMPT.txt",
   "sharedContext": "contracts/authoring-delivery.md",
   "files": [
@@ -34,8 +34,8 @@
     },
     {
       "path": "contexts/ideate.md",
-      "bytes": 17607,
-      "sha256": "c5ca3af63b732a25435105467bee165d27c24dd274e5c29ae30eeccf1f74787a"
+      "bytes": 18115,
+      "sha256": "d3ce979626344f54dcaa49380f9629f1f3ba4cb2a163b5b91838bf0644964584"
     },
     {
       "path": "contexts/library.md",
@@ -170,12 +170,12 @@
     {
       "path": "README.md",
       "bytes": 1428,
-      "sha256": "b75e309a2a0111e179be4f181e085150b5c34798965144c2012465ebe1bda82d"
+      "sha256": "93c4e5225b7a61e11ef28dfde3027bf0c7c5c3d86751d48d55200ebad770c7e5"
     },
     {
       "path": "reference/index.json",
-      "bytes": 16269,
-      "sha256": "1c817b96821acfc88ced9b3aad1fcb0ac079b172d1eb2cd98fe929d776d48327"
+      "bytes": 16535,
+      "sha256": "edcb7df9d152983ebcec3237ca7d72b889e91700a28ede75b5f97301fd10f570"
     },
     {
       "path": "reference/source/docs/BRICKS-ICON-LIBRARY.md",
@@ -199,8 +199,8 @@
     },
     {
       "path": "reference/source/docs/FRONTEND-ATTRIBUTES.md",
-      "bytes": 13528,
-      "sha256": "a5b157113430ecc7c784160d88bf701bdc0fe09f25be809addb78fd1a9398fd1"
+      "bytes": 14216,
+      "sha256": "78d7c882deefc3f5313e154cb999ef0d0e0599e00289255743b38698f140896c"
     },
     {
       "path": "reference/source/kiwe-ai-toolkit/reference/bricks-elements.json",
@@ -408,9 +408,14 @@
       "sha256": "41593f216dc1f6406890e910ea87127eda789bc487b6b5a8e5394670da986e07"
     },
     {
+      "path": "skills/kiwe/references/native-capabilities.md",
+      "bytes": 9477,
+      "sha256": "6d911cf04b958551bed4cc67c66422bbd0ebb18a6fdbae10c84227517ea086dd"
+    },
+    {
       "path": "skills/kiwe/SKILL.md",
-      "bytes": 5987,
-      "sha256": "913ce009ef1878039240fe060de407a0e7fd137428b35cdf7c559e818101e9f7"
+      "bytes": 6696,
+      "sha256": "441fcc3e2ef9907a4310af730f7f0f3a432030d5079bf7db89631bc059d33f47"
     },
     {
       "path": "start.md",
@@ -419,6 +424,6 @@
     }
   ],
   "archive": "https://start.kiwelaunch.com/start-authoring-kit.zip",
-  "archiveBytes": 250813,
-  "archiveSha256": "de6134c5b83e67b4d3ebd79c615c6b92bc1439a72d0a4b052f841934d41a1084"
+  "archiveBytes": 255665,
+  "archiveSha256": "9945d6348a260b1e2fab879275e3a638d404cb3c21aa85c9bc5a4f6c78f143fc"
 }

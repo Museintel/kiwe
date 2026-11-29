@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
-import { designSkill } from './design-evidence.mjs';
+import { designFeatureBrief, designSkill } from './design-evidence.mjs';
 
 const hexColor = z.string().regex(/^#[a-f0-9]{6}$/i);
 export const homepageDesign = z.strictObject({
@@ -72,7 +72,7 @@ export function homepageBrief(origin, graph) {
     website: origin, revision: graph.revision, name: context.identity.siteName, tagline: copy(context.identity.tagline),
     designSkill,
     ...(graph.authoring ? { designContext: context, authoring: graph.authoring,
-      bindings: graph.dynamicBindings, capabilities: graph.siteGraph } : {}),
+      bindings: graph.dynamicBindings, capabilities: graph.siteGraph, ...designFeatureBrief(graph) } : {}),
     description: context.identity.description, audience: copy(context.audience?.primary),
     differentiator: copy(context.about?.usp), goal: copy(context.seo?.primaryGoal), media,
     products: store ? cards(catalogue?.products) : [], bestsellers: store ? cards(catalogue?.bestsellers) : [],
@@ -88,6 +88,7 @@ export function seamBindings(graph) {
   const tags = new Set(capability?.dynamicTags?.map(item => item.name) ?? []);
   const queries = new Set(capability?.queryLoopTypes ?? []);
   const modules = graph.siteGraph.kiwe?.modules?.items ?? [];
+  const { recordActions } = designFeatureBrief(graph).featureCapabilities;
   const tag = (key, fallback) => nativeFields[key]?.tag === fallback && tags.has(fallback) ? fallback : null;
   const authority = (pointer, evidence) => ({ source: 'sitegraph', pointer, evidence });
   function field(anchor, dynamicTag, slot, value, binding) {
@@ -113,7 +114,36 @@ export function seamBindings(graph) {
       + id + '" aria-label="' + label + '">' + label + '</button>';
   }
 
-  function collection(records, kind, title, mainQuery = false) {
+  function linkAction(anchor, action, channel, subject = 'current') {
+    const allowed = action === 'share' ? recordActions.share && ['native','copy'].includes(channel)
+      : action === 'chat' && recordActions.enquiries.includes(channel);
+    if (!allowed) throw Error('This contextual Links action is unavailable.');
+    stitches.push({kind:'launcher',key:anchor,anchor,semantic:anchor,module:'links',
+      authority:authority('/siteGraph/kiwe/links','Installed contextual Links action'),
+      linkAction:{action,channel,subject}});
+    return ' data-seam-anchor="' + anchor + '"';
+  }
+
+  function cardControls(kind, options, native) {
+    if (!options.length) return '';
+    const post = kind === 'posts';
+    const save = post ? 'bookmark' : 'wishlist';
+    const button = (icon,label,attrs) => '<button type="button" class="kiwe-record-action" aria-label="'
+      + label + '"' + attrs + '><span aria-hidden="true">' + icon + '</span></button>';
+    return '<div class="kiwe-card-actions">'
+      + (options.includes('save') ? button(post ? '🔖︎' : '♡', post ? 'Bookmark article' : 'Save to wishlist',
+        ' data-kiwe-save="' + save + '" data-kiwe-save-id="{post_id}" aria-pressed="false"') : '')
+      + (options.includes('share') ? button('↗',post ? 'Share article' : 'Share product',
+        native ? linkAction(kind + '.card-share','share','native','{post_id}') : '') : '')
+      + '</div>';
+  }
+
+  function collection(records, kind, title, mainQuery = false, cardActions = []) {
+    const saveAvailable = kind === 'posts' ? recordActions.bookmark : recordActions.wishlist;
+    if (cardActions.length && (kind === 'categories' || !recordActions.recordContext
+        || cardActions.some(action=>action==='save' ? !saveAvailable : action!=='share' || !recordActions.share))) {
+      throw Error('Use only available actions in a real product or post loop.');
+    }
     if (!records.length) return '';
     const term = kind === 'categories';
     const objectType = term ? 'term' : 'post';
@@ -122,6 +152,7 @@ export function seamBindings(graph) {
     const images = !term && records.every(record => record.image) && tags.has('{featured_image}');
     const live = queries.has(objectType) && tags.has(titleTag) && tags.has(linkTag);
     if (mainQuery && !live) throw new Error('This site has not advertised a native Bricks post loop.');
+    if (cardActions.length && !live) throw Error('Record buttons need a native post or product query.');
     const container = kind + '.collection';
     const prototype = kind + '.item';
     if (live) {
@@ -129,7 +160,8 @@ export function seamBindings(graph) {
         kind: 'collection', key: container, semantic: container, containerAnchor: container, prototypeAnchor: prototype,
         authority: authority('/catalog/' + (term ? 'productCategories' : kind), 'Current native public records'),
         itemSelector: '.home-' + kind + '-item', expectedPreviewCount: records.length,
-        query: mainQuery ? { objectType: 'post', is_archive_main_query: true } : term
+        query: mainQuery ? { objectType: 'post', is_archive_main_query: true,
+          ...(cardActions.length ? {post_type:[kind === 'products' ? 'product' : 'post']} : {}) } : term
           ? { objectType, taxonomy: ['product_cat'], hide_empty: true, number: records.length, orderby: 'name', order: 'ASC' }
           : kind === 'bestsellers'
             ? { objectType, post_type: ['product'], posts_per_page: records.length, meta_key: 'total_sales', orderby: 'meta_value_num', order: 'DESC' }
@@ -147,7 +179,7 @@ export function seamBindings(graph) {
         : '<h3' + titleAnchor + '>' + escape(record.title) + '</h3>';
       const image = hasImage ? '<img' + imageAnchor + ' src="' + escape(record.image) + '" alt="" loading="lazy">' : '';
       return '<div class="home-' + kind + '-item"' + itemAnchor + '><a class="home-record" href="' + escape(record.url) + '"'
-        + linkAnchor + '>' + image + label + '</a></div>';
+        + linkAnchor + '>' + image + label + '</a>' + cardControls(kind,cardActions,native) + '</div>';
     }).join('');
     return '<section class="home-section" id="' + kind + '"><h2>' + title + '</h2><div class="home-' + kind
       + (live ? '" data-seam-anchor="' + container : '') + '">' + items + '</div></section>';
@@ -161,7 +193,7 @@ export function seamBindings(graph) {
     return ' data-seam-anchor="' + anchor + '"';
   }
 
-  return { stitches, field, tag, tags, collection, launcher, native };
+  return { stitches, field, tag, tags, collection, launcher, native, linkAction };
 }
 
 export function seamPackage(graphText, html, css, script, stitches, { templateType, commerce = 'preserve' }) {

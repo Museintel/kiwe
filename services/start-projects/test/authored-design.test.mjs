@@ -86,3 +86,41 @@ test('hosted films use real same-site media with controls',async()=>{
  proposal.plan.creativeMedia[key].url='https://other.example/wp-content/uploads/studio.mp4';
  assert.throws(build,/Invalid website endpoint/);
 });
+
+test('a product rail binds wishlist and Share to each current native product',()=>{
+ const {graph,proposal,build}=fixture();
+ graph.siteGraph.woocommerce.active=true;
+ graph.siteGraph.kiwe.modules.items=[{id:'saved'},{id:'links'}];
+ graph.siteGraph.kiwe.links={schema:'kiwe.links.actions.v1',attributes:{subject:'data-kiwe-subject-id',share:{name:'data-kiwe-share',available:true}}};
+ for (const name of ['{post_title}','{post_url}','{post_id}']) graph.siteGraph.bricks.dynamicTags.push({name});
+ graph.dynamicBindings.collections={'commerce.relationships':{relations:['upsells','cross_sells']},'commerce.offers':{query:{objectType:'post'}}};
+ graph.catalog={products:[{id:15,title:'One',url:origin+'/one/'},{id:19,title:'Two',url:origin+'/two/'}]};
+ proposal.html=proposal.html.replace('</main>','<div data-kiwe-collection="products" data-kiwe-card-actions="save share"></div></main>');
+ const brief=homepageBrief(origin,graph);
+ assert.equal(brief.featureCapabilities.recordActions.wishlist,true);
+ assert.deepEqual(brief.featureCapabilities.commerce.productRelationships,['upsells','cross_sells']);
+ assert.equal(brief.featureCapabilities.commerce.configuredPairs,true);
+ const source=build();
+ const html=source.files['index.html'];
+ assert.match(html,/<\/a><div class="kiwe-card-actions"><button[^>]*data-kiwe-save="wishlist" data-kiwe-save-id="\{post_id\}"/);
+ const bindings=JSON.parse(source.files['seam/seam-map.json']).documents[0].stitches;
+ assert.deepEqual(bindings.find(row=>row.linkAction).linkAction,{action:'share',channel:'native',subject:'{post_id}'});
+ assert.equal((html.match(/data-kiwe-save-id="\{post_id\}"/g) ?? []).length,2);
+ graph.siteGraph.woocommerce.active=false;
+ assert.equal(homepageBrief(origin,graph).featureCapabilities.commerce,undefined);
+ assert.throws(build,/available actions/);
+});
+
+test('share and merchant chat use the installed contextual contract',()=>{
+ const {graph,proposal,build}=fixture();
+ graph.siteGraph.kiwe.modules.items=[{id:'links'}];
+ graph.siteGraph.kiwe.links={schema:'kiwe.links.actions.v1',
+   attributes:{subject:'data-kiwe-subject-id',share:{name:'data-kiwe-share',available:true},enquiry:{name:'data-kiwe-chat',available:true}},
+   configuredEnquiries:['whatsapp']};
+ proposal.html=proposal.html.replace('</main>','<button type="button" data-kiwe-share="native">Share</button><button type="button" data-kiwe-chat="whatsapp">Ask us</button></main>');
+ const stitches=JSON.parse(build().files['seam/seam-map.json']).documents[0].stitches;
+ assert.deepEqual(stitches.filter(stitch=>stitch.linkAction).map(stitch=>stitch.linkAction),
+   [{action:'share',channel:'native',subject:'current'},{action:'chat',channel:'whatsapp',subject:'current'}]);
+ graph.siteGraph.kiwe.links.configuredEnquiries=[];
+ assert.throws(build,/contextual Links action/);
+});
