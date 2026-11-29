@@ -1,9 +1,9 @@
 {
   "schema": "kiwe.authoring-kit.v1",
   "contractVersion": "9.12",
-  "releaseId": "9.12-0d16c5795507",
+  "releaseId": "9.12-90ee6f1f8f40",
   "canonicalStart": "https://start.kiwelaunch.com/start.md",
-  "pinnedStart": "https://start.kiwelaunch.com/v/9.12-0d16c5795507/start.md",
+  "pinnedStart": "https://start.kiwelaunch.com/v/9.12-90ee6f1f8f40/start.md",
   "firstPrompt": "PROMPT.txt",
   "sharedContext": "contracts/authoring-delivery.md",
   "files": [
@@ -170,12 +170,12 @@
     {
       "path": "README.md",
       "bytes": 1428,
-      "sha256": "d39d837eedd19264c2ae88999222251de7e7c51971522414d262300c9e88e4b2"
+      "sha256": "b253c985723314c4c350861463e7acc0940d4815d90e3b4ed252904772e2af48"
     },
     {
       "path": "reference/index.json",
       "bytes": 16269,
-      "sha256": "642dd586004f817cc82b68cbdd3bd01ce8ab39d29e39936ac3f48e532765230c"
+      "sha256": "bc9dd5accc88bba53c71c5235a4dc3ad716f12fe21d4ed473924bed24efb594c"
     },
     {
       "path": "reference/source/docs/BRICKS-ICON-LIBRARY.md",
@@ -409,8 +409,8 @@
     },
     {
       "path": "skills/kiwe/SKILL.md",
-      "bytes": 4625,
-      "sha256": "9d990f8cc2eda5ded9e0eef28f26e454207bd64e69a979116af7d772f9bfd060"
+      "bytes": 5135,
+      "sha256": "89c3b89be049ba98a846288add9e7b51e67c4a40082f2797d239696fdcb06873"
     },
     {
       "path": "start.md",
@@ -419,6 +419,6 @@
     }
   ],
   "archive": "https://start.kiwelaunch.com/start-authoring-kit.zip",
-  "archiveBytes": 249493,
-  "archiveSha256": "975ca3447bccc0482b1153f6e635b6b8d959563ca9bb21097404aaf94c33d3e3"
+  "archiveBytes": 249684,
+  "archiveSha256": "54b08fa83fc1337a1566698de0a4286e74fcd737252b06377909c278f266503c"
 }

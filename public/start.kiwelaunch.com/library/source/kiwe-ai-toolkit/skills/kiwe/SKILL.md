@@ -15,6 +15,8 @@ Inventory the actual brief before sketching. Account for the logo variants, owne
 
 State a visual direction in terms of a particular client detail, a composition and the action it helps a visitor take. Use real text lengths and artwork at its intended crop. Decide the mobile composition before settling the desktop spacing. See [Art direction](references/art-direction.md) for decisions about imagery, layout and motion.
 
+When the client supplies reference pages, render them alongside the current draft at phone and desktop widths. Identify the decisions that make each reference work, such as where the visitor takes an action, how a photograph carries the story, and how merchandising changes between sections. Apply those decisions using the client’s actual assets and content. If the brief is satisfied but the preview falls short of the references in composition or usability, revise the weaker section before conversion.
+
 ## 2. Review the raw design and bind it
 
 Use `/preview` for a runnable, responsive HTML/CSS/JS page. Preserve an approved reference's hierarchy, rhythm, cropping and recognizable details. Link local CSS and keep preview-only behavior in its own script. Include text alternatives appropriate to each image's purpose. Establish fallback content and reduced-motion behavior for any enhancement.

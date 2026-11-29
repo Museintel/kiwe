@@ -1,0 +1,40 @@
+{
+  "schema": "kiwe.command-route.v2",
+  "contractVersion": "9.12",
+  "releaseId": "9.12-90ee6f1f8f40",
+  "route": "/seam",
+  "resources": [
+    {
+      "source": "KIWE-START.md",
+      "url": "https://start.kiwelaunch.com/start.md",
+      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-90ee6f1f8f40/start.md",
+      "sha256": "30bfacaec6d160ccdc4a1abcd2ffd6f45d531378a2a4903841d89e21f6f23795"
+    },
+    {
+      "source": "kiwe-ai-toolkit/contracts/authoring-delivery.md",
+      "url": "https://start.kiwelaunch.com/contracts/authoring-delivery.md",
+      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-90ee6f1f8f40/contracts/authoring-delivery.md",
+      "sha256": "e805523326f362c0597f24699d07a894248b3dc05f8055151e826323500ebb9c"
+    },
+    {
+      "source": "kiwe-ai-toolkit/contexts/seam.md",
+      "url": "https://start.kiwelaunch.com/contexts/seam.md",
+      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-90ee6f1f8f40/contexts/seam.md",
+      "sha256": "bf70ab38dc5a42999bdf4aed41aa338d7367de5ef147ac4b42ec63c9d555b3e7"
+    }
+  ],
+  "sourceHash": "sha256:90ee6f1f8f4008e73736c57788b429efbc64993c2bc2ac40829fdafe5dcd8c6b",
+  "command": "/seam",
+  "context": "contexts/seam.md",
+  "requires": [
+    "identified accepted raw preview with exact source/asset inventory",
+    "matching reference library; current SiteGraph/Bricks evidence for site-specific intent"
+  ],
+  "outputs": [
+    "unchanged accepted source",
+    "design-preserving seam-source/ project",
+    "authoring/seam-handoff.json with frameworkMode true and exact source/library hashes",
+    "map validation and actual before/after desktop/phone proof"
+  ],
+  "boundary": "Accept the current preview for Framework source preparation only. Use relevant complete vocabulary/tokens/attributes and explicit native loop/interaction/condition intent; preserve art direction. Only seam.kiwe produces Bricks JSON. No live approval."
+}

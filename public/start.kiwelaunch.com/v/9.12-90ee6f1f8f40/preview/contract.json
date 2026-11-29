@@ -1,0 +1,38 @@
+{
+  "schema": "kiwe.command-route.v2",
+  "contractVersion": "9.12",
+  "releaseId": "9.12-90ee6f1f8f40",
+  "route": "/preview",
+  "resources": [
+    {
+      "source": "KIWE-START.md",
+      "url": "https://start.kiwelaunch.com/start.md",
+      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-90ee6f1f8f40/start.md",
+      "sha256": "30bfacaec6d160ccdc4a1abcd2ffd6f45d531378a2a4903841d89e21f6f23795"
+    },
+    {
+      "source": "kiwe-ai-toolkit/contracts/authoring-delivery.md",
+      "url": "https://start.kiwelaunch.com/contracts/authoring-delivery.md",
+      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-90ee6f1f8f40/contracts/authoring-delivery.md",
+      "sha256": "e805523326f362c0597f24699d07a894248b3dc05f8055151e826323500ebb9c"
+    },
+    {
+      "source": "kiwe-ai-toolkit/contexts/preview.md",
+      "url": "https://start.kiwelaunch.com/contexts/preview.md",
+      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-90ee6f1f8f40/contexts/preview.md",
+      "sha256": "e4fa571c27204220f3c0162a1b1f5047b181ce4940dd1159cb90aef916ce9008"
+    }
+  ],
+  "sourceHash": "sha256:90ee6f1f8f4008e73736c57788b429efbc64993c2bc2ac40829fdafe5dcd8c6b",
+  "command": "/preview",
+  "context": "contexts/preview.md",
+  "requires": [
+    "current reviewed /ideate discovery and usage brief; required project facts and source authority"
+  ],
+  "outputs": [
+    "complete browser-tested raw HTML/CSS/JS preview",
+    "closed SEAM Map and asset manifest",
+    "authoring/preview-receipt.json"
+  ],
+  "boundary": "This command approves the current usage brief and generates raw preview source. Preserve the established design authority; no real form delivery, site mutation or deployment."
+}

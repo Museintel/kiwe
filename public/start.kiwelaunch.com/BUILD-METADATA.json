@@ -1,8 +1,8 @@
 {
   "schema": "kiwe.command-registry-build.v2",
   "contractVersion": "9.12",
-  "releaseId": "9.12-0d16c5795507",
-  "sourceHash": "sha256:0d16c5795507afa8cc2f0b88d7ae6f323620d89df16601664e8d3e88ab3a3686",
+  "releaseId": "9.12-90ee6f1f8f40",
+  "sourceHash": "sha256:90ee6f1f8f4008e73736c57788b429efbc64993c2bc2ac40829fdafe5dcd8c6b",
   "generatedFrom": [
     "KIWE-START.md",
     "docs/BRICKS-ICON-LIBRARY.md",
