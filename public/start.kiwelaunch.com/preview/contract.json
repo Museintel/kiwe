@@ -1,29 +1,29 @@
 {
   "schema": "kiwe.command-route.v2",
   "contractVersion": "9.12",
-  "releaseId": "9.12-dce9ca48dae2",
+  "releaseId": "9.12-0d16c5795507",
   "route": "/preview",
   "resources": [
     {
       "source": "KIWE-START.md",
       "url": "https://start.kiwelaunch.com/start.md",
-      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-dce9ca48dae2/start.md",
+      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-0d16c5795507/start.md",
       "sha256": "30bfacaec6d160ccdc4a1abcd2ffd6f45d531378a2a4903841d89e21f6f23795"
     },
     {
       "source": "kiwe-ai-toolkit/contracts/authoring-delivery.md",
       "url": "https://start.kiwelaunch.com/contracts/authoring-delivery.md",
-      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-dce9ca48dae2/contracts/authoring-delivery.md",
+      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-0d16c5795507/contracts/authoring-delivery.md",
       "sha256": "e805523326f362c0597f24699d07a894248b3dc05f8055151e826323500ebb9c"
     },
     {
       "source": "kiwe-ai-toolkit/contexts/preview.md",
       "url": "https://start.kiwelaunch.com/contexts/preview.md",
-      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-dce9ca48dae2/contexts/preview.md",
-      "sha256": "6fc1f95ddccff6431717c7d6feb61cf4ade2e66666262e4c63a18094e6fee539"
+      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-0d16c5795507/contexts/preview.md",
+      "sha256": "e4fa571c27204220f3c0162a1b1f5047b181ce4940dd1159cb90aef916ce9008"
     }
   ],
-  "sourceHash": "sha256:dce9ca48dae2240c3f0f42e07ee47e26e97d41587d70e853b17bc4be6aee11ea",
+  "sourceHash": "sha256:0d16c5795507afa8cc2f0b88d7ae6f323620d89df16601664e8d3e88ab3a3686",
   "command": "/preview",
   "context": "contexts/preview.md",
   "requires": [

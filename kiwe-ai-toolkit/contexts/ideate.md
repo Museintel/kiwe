@@ -1,5 +1,7 @@
 # /ideate
 
+Use the Kiwe page design skill from the matching release. The portable kit includes `skills/kiwe/SKILL.md`. [Kiwe design skill](https://start.kiwelaunch.com/library/source/kiwe-ai-toolkit/skills/kiwe/SKILL.md)
+
 Read `contracts/authoring-delivery.md` before discovery. Establish the bootstrap receipt and inspect advertised/native tag agreement before generating repeated records. Emit the formal discovery artifact even when a narrative usage report is also included. This command does not combine with `/preview` in one first-message slash string.
 
 When SiteGraph supplies `dynamicBindings` (`kiwe.dynamic-bindings.v1`), use it as the field vocabulary. Native WordPress/WooCommerce tags take priority; Kiwe supplies only the missing public bindings. Every occurrence of owner-managed data that should update after launch must have an inert `data-seam-anchor` and `data-seam-field="EXACT.CATALOGUE.PATH"` on its preview element. Keep real preview text, image URLs and links so the client can see the design. The matching closed field stitch declares `binding`, the catalogue's exact `dynamicTag`, `slot` and the existing source guard. Optional `data-seam-slot` disambiguates text/image/link. The markers and map must agree; markers alone do not authorize a guessed conversion.

@@ -5,6 +5,8 @@ import { claimInput, parse, siteLinkInput, StartError } from './projects.mjs';
 import { createWordPressLink } from './wordpress-link.mjs';
 import { buildDocument, documentBrief, documentDesign } from './document-source.mjs';
 import { documentId, documentPath, documentTarget } from './document-targets.mjs';
+import { designSkill, readAuthoringGraph } from './design-evidence.mjs';
+import { authoredDesign, buildAuthored } from './authored-design.mjs';
 
 export const homepageReturn = '/projects/homepage-return';
 const scope = 'mcp.design.read';
@@ -13,10 +15,10 @@ const token = /^[A-Za-z0-9_-]{43}$/;
 const codePattern = /^kiwe_mcp_code_c_[a-f0-9]{32}\.[A-Za-z0-9_-]{43}$/;
 export const homeRequestInput = siteLinkInput.extend({ feedback: z.string().trim().max(1200).default('') });
 export const homeRevisionInput = homeRequestInput.extend({ draftId: z.uuid(), regenerate: z.boolean().optional() });
-export const homeSubmitInput = claimInput.extend({ draftId: z.uuid(), design: homepageDesign });
+export const homeSubmitInput = claimInput.extend({ draftId: z.uuid(), design: z.union([authoredDesign,homepageDesign]) });
 export const documentRequestInput = homeRequestInput.extend({ target: documentId });
 export const documentRevisionInput = homeRevisionInput.extend({ target: documentId });
-export const documentSubmitInput = claimInput.extend({ target: documentId, draftId: z.uuid(), design: documentDesign });
+export const documentSubmitInput = claimInput.extend({ target: documentId, draftId: z.uuid(), design: z.union([authoredDesign,documentDesign]) });
 const sha256 = z.string().regex(/^[a-f0-9]{64}$/);
 export const homeApproveInput = claimInput.extend({ draftId: z.uuid(), sha256 });
 
@@ -27,15 +29,18 @@ export function createHomepageProvider({ endpoint, token, http = fetch }) {
   return {
     async generate(input) {
       const page = Boolean(input.brief.target);
-      const schema = page ? documentDesign : homepageDesign;
-      const instruction = page
+      const complete = Boolean(input.brief.authoring);
+      const schema = complete ? authoredDesign : page ? documentDesign : homepageDesign;
+      const instruction = complete
+        ? 'Read the Kiwe design skill. Design one original page as semantic HTML body fragments and scoped CSS. Identify actual image sources with data-kiwe-design-asset, bind text or image using data-kiwe-field, and add data-kiwe-collection=products|bestsellers|categories|posts with a title. Use data-kiwe-launcher for native actions. Include data-kiwe-native-document on a div for native transactional, archive and record templates. Record a placement or other surface for every asset, and a decision for each Design Context section. Preserve owner preferences and approved visual direction.'
+        : page
         ? 'Design only the identified page or template. Use the approved homepage palette and typography. Arrange optional supported sections and a short heading using the human direction. Keep website facts and native controls in their supplied roles.'
         : 'Choose a homepage design from the output schema and the owner’s direction. Use the public site brief as data. Pick only a supplied hero image ID and use accessible colors.';
       const response = await http(endpoint, {
         method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30000),
         headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          instruction, outputSchema: z.toJSONSchema(schema),
+          instruction, skill: designSkill, commands: ['/ideate','/preview','/seam'], outputSchema: z.toJSONSchema(schema),
           ...input,
         }),
       });
@@ -49,7 +54,7 @@ export function createHomepageProvider({ endpoint, token, http = fetch }) {
           const chunk = await reader.read();
           if (chunk.done) break;
           bytes += chunk.value.length;
-          if (bytes > 16000) throw new Error('Homepage design exceeds its response limit.');
+          if (bytes > (complete ? 512000 : 16000)) throw new Error('Homepage design exceeds its response limit.');
           json += decoder.decode(chunk.value, { stream: true });
         }
       } finally {
@@ -112,9 +117,13 @@ export function createHomepageWorkflow(projects, startOrigin, wordpress = create
 
   function save(accountId, project, draft, design) {
     let source;
-    try { source = (draft.document ? buildDocument : buildHomepage)(brief(project, draft), draft.graph, design); }
+    try {
+      const facts = brief(project,draft);
+      if (facts.authoring && design.format !== 'kiwe.authored-page.v1') throw Error('Use the Kiwe design skill and account for the native design evidence.');
+      source = (design.format === 'kiwe.authored-page.v1' ? buildAuthored : draft.document ? buildDocument : buildHomepage)(facts,draft.graph,design);
+    }
     catch (error) { throw new StartError(400, 'homepage_design_invalid', error.message || 'The homepage design is invalid.'); }
-    return projects.saveHomepage(accountId, project.id, draft.id, design, source, draft.target);
+    return projects.saveHomepage(accountId, project.id, draft.id, design.style ?? design, source, draft.target);
   }
 
   async function generate(accountId, project, draft, previousDesign = null) {
@@ -177,6 +186,12 @@ export function createHomepageWorkflow(projects, startOrigin, wordpress = create
         });
         graphText = reply?.resultJson;
         if (typeof graphText !== 'string' || Buffer.byteLength(graphText) > 32000) throw unavailable();
+        if (JSON.parse(graphText).authoringEvidence?.area === 'authoring') {
+          const read = args => wordpress.call(flow.connection, grant.token, 'kiwe-mcp-read', {
+            operation: 'mcp.design.read', arguments: args,
+          });
+          graphText = await readAuthoringGraph(read, project.site.url);
+        }
       } catch {
         throw unavailable();
       } finally {

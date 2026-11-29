@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
+import { designSkill } from './design-evidence.mjs';
 
 const hexColor = z.string().regex(/^#[a-f0-9]{6}$/i);
 export const homepageDesign = z.strictObject({
@@ -34,6 +35,19 @@ function siteUrl(origin, input) {
   } catch { return ''; }
 }
 
+function siteImage(origin, input) {
+  const direct = siteUrl(origin,input);
+  if (direct || !input) return direct;
+  try {
+    const cdn = new URL(input);
+    const prefix = '/' + new URL(origin).host;
+    if (cdn.protocol === 'https:' && /^i[0-3]\.wp\.com$/.test(cdn.hostname) && cdn.pathname.startsWith(prefix + '/wp-content/uploads/')) {
+      return origin + cdn.pathname.slice(prefix.length);
+    }
+  } catch { /* A missing image has a text-only preview. */ }
+  return '';
+}
+
 export function homepageBrief(origin, graph) {
   const context = graph?.seamDesignContext;
   const catalogue = graph?.catalog;
@@ -47,7 +61,7 @@ export function homepageBrief(origin, graph) {
   const cards = records => (Array.isArray(records) ? records : []).slice(0, 4).flatMap(record => {
     const url = siteUrl(origin, record.url);
     if (!url || !Number.isSafeInteger(record.id) || record.id < 1 || !copy(record.title).trim()) return [];
-    return [{ id: record.id, title: record.title, url, image: siteUrl(origin, record.image), alt: copy(record.alt) }];
+    return [{ id: record.id, title: record.title, url, image: siteImage(origin, record.image), alt: copy(record.alt) }];
   });
   const media = (Array.isArray(catalogue?.media) ? catalogue.media : []).slice(0, 4).flatMap(item => {
     const image = siteUrl(origin, item.image);
@@ -56,9 +70,13 @@ export function homepageBrief(origin, graph) {
   const store = graph.siteGraph?.woocommerce?.active === true;
   return {
     website: origin, revision: graph.revision, name: context.identity.siteName, tagline: copy(context.identity.tagline),
+    designSkill,
+    ...(graph.authoring ? { designContext: context, authoring: graph.authoring,
+      bindings: graph.dynamicBindings, capabilities: graph.siteGraph } : {}),
     description: context.identity.description, audience: copy(context.audience?.primary),
     differentiator: copy(context.about?.usp), goal: copy(context.seo?.primaryGoal), media,
-    products: store ? cards(catalogue?.products) : [], categories: store ? cards(catalogue?.productCategories) : [],
+    products: store ? cards(catalogue?.products) : [], bestsellers: store ? cards(catalogue?.bestsellers) : [],
+    categories: store ? cards(catalogue?.productCategories) : [],
     posts: cards(catalogue?.posts),
   };
 }
@@ -113,7 +131,9 @@ export function seamBindings(graph) {
         itemSelector: '.home-' + kind + '-item', expectedPreviewCount: records.length,
         query: mainQuery ? { objectType: 'post', is_archive_main_query: true } : term
           ? { objectType, taxonomy: ['product_cat'], hide_empty: true, number: records.length, orderby: 'name', order: 'ASC' }
-          : { objectType, post_type: [kind === 'products' ? 'product' : 'post'], posts_per_page: records.length, orderby: 'date', order: 'DESC' },
+          : kind === 'bestsellers'
+            ? { objectType, post_type: ['product'], posts_per_page: records.length, meta_key: 'total_sales', orderby: 'meta_value_num', order: 'DESC' }
+            : { objectType, post_type: [kind === 'products' ? 'product' : 'post'], posts_per_page: records.length, orderby: 'date', order: 'DESC' },
       });
     }
     const items = records.map((record, index) => {
@@ -163,7 +183,7 @@ export function seamPackage(graphText, html, css, script, stitches, { templateTy
   };
   files['seam/seam-map.json'] = JSON.stringify(map, null, 2);
   return { files, sha256: fingerprint(JSON.stringify(files)), notes: {
-    productLoop: stitches.some(stitch => stitch.key === 'products.collection'),
+    productLoop: stitches.some(stitch => ['products.collection','bestsellers.collection'].includes(stitch.key)),
     categoryLoop: stitches.some(stitch => stitch.key === 'categories.collection'),
     editorialLoop: stitches.some(stitch => stitch.key === 'posts.collection'),
   } };
@@ -252,6 +272,7 @@ export function buildHomepage(brief, graphText, input) {
 /** Omit the preview-only script from a separate, fingerprinted Seam input. */
 export function seamSource(source) {
   const files = { ...source.files };
+  delete files['authoring/design-decisions.json'];
   files['index.html'] = files['index.html'].replace('<script src="preview.js"></script>', '');
   if (source.target) files['index.html'] = files['index.html'].replace('<p class="start-preview-feedback" aria-live="polite"></p>', '');
   delete files['preview.js'];
@@ -268,6 +289,6 @@ export function seamSource(source) {
 
 export function previewSource(files) {
   return files['index.html']
-    .replace('<link rel="stylesheet" href="styles.css">', '<style>' + files['styles.css'] + '</style>')
-    .replace('<script src="preview.js"></script>', '<script>' + files['preview.js'] + '</script>');
+    .replace('<link rel="stylesheet" href="styles.css">', () => '<style>' + files['styles.css'] + '</style>')
+    .replace('<script src="preview.js"></script>', () => '<script>' + files['preview.js'] + '</script>');
 }

@@ -25,6 +25,7 @@ import { bricksInput, bricksReturn, createBricksImport } from './bricks-import.m
 import { createHomepagePublication, publicationInput, publicationReturn } from './homepage-publication.mjs';
 import { createWebsiteInventory, inventoryReturn, websiteChecklist } from './website-inventory.mjs';
 import { documentId, documentPath, websiteDocuments } from './document-targets.mjs';
+import { previewImageOrigins } from './design-evidence.mjs';
 
 const jsonType = 'application/json';
 const formType = 'application/x-www-form-urlencoded';
@@ -57,7 +58,7 @@ function sameSecret(actual, expected) {
   return timingSafeEqual(hash(actual), hash(expected));
 }
 
-async function readBody(request, type) {
+async function readBody(request, type, limit = maxBodySize) {
   if (request.headers['content-type']?.split(';')[0].trim().toLowerCase() !== type) {
     throw new StartError(415, 'unsupported_content_type', 'The request format is unsupported.');
   }
@@ -65,7 +66,7 @@ async function readBody(request, type) {
   let length = 0;
   for await (const chunk of request.iterator({ destroyOnReturn: false })) {
     length += chunk.length;
-    if (length > maxBodySize) {
+    if (length > limit) {
       request.resume();
       throw new StartError(413, 'request_too_large', 'The request is too large.');
     }
@@ -237,7 +238,7 @@ function mcpTools(projects, siteConnections, managedHosting, domainProof, keyCon
     authorizationUrl: await homepage.begin(accountId, input),
   })));
   server.registerTool('kiwe_start_submit_homepage_design', {
-    description: 'Choose the layout, type, palette and proven hero image for the latest homepage request. Use its actual business facts as data and return the owner review link.',
+    description: 'Design the current homepage using the supplied Kiwe skill, native evidence, asset dispositions, authored HTML and CSS. Return the private owner review link.',
     inputSchema: homeSubmitInput,
     annotations: { destructiveHint: false, idempotentHint: true },
   }, (input) => run(() => result('Homepage preview is ready for owner review', homepage.submit(accountId, input))));
@@ -259,7 +260,7 @@ function mcpTools(projects, siteConnections, managedHosting, domainProof, keyCon
     authorizationUrl: await homepage.begin(accountId, input),
   })));
   server.registerTool('kiwe_start_submit_document_design', {
-    description: 'Submit a layout, short heading and supported optional sections for the selected non-homepage request. Open the human’s Start review link.',
+    description: 'Design the selected page from the approved homepage direction and the native Design Context. Preserve its native controls and return the owner review link.',
     inputSchema: documentSubmitInput,
     annotations: { destructiveHint: false, idempotentHint: true },
   }, (input) => run(() => result('Document preview is ready for owner review', homepage.submit(accountId, input))));
@@ -529,7 +530,7 @@ export function createStartServer({ projects, startOrigin, checkoutOrigin, launc
         response.setHeader('Allow', 'POST');
         return json(response, 405, { error: 'method_not_allowed' });
       }
-      const payload = await readBody(request, jsonType);
+      const payload = await readBody(request, jsonType, 512000);
       const server = mcpTools(projects, siteConnections, managedHosting, domainProof, keyConnections, agencySpaces, homepage, bricks, publication, website, accountId, pilot);
       const transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: undefined, enableJsonResponse: true,
@@ -659,7 +660,7 @@ export function createStartServer({ projects, startOrigin, checkoutOrigin, launc
         const draftId = url.searchParams.get('draft') ?? '';
         if (!/^[a-f0-9-]{36}$/.test(draftId)) throw new StartError(400, 'homepage_preview_required', 'Open the homepage preview from its review.');
         const { files } = homepage.source(accountId, projectId, draftId, false, target);
-        const mediaOrigin = new URL(project.site.url).origin;
+        const mediaOrigin = previewImageOrigins(files,project.site.url).join(' ');
         const hash = (contents) => "'sha256-" + createHash('sha256').update(contents).digest('base64') + "'";
         response.setHeader('Content-Security-Policy', "sandbox allow-scripts; default-src 'none'; script-src " + hash(files['preview.js'])
           + "; style-src " + hash(files['styles.css']) + "; img-src " + mediaOrigin + "; form-action 'none'; base-uri 'none'; frame-ancestors 'self'");

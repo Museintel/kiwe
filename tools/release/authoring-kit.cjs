@@ -22,13 +22,13 @@ function buildKit({version,releaseId,resources}){
  const files=new Map(),put=(name,data)=>{if(files.has(name))throw Error('Duplicate kit member');files.set(name,Buffer.isBuffer(data)?data:Buffer.from(data));};
  put('start.md',bytes(path.join(root,'KIWE-START.md')));
  for(const name of ['entry.json','command-manifest.json'])put(name,bytes(path.join(toolkit,name)));
- for(const dir of ['contexts','contracts','schemas','lib','bin'])for(const file of walk(path.join(toolkit,dir)))if(/\.(?:md|json|[cm]?js)$/.test(file))put(path.relative(toolkit,file).replaceAll('\\','/'),bytes(file));
+ for(const dir of ['contexts','contracts','schemas','lib','bin','skills'])for(const file of walk(path.join(toolkit,dir)))if(/\.(?:md|json|[cm]?js)$/.test(file))put(path.relative(toolkit,file).replaceAll('\\','/'),bytes(file));
  put('package.json',JSON.stringify({name:'kiwe-start-authoring-kit',version:version+'.0',private:true,type:'module',description:'Run node start/bin/kiwe.js; no installation or dependencies.'},null,2)+'\n');
  put('PROMPT.txt','https://start.kiwelaunch.com/start.md\n/ideate\n');
  const reference=[];
  for(const r of resources){
   let localPath;
-  if(/^kiwe-ai-toolkit\/(?:contexts|contracts|schemas)\//.test(r.file))localPath=r.file.slice('kiwe-ai-toolkit/'.length);
+  if(/^kiwe-ai-toolkit\/(?:contexts|contracts|schemas|skills)\//.test(r.file))localPath=r.file.slice('kiwe-ai-toolkit/'.length);
   else{localPath='reference/source/'+r.file;put(localPath,r.content);}
   reference.push({source:r.file,localPath,sha256:sha(r.content),bytes:r.content.length});
  }

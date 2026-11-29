@@ -375,6 +375,8 @@ ${revision}<button class="button">${draft ? 'Refresh Design Context and generate
 ${error}${nativeNote}${designContext}${request}`, true);
   }
   const ready = draft.status !== 'waiting_for_design';
+  const coverage = draft.bindings?.coverage;
+  const evidence = coverage ? `<p>Reviewed ${Number(coverage.considered)} image references. This page uses ${Number(coverage.placed)}. The design record assigns the others to their intended surfaces.</p>` : '';
   const status = draft.status === 'approved' ? 'Approved for Seam conversion.'
     : ready ? 'Ready for your review.' : options.generator ? 'The design request is saved.' : 'Waiting for your connected AI to prepare the design.';
   const preview = ready ? `<iframe class="homepage-preview" title="${escape(label)} preview" sandbox="allow-scripts"
@@ -391,7 +393,7 @@ src="${location}/preview?draft=${draft.id}"></iframe><p><a href="${location}/pre
 ${revision}<input type="hidden" name="draftId" value="${draft.id}">
 <button class="button">Request another revision</button>${target ? '<button class="button" name="regenerate" value="1">Regenerate design</button>' : ''}</form>`;
   return page(title, `<p>${back} · ${escape(project.domain)}</p>
-${error}${nativeNote}<p class="status">Revision ${draft.version} · ${status}</p>${preview}${approve}${conversionStep(location, revision, draft, options)}${publicationStep(location, revision, draft, options, target, project.site.url)}${download}${retry}
+${error}${nativeNote}<p class="status">Revision ${draft.version} · ${status}</p>${evidence}${preview}${approve}${conversionStep(location, revision, draft, options)}${publicationStep(location, revision, draft, options, target, project.site.url)}${download}${retry}
 ${changes}<details><summary>Refresh saved business facts</summary>${designContext}${request}</details>`, true);
 }
 

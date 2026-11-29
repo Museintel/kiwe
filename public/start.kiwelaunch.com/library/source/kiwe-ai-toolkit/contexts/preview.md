@@ -1,5 +1,7 @@
 # /preview — produce the reviewed raw website
 
+Use the Kiwe design skill in `skills/kiwe/SKILL.md` from the matching Start kit. [Kiwe design skill](https://start.kiwelaunch.com/library/source/kiwe-ai-toolkit/skills/kiwe/SKILL.md)
+
 Read `contracts/authoring-delivery.md` with this context. `/preview` includes the automatic source, binding, responsive and interaction checks plus corrections inside the approved brief; do not make the client explain those rules or request each routine fix. Preserve the approved design, emit the formal artifacts and run the available `validate-preview`/strict-map checks before packaging. When browser capability is unavailable, follow the shared stop-and-export rule and return a truthful `source-exported-unverified` checkpoint ZIP instead of attempting environment workarounds or claiming readiness.
 
 Read the matching command manifest and the current /ideate discovery/usage brief. This command is the user's explicit approval of that brief to create a browser-runnable raw HTML/CSS/JS preview. It does not authorize a new art direction, deployment or any WordPress write. If the approved brief, required facts or source-authority decision are missing, return one precise missing-input request; never guess them.

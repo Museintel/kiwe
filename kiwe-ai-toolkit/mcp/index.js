@@ -9,6 +9,8 @@ import {
   planFlow,
   routeCommand,
   validateAccessibility,
+  validatePreview,
+  validateSeamMap,
   validateBindings,
   validateBricksConversion,
   validateBricksThemeStyle,
@@ -33,6 +35,8 @@ const validationProperties = {
 };
 
 const tools = [
+  { name: 'seam_validate_preview', description: 'Check a design preview and its evidence.', inputSchema: object({target: {type: 'string'}}, ['target']) },
+  { name: 'seam_validate_seam_map', description: 'Check the source-to-native mapping.', inputSchema: object({target: {type: 'string'}}, ['target']) },
   { name: 'seam_get_start', description: 'Return the current strict SEAM entry contract.', inputSchema: object() },
   { name: 'seam_get_manifest', description: 'Return the current exact SEAM command manifest.', inputSchema: object() },
   { name: 'seam_diagnose', description: 'Validate one exact SEAM command and its required inputs.', inputSchema: object(routeProperties, ['command']) },
@@ -49,7 +53,9 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
 server.setRequestHandler(CallToolRequestSchema, async ({ params }) => {
   const args = params.arguments || {};
   let result;
-  if (params.name === 'seam_get_start') result = getStartEntrypoint();
+  if (params.name === 'seam_validate_preview') result = validatePreview(args.target);
+  else if (params.name === 'seam_validate_seam_map') result = validateSeamMap(args.target);
+  else if (params.name === 'seam_get_start') result = getStartEntrypoint();
   else if (params.name === 'seam_get_manifest') result = getCommandManifest();
   else if (params.name === 'seam_diagnose') result = diagnoseCommand(args);
   else if (params.name === 'seam_route') result = routeCommand(args);

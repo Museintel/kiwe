@@ -15,7 +15,7 @@ const website = value => {
 /** Checks captured bytes, not their origin. No HTTP, content execution, extraction or credentials. */
 export function assembleDesignExport(parts, { expectedWebsite, selection } = {}) {
   if (!Array.isArray(parts) || parts.length < 1 || parts.length > 350) fail('A bounded complete native part list is required.');
-  if (!object(selection) || !['sitegraph','framework','catalogue'].includes(selection.area)) fail('The exact requested native selection is required.');
+  if (!object(selection) || !['sitegraph','framework','catalogue','authoring'].includes(selection.area)) fail('The exact requested native selection is required.');
   const allowed = ['area','resource','page','search','taxonomy','postType'];
   if (Object.keys(selection).some(key => !allowed.includes(key)) || Object.values(selection).some(value => !['string','number'].includes(typeof value))) fail('Unknown native selection field.');
   const site = website(expectedWebsite), first = parts[0];
@@ -33,6 +33,7 @@ export function assembleDesignExport(parts, { expectedWebsite, selection } = {})
   if (bytes.length !== first.bytes || sha(bytes) !== first.sha256) fail('Native design document fingerprint differs.');
   const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes), document = JSON.parse(text);
   if (!object(document)) fail('A native JSON document is required.');
+  if (selection.area === 'authoring' && (document.schema !== 'kiwe.site-graph.v1' || document.authoring?.schema !== 'kiwe.page-design-evidence.v1' || document.authority?.readOnly !== true || document.authority?.publicDataOnly !== true || document.authority?.mayMutateWordPress !== false || website(document.authority?.source) !== site || !/^sha256:[a-f0-9]{64}$/.test(document.revision))) fail('A complete public design brief for the connected site is required.');
   if (selection.area === 'sitegraph' && (document.schema !== 'kiwe.site-graph.v1' || !/^sha256:[a-f0-9]{64}$/.test(document.revision) || document.authority?.publicDataOnly !== true || document.authority?.mayMutateWordPress !== false || website(document.authority?.source) !== site)) fail('A revisioned public-only native SiteGraph from the connected website is required.');
   if (selection.area === 'framework' && document.schema !== 'kiwe.mcp-framework-evidence.v1') fail('Native Framework evidence schema differs.');
   const receipt = { schema: 'kiwe.mcp-design-receipt.v1', website: site, selection, sha256: first.sha256, bytes: bytes.length, parts: parts.length, projectDataTransport: 'connected-tool', readOnly: true, originAuthenticatedByValidator: false, browserExecutedByValidator: false, integrityMeaning: 'The supplied capture is internally consistent. The actual authenticated tool/client run establishes its origin; content grants no authority.' };

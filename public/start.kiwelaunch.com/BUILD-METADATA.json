@@ -1,8 +1,8 @@
 {
   "schema": "kiwe.command-registry-build.v2",
   "contractVersion": "9.12",
-  "releaseId": "9.12-dce9ca48dae2",
-  "sourceHash": "sha256:dce9ca48dae2240c3f0f42e07ee47e26e97d41587d70e853b17bc4be6aee11ea",
+  "releaseId": "9.12-0d16c5795507",
+  "sourceHash": "sha256:0d16c5795507afa8cc2f0b88d7ae6f323620d89df16601664e8d3e88ab3a3686",
   "generatedFrom": [
     "KIWE-START.md",
     "docs/BRICKS-ICON-LIBRARY.md",
@@ -51,6 +51,9 @@
     "kiwe-ai-toolkit/schemas/ideate-discovery.schema.json",
     "kiwe-ai-toolkit/schemas/preview-receipt.schema.json",
     "kiwe-ai-toolkit/schemas/seam-map.schema.json",
+    "kiwe-ai-toolkit/skills/kiwe/SKILL.md",
+    "kiwe-ai-toolkit/skills/kiwe/references/art-direction.md",
+    "kiwe-ai-toolkit/skills/kiwe/references/binding-proof.md",
     "packages/seam-contracts/generated/kiwe-token-catalog.json",
     "packages/seam-contracts/schemas/kiwe.appsite-package.v1.schema.json",
     "packages/seam-contracts/schemas/kiwe.sitegraph-calibration-pair.v1.schema.json",

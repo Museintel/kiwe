@@ -1,9 +1,9 @@
 {
   "schema": "kiwe.authoring-kit.v1",
   "contractVersion": "9.12",
-  "releaseId": "9.12-dce9ca48dae2",
+  "releaseId": "9.12-0d16c5795507",
   "canonicalStart": "https://start.kiwelaunch.com/start.md",
-  "pinnedStart": "https://start.kiwelaunch.com/v/9.12-dce9ca48dae2/start.md",
+  "pinnedStart": "https://start.kiwelaunch.com/v/9.12-0d16c5795507/start.md",
   "firstPrompt": "PROMPT.txt",
   "sharedContext": "contracts/authoring-delivery.md",
   "files": [
@@ -34,8 +34,8 @@
     },
     {
       "path": "contexts/ideate.md",
-      "bytes": 16952,
-      "sha256": "86ab4146341a620dede32c743a0f25ea148c9e186b89179013a8c8cc9d1caf99"
+      "bytes": 17163,
+      "sha256": "a80cc9f0402d220b7fb690c4f80492322c44ad2a2d8a5336f57e3956c5e5e0b0"
     },
     {
       "path": "contexts/library.md",
@@ -44,13 +44,13 @@
     },
     {
       "path": "contexts/preview.md",
-      "bytes": 2504,
-      "sha256": "6fc1f95ddccff6431717c7d6feb61cf4ade2e66666262e4c63a18094e6fee539"
+      "bytes": 2688,
+      "sha256": "e4fa571c27204220f3c0162a1b1f5047b181ce4940dd1159cb90aef916ce9008"
     },
     {
       "path": "contexts/seam.md",
-      "bytes": 5957,
-      "sha256": "9c5a4f54e57d22eb43c4fe4d2b2647860aa943954ec534fc0c07b6275c3445ee"
+      "bytes": 6141,
+      "sha256": "bf70ab38dc5a42999bdf4aed41aa338d7367de5ef147ac4b42ec63c9d555b3e7"
     },
     {
       "path": "contracts/authoring-delivery.md",
@@ -134,8 +134,8 @@
     },
     {
       "path": "lib/mcp-design-export.js",
-      "bytes": 6419,
-      "sha256": "55137e238e617573ab73df54c43d8811658b5183cf51a60e3951121611a2f5d7"
+      "bytes": 6896,
+      "sha256": "5c1a793387f135c3920f2f720d9ace409d66d092112a449d5077d207630b63cb"
     },
     {
       "path": "lib/preview-validator.js",
@@ -170,12 +170,12 @@
     {
       "path": "README.md",
       "bytes": 1428,
-      "sha256": "60506c75ef32ea3e8aaf6031c95a662fc32e8fccbbffb96bec198c71d239841a"
+      "sha256": "d39d837eedd19264c2ae88999222251de7e7c51971522414d262300c9e88e4b2"
     },
     {
       "path": "reference/index.json",
-      "bytes": 15545,
-      "sha256": "e1d045800c4994932c1d4e4e936be39f28d094df7eb23179c9414f06d4691939"
+      "bytes": 16269,
+      "sha256": "642dd586004f817cc82b68cbdd3bd01ce8ab39d29e39936ac3f48e532765230c"
     },
     {
       "path": "reference/source/docs/BRICKS-ICON-LIBRARY.md",
@@ -398,12 +398,27 @@
       "sha256": "d485be6b1c25ea36fbc9baa08ba3ba9c5cd324d259700d98e77aaafeec6410e1"
     },
     {
+      "path": "skills/kiwe/references/art-direction.md",
+      "bytes": 3217,
+      "sha256": "543dcc6418a8b8ca626d1a8fe3abd27149c76475978fb42c78601b584e2a1041"
+    },
+    {
+      "path": "skills/kiwe/references/binding-proof.md",
+      "bytes": 2617,
+      "sha256": "a27c914104cdc56c3261856968802cf0bf611d3e64797c04aa07a3f7f2547359"
+    },
+    {
+      "path": "skills/kiwe/SKILL.md",
+      "bytes": 4625,
+      "sha256": "9d990f8cc2eda5ded9e0eef28f26e454207bd64e69a979116af7d772f9bfd060"
+    },
+    {
       "path": "start.md",
       "bytes": 9040,
       "sha256": "30bfacaec6d160ccdc4a1abcd2ffd6f45d531378a2a4903841d89e21f6f23795"
     }
   ],
   "archive": "https://start.kiwelaunch.com/start-authoring-kit.zip",
-  "archiveBytes": 243260,
-  "archiveSha256": "fe54a2cc99ab8eb210aea6804345a12c4fc2b4b1a398940a22b1b3c8fbd23fa1"
+  "archiveBytes": 249493,
+  "archiveSha256": "975ca3447bccc0482b1153f6e635b6b8d959563ca9bb21097404aaf94c33d3e3"
 }
