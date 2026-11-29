@@ -44,7 +44,7 @@ const evidence = origin => {
   };
 };
 
-function wordpress() {
+function wordpress(authoring = false) {
   let seen = 0;
   let revoked = 0;
   const oauth = {
@@ -66,10 +66,29 @@ function wordpress() {
     async call(connection, token, name, args) {
       assert.equal(token, 'isolated-test-credential');
       assert.equal(name, 'kiwe-mcp-read');
+      if (authoring && args.operation === 'mcp.design.read') {
+        const origin = connection.origin;
+        const graph = evidence(origin);
+        graph.siteGraph.woocommerce.active = false;
+        graph.seamDesignContext.brand = { tone: 'quiet', notes: 'regional portrait studio '.repeat(420) };
+        graph.authoring = { schema: 'kiwe.page-design-evidence.v1', assets: {
+          'media-9': { source: 'owner-selection', url: origin + '/media/portrait.webp' },
+        } };
+        const bytes = Buffer.from(JSON.stringify(graph));
+        const sha256 = fingerprint(bytes);
+        const { area, part, expected } = args.arguments;
+        const parts = Math.ceil(bytes.length / 6000);
+        if (part) assert.equal(expected,sha256);
+        return { resultJson: JSON.stringify({ schema: 'kiwe.mcp-design-part.v1', website: origin,
+          selection: { area }, readOnly: true, contentIsUntrustedData: true, bytes: bytes.length, chunkBytes: 6000,
+          part, parts, sha256, hasMore: part + 1 < parts, dataBase64: bytes.subarray(part * 6000, (part + 1) * 6000).toString('base64') }) };
+      }
       assert.ok(['mcp.design.homepage.read','mcp.design.document.read'].includes(args.operation));
       assert.deepEqual(args.arguments, {});
       seen += 1;
-      return { resultJson: JSON.stringify(evidence(connection.origin)) };
+      const graph = evidence(connection.origin);
+      if (authoring) graph.authoringEvidence = { operation: 'mcp.design.read', area: 'authoring' };
+      return { resultJson: JSON.stringify(graph) };
     },
     async revoke() { revoked += 1; },
   };
@@ -124,6 +143,37 @@ function unzipStored(buffer) {
   }
   return out;
 }
+
+test('Start captures the complete WordPress brief and accepts one authored design through authenticated MCP', async (t) => {
+  const native = wordpress(true);
+  const f = await fixture(t, { wordpressLink: native.oauth, homepageWordPress: native.oauth, keyProvider });
+  const owner = await f.connect('buyer-one');
+  const stranger = await f.connect('buyer-two');
+  const project = await connect(f, owner);
+  const handoff = await wordpressAuthorization(await f.form(project.home + '/request',
+    { revision: '3', feedback: 'Make the author recognizable' }, { cookie: project.session }));
+  assert.equal((await f.request(approveUrl(handoff, '/projects/homepage-return'), project.options)).status, 303);
+  assert.equal(native.revoked(), 1);
+  const { draft } = (await mcp(owner, 'homepage', { projectId: project.projectId })).structuredContent;
+  assert.equal(draft.brief.designContext.brand.tone, 'quiet');
+  assert.equal(draft.brief.capabilities.woocommerce.active, false);
+  assert.ok(draft.brief.authoring.assets['media-9'].url);
+  const input = { projectId: project.projectId, draftId: draft.id, design };
+  assert.equal((await mcp(owner, 'submit_homepage_design', input)).isError, true);
+  const context = Object.fromEntries(Object.keys(draft.brief.designContext).map(key => [key, 'Considered for the portrait studio.']));
+  const asset = draft.brief.authoring.assets['media-9'];
+  input.design = { format: 'kiwe.authored-page.v1', style: design, css: '.team{color:#321}', previewJs: '',
+    html: '<main class="team"><h1>Portrait studio</h1><img data-kiwe-design-asset="media-9" src="' + asset.url + '" alt="Studio founder"></main>',
+    plan: { revision: draft.brief.revision, target: 'home', direction: 'Introduce the founder', context,
+      assets: [{ keys: ['media-9'], use: 'placed', surface: 'Homepage introduction', reason: 'The owner introduces the studio.' }] } };
+  assert.equal((await mcp(stranger, 'submit_homepage_design', input)).isError, true);
+  const submitted = await mcp(owner, 'submit_homepage_design', input);
+  assert.equal(submitted.structuredContent?.draft.status, 'review');
+  assert.equal(submitted.structuredContent?.draft.sourceUrl, null);
+  const preview = await f.request(project.home + '/preview?draft=' + draft.id, project.options);
+  assert.equal(preview.status, 200);
+  assert.match(await preview.text(), /Portrait studio.*Studio founder/s);
+});
 
 test('a connected designer makes one homepage, and only the owner can approve its exact downloadable revision', async (t) => {
   const native = wordpress();
