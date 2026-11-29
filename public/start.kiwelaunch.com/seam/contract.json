@@ -1,29 +1,29 @@
 {
   "schema": "kiwe.command-route.v2",
   "contractVersion": "9.12",
-  "releaseId": "9.12-baf6d8b63e3e",
+  "releaseId": "9.12-da50669b5204",
   "route": "/seam",
   "resources": [
     {
       "source": "KIWE-START.md",
       "url": "https://start.kiwelaunch.com/start.md",
-      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e/start.md",
+      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-da50669b5204/start.md",
       "sha256": "30bfacaec6d160ccdc4a1abcd2ffd6f45d531378a2a4903841d89e21f6f23795"
     },
     {
       "source": "kiwe-ai-toolkit/contracts/authoring-delivery.md",
       "url": "https://start.kiwelaunch.com/contracts/authoring-delivery.md",
-      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e/contracts/authoring-delivery.md",
+      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-da50669b5204/contracts/authoring-delivery.md",
       "sha256": "e805523326f362c0597f24699d07a894248b3dc05f8055151e826323500ebb9c"
     },
     {
       "source": "kiwe-ai-toolkit/contexts/seam.md",
       "url": "https://start.kiwelaunch.com/contexts/seam.md",
-      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e/contexts/seam.md",
-      "sha256": "bf70ab38dc5a42999bdf4aed41aa338d7367de5ef147ac4b42ec63c9d555b3e7"
+      "pinnedUrl": "https://start.kiwelaunch.com/v/9.12-da50669b5204/contexts/seam.md",
+      "sha256": "88c6fe92c04a7b62bf3c79bafe4b277acb3fb1454082428e75f46e523382ef48"
     }
   ],
-  "sourceHash": "sha256:baf6d8b63e3efee92c9d1b71c6cb3244c86bd2e595985195435e9408b3f7da06",
+  "sourceHash": "sha256:da50669b520452b6785862366cea1f6c3211263a552caf4a9e2c564226487ba7",
   "command": "/seam",
   "context": "contexts/seam.md",
   "requires": [

@@ -1,7 +1,7 @@
 {
   "schema": "kiwe.authoring-library.v1",
   "contractVersion": "9.12",
-  "releaseId": "9.12-baf6d8b63e3e",
+  "releaseId": "9.12-da50669b5204",
   "policy": "Complete for the enumerated public source families at this release. New files within those families are included automatically. The command manifest owns command grammar; canonical runtime/current schemas take precedence over portable guidance, whose historical command phrases are reference data only. Site-created tags, native element controls, enabled query types and dynamic content must additionally be read from the current site SiteGraph/Bricks context. Registered, inferred and target-verified capabilities are distinct. Unsupported or missing evidence must stop the affected handoff; never invent a tag, control, interaction or condition.",
   "families": [
     {
@@ -29,7 +29,7 @@
       "title": "Live Kiwe actions, dynamic content, icons and native Bricks rules"
     }
   ],
-  "resourceCount": 61,
+  "resourceCount": 62,
   "entryCount": 5602,
   "resources": [
     {
@@ -9270,8 +9270,8 @@
       "id": "ec93ac8368793570",
       "family": "authoring",
       "source": "kiwe-ai-toolkit/contexts/seam.md",
-      "sha256": "bf70ab38dc5a42999bdf4aed41aa338d7367de5ef147ac4b42ec63c9d555b3e7",
-      "bytes": 6141,
+      "sha256": "88c6fe92c04a7b62bf3c79bafe4b277acb3fb1454082428e75f46e523382ef48",
+      "bytes": 6063,
       "url": "https://start.kiwelaunch.com/library/ec93ac8368793570/",
       "raw": "https://start.kiwelaunch.com/library/source/kiwe-ai-toolkit/contexts/seam.md",
       "entryCount": 0,
@@ -15864,8 +15864,8 @@
       "id": "ae6a86078bab242c",
       "family": "authoring",
       "source": "kiwe-ai-toolkit/skills/kiwe/SKILL.md",
-      "sha256": "441fcc3e2ef9907a4310af730f7f0f3a432030d5079bf7db89631bc059d33f47",
-      "bytes": 6696,
+      "sha256": "a9a5c079793d8ba43a5ec04bb3b704efe877c22e23d4ac62dc52d4739abf0873",
+      "bytes": 5854,
       "url": "https://start.kiwelaunch.com/library/ae6a86078bab242c/",
       "raw": "https://start.kiwelaunch.com/library/source/kiwe-ai-toolkit/skills/kiwe/SKILL.md",
       "entryCount": 0,
@@ -15890,6 +15890,17 @@
       "bytes": 3578,
       "url": "https://start.kiwelaunch.com/library/240b4df6d0f49982/",
       "raw": "https://start.kiwelaunch.com/library/source/kiwe-ai-toolkit/skills/kiwe/references/binding-proof.md",
+      "entryCount": 0,
+      "entries": []
+    },
+    {
+      "id": "42f2cf098baa33d6",
+      "family": "authoring",
+      "source": "kiwe-ai-toolkit/skills/kiwe/references/motion.md",
+      "sha256": "46da00844934a9e80b01e5f8405d874fa011108226e0a9685f41d9e2c02f629d",
+      "bytes": 2646,
+      "url": "https://start.kiwelaunch.com/library/42f2cf098baa33d6/",
+      "raw": "https://start.kiwelaunch.com/library/source/kiwe-ai-toolkit/skills/kiwe/references/motion.md",
       "entryCount": 0,
       "entries": []
     },

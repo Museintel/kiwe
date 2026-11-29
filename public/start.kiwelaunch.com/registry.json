@@ -2,10 +2,10 @@
   "schema": "kiwe.command-registry.v2",
   "product": "SEAM",
   "contractVersion": "9.12",
-  "releaseId": "9.12-baf6d8b63e3e",
+  "releaseId": "9.12-da50669b5204",
   "updated": "2026-11-05",
   "canonicalBase": "https://start.kiwelaunch.com",
-  "immutableBase": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e",
+  "immutableBase": "https://start.kiwelaunch.com/v/9.12-da50669b5204",
   "start": "https://start.kiwelaunch.com/start.md",
   "entry": "https://start.kiwelaunch.com/entry.json",
   "commandManifest": "https://start.kiwelaunch.com/command-manifest.json",
@@ -14,7 +14,7 @@
   "sourceRepository": "https://github.com/Museintel/kiwe",
   "sourceStart": "https://github.com/Museintel/kiwe/blob/main/KIWE-START.md",
   "rawSourceStart": "https://raw.githubusercontent.com/Museintel/kiwe/main/KIWE-START.md",
-  "sourceHash": "sha256:baf6d8b63e3efee92c9d1b71c6cb3244c86bd2e595985195435e9408b3f7da06",
+  "sourceHash": "sha256:da50669b520452b6785862366cea1f6c3211263a552caf4a9e2c564226487ba7",
   "fallback": {
     "whenCanonicalUnavailable": "Verify an intact attached Start kit and use its matching bootstrap/manifest/shared context first; otherwise read rawSourceStart at the same contract version. Never substitute a similarly named domain."
   },
@@ -30,20 +30,20 @@
     "/library": "https://start.kiwelaunch.com/library/contract.json"
   },
   "immutableCommands": {
-    "/ideate": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e/ideate/contract.json",
-    "/preview": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e/preview/contract.json",
-    "/seam": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e/seam/contract.json",
-    "/convert /bricks": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e/convert/bricks/contract.json",
-    "/audit": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e/audit/contract.json",
-    "/accessibility": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e/accessibility/contract.json",
-    "/fix": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e/fix/contract.json",
-    "/redo": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e/redo/contract.json",
-    "/library": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e/library/contract.json"
+    "/ideate": "https://start.kiwelaunch.com/v/9.12-da50669b5204/ideate/contract.json",
+    "/preview": "https://start.kiwelaunch.com/v/9.12-da50669b5204/preview/contract.json",
+    "/seam": "https://start.kiwelaunch.com/v/9.12-da50669b5204/seam/contract.json",
+    "/convert /bricks": "https://start.kiwelaunch.com/v/9.12-da50669b5204/convert/bricks/contract.json",
+    "/audit": "https://start.kiwelaunch.com/v/9.12-da50669b5204/audit/contract.json",
+    "/accessibility": "https://start.kiwelaunch.com/v/9.12-da50669b5204/accessibility/contract.json",
+    "/fix": "https://start.kiwelaunch.com/v/9.12-da50669b5204/fix/contract.json",
+    "/redo": "https://start.kiwelaunch.com/v/9.12-da50669b5204/redo/contract.json",
+    "/library": "https://start.kiwelaunch.com/v/9.12-da50669b5204/library/contract.json"
   },
   "library": "https://start.kiwelaunch.com/library/catalog.json",
-  "immutableLibrary": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e/library/catalog.json",
+  "immutableLibrary": "https://start.kiwelaunch.com/v/9.12-da50669b5204/library/catalog.json",
   "authoringKit": "https://start.kiwelaunch.com/start-authoring-kit.zip",
-  "immutableAuthoringKit": "https://start.kiwelaunch.com/v/9.12-baf6d8b63e3e/start-authoring-kit.zip",
+  "immutableAuthoringKit": "https://start.kiwelaunch.com/v/9.12-da50669b5204/start-authoring-kit.zip",
   "cachePolicy": {
     "canonical": "no-store",
     "immutable": "public, max-age=31536000, immutable"
