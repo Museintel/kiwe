@@ -327,6 +327,11 @@ export function createStartServer({ projects, startOrigin, checkoutOrigin, launc
   const launchBuyers = pilot && Boolean(pilotPurchaseToken);
   const launchAccount = (value) => launchBuyers && typeof value === 'string' && /^launch:[a-f0-9]{32}$/.test(value);
   const pilotAccess = (accountId) => accountId === pilotAccount || launchAccount(accountId);
+  const accountForMcp = (request) => {
+    const token = bearer(request);
+    if (!token) return null;
+    return pilot ? projects.accountForPilotMcp(token, pilotAccess) : authorizeMcp(token);
+  };
   const keyConnections = createKeyConnections(projects, keyProvider);
   const agencySpaces = createAgencySpaces(projects, agencyReader);
   const homepage = createHomepageWorkflow(projects, startOrigin, homepageWordPress, homepageProvider, workflowClock);
@@ -515,8 +520,7 @@ export function createStartServer({ projects, startOrigin, checkoutOrigin, launc
     }
     if (pathname === mcpPath) {
       if (request.headers.origin !== undefined) checkOrigin(request, startOrigin);
-      const token = bearer(request);
-      const accountId = pilot ? projects.accountForPilotMcp(token, pilotAccess) : await authorizeMcp(token);
+      const accountId = await accountForMcp(request);
       if (!accountId) {
         response.setHeader('WWW-Authenticate', pilot ? 'Bearer realm="Kiwe Start pilot"' : `Bearer resource_metadata="${metadataUrl}", scope="${projectScope}"`);
         return json(response, 401, { error: 'authorization_required' });
@@ -637,7 +641,7 @@ export function createStartServer({ projects, startOrigin, checkoutOrigin, launc
     if (homeRoute && homeRoute[2] !== 'refresh') {
       const [, projectId, target, action] = homeRoute;
       const accountId = accountForBrowser(request)
-        ?? (action === 'source' && method === 'GET' ? await authorizeMcp(bearer(request)) : null);
+        ?? (action === 'source' && method === 'GET' ? await accountForMcp(request) : null);
       if (!accountId) return sendSignIn(response, 401);
       const project = projects.getProject(accountId, { projectId });
       const location = documentPath(projectId, target);

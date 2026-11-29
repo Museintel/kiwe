@@ -73,9 +73,15 @@ test('a verified Key owner opens the pilot agency and delegates a short-lived MC
   const projects = await client.callTool({ name: 'kiwe_start_projects' });
   assert.equal(projects.structuredContent.projects.length, 1);
   assert.equal(projects.structuredContent.projects[0].accountType, 'agency');
+  const source = '/projects/' + projects.structuredContent.projects[0].id + '/homepage/source';
+  const sourceWithBearer = credential => f.request(source, { headers: { Authorization: 'Bearer ' + credential } });
+  assert.equal((await f.request(source)).status, 401);
+  assert.equal((await sourceWithBearer(firstToken)).status, 401);
+  assert.equal((await sourceWithBearer(access)).status, 409);
   assert.equal((await query(await f.token(accountId))).status, 401);
   f.advance(20 * 60 * 1000);
   assert.equal((await query(access)).status, 401);
+  assert.equal((await sourceWithBearer(access)).status, 401);
   const last = await issue();
   assert.equal((await f.form('/projects/sign-out', {}, { cookie: session })).status, 303);
   assert.equal((await query(last)).status, 401);
