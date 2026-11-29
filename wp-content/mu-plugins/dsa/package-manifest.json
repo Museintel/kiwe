@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "8.0.0-rc.519",
   "algorithm": "sha256",
-  "file_count": 1067,
+  "file_count": 1068,
   "files": {
     "assets/css/admin.css": {
       "bytes": 19334,
@@ -1233,8 +1233,8 @@
       "sha256": "dee715e6b99e14938d13cc380a119864aa054d0a2e85e74751e57158d2cc3471"
     },
     "includes/Apps/Package_Layout.php": {
-      "bytes": 30043,
-      "sha256": "70a7e4791615f00b7660682b9cba19bb1f955c4075a316193ec1e81b114c011c"
+      "bytes": 30081,
+      "sha256": "02214cc01b7cc2156ffa97877be912e5951b2cd1f2b7c7c3a45059e414830fb9"
     },
     "includes/Apps/Package_Verifier.php": {
       "bytes": 6864,
@@ -1884,6 +1884,10 @@
       "bytes": 824,
       "sha256": "60dbcdd8f41a47021ac2475553e578fd1c50bb4df9ac30a5afb5f91713205582"
     },
+    "includes/MCP/Authoring_Media.php": {
+      "bytes": 3733,
+      "sha256": "10fd37eb690bf1214daa8e15adbee393d5fcd85f5179f9067d87bb7b9379647f"
+    },
     "includes/MCP/Authoring_Provider.php": {
       "bytes": 5224,
       "sha256": "f21a190f064fb519fc9957948aaa2601ba864b8eb21dba4faccce14a67cbc889"
@@ -1929,12 +1933,12 @@
       "sha256": "03f1f74c05233511e2459ad8b3d2ee2c32f2acd72ea6068d828d1befc9480b1f"
     },
     "includes/MCP/Design_Provider.php": {
-      "bytes": 3259,
-      "sha256": "8e75b688fb960ebe5fa5eeac6b93e3d8405935e6c73a09bc835a7d3107715cba"
+      "bytes": 3271,
+      "sha256": "82570de27ae7adaa00836009d14040117950f913484732ea72ccfc0672bd1f36"
     },
     "includes/MCP/Design_Service.php": {
-      "bytes": 18884,
-      "sha256": "797f3be6c012217c725bf379da5055be65cdf1991ae76e2e29b3aa6d523d5fd5"
+      "bytes": 21886,
+      "sha256": "269d6edaa158efb8a6c0df00672775194fa6180ec8c683dd47a8b8caac2ecd08"
     },
     "includes/MCP/Engine.php": {
       "bytes": 18524,
