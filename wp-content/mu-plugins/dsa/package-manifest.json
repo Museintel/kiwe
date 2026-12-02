@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "8.0.0-rc.519",
+  "version": "8.0.0-rc.520",
   "algorithm": "sha256",
   "file_count": 1071,
   "files": {
@@ -526,7 +526,7 @@
     },
     "dsa.php": {
       "bytes": 4536,
-      "sha256": "ed840d161a0b8c28711d096a754e56dc4ed4ad776778db870e480b72034b0f02"
+      "sha256": "b671d6f45f53d22a0f1e8a02791190eaed855108b4dc64f97e2c909725e7ff4a"
     },
     "framework-system/HANDOFF-LITE.md": {
       "bytes": 4119,
@@ -1137,8 +1137,8 @@
       "sha256": "65140e5c7043f7c73b72fc4f0707e5ce00db1523d815581ac4350268fd9f4c7a"
     },
     "includes/Admin/Admin.php": {
-      "bytes": 659440,
-      "sha256": "b63bb70284295a6860da1b2793cf4e1b4c38a3e629575a5aae2455ab3722b4c0"
+      "bytes": 659785,
+      "sha256": "40d236e7b88548f9cf7dccb070efc30a206c851d40f2e99d689ca78dba2ee809"
     },
     "includes/Admin/Legacy_Settings.php": {
       "bytes": 12551,
@@ -1709,12 +1709,12 @@
       "sha256": "fe28302e0a5caf2497275ee0789a4b393cb562dc02c886dde96f788642837ad9"
     },
     "includes/Communications/Email_Service.php": {
-      "bytes": 5524,
-      "sha256": "e05ec61adfac360356cbbc81ac6077c6136e358d5b14aa2f8994096e0b78991a"
+      "bytes": 6239,
+      "sha256": "d689347e942ede4706211d9507503e3800806775191511b9d31b9405282dd0a6"
     },
     "includes/Communications/Managed_Email_Transport.php": {
-      "bytes": 3622,
-      "sha256": "6aae09a8c9290a2cf5b0e538a6b9a7aa8b9c2ae722acca77f3ab0bd4c9845b71"
+      "bytes": 4286,
+      "sha256": "2a49dda5752bea7904d50a2395bb604fda7454def034f45dd9d758ba189a65fb"
     },
     "includes/Design/Seam_Token_Service.php": {
       "bytes": 70382,

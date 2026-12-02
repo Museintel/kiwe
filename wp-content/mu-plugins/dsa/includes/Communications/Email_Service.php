@@ -4,6 +4,7 @@ namespace DSA\Communications;
 
 use DSA\Security\Secret_Store;
 use DSA\Settings;
+use DSA\Site\Site_Identity_Service;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -31,6 +32,18 @@ final class Email_Service {
 		add_filter( 'wp_mail_from_name', [ $this, 'filter_from_name' ] );
 		add_filter( 'pre_wp_mail', [ $this, 'send_managed' ], PHP_INT_MAX, 2 );
 		add_action( 'wp_mail_failed', [ $this, 'record_failure' ] );
+		add_filter( 'woocommerce_email_reply_to_enabled', [ $this, 'woo_customer_reply_enabled' ], 20, 2 );
+		add_filter( 'woocommerce_email_reply_to_address', [ $this, 'woo_customer_reply_address' ], 20, 2 );
+	}
+
+	public function woo_customer_reply_enabled( bool $enabled, $email ): bool {
+		return $enabled || '' !== $this->woo_customer_reply_address( '', $email );
+	}
+
+	public function woo_customer_reply_address( string $address, $email ): string {
+		if ( ! $email instanceof \WC_Email || ! $email->is_customer_email() ) return $address;
+		$contact = Site_Identity_Service::store_email();
+		return is_email( $contact ) ? $contact : $address;
 	}
 
 	public static function can_manage(): bool {
@@ -41,7 +54,7 @@ final class Email_Service {
 		if ( null !== $answer ) return $answer;
 		$config = $this->config();
 		if ( empty( $config['enabled'] ) || 'managed' !== $config['transport'] ) return null;
-		$message = Managed_Email_Transport::message( $mail, ! empty( $config['managed_campaigns'] ) );
+		$message = Managed_Email_Transport::message( $mail, ! empty( $config['managed_campaigns'] ), ! empty( $config['managed_replies'] ) );
 		if ( null === $message ) return null;
 		if ( Managed_Email_Transport::send( $message ) ) return true;
 		$this->record_failure( new \WP_Error( 'kiwe_managed_email_unavailable', __( 'The Kiwe managed sender could not accept this email.', 'dsa' ) ) );

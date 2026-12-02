@@ -49,9 +49,9 @@ Isolated WordPress passed 12 checks for colour evidence, media visibility and th
 
 The browser generator used a controlled provider fixture. Live image generation, external delivery, shared Bricks Style Manager application and rendered WordPress publication remain hosted qualification checks.
 
-## RC519 rehearsal candidate
+## RC520 rehearsal candidate
 
-The hosted lab reports Core RC518, WordPress 7.1.5, Bricks 2.4.5 and WooCommerce 11.3.0. The integration branch starts at the RC518 release source `399066d` and carries the onboarding and its native evidence and approval controls. The verified Start service and the existing RC518 Guest, checkout, sender and Bricks reference owners are used together. Before signing, 64 Start tests and 932 MCP source checks passed, as did the 1,071-file package manifest.
+The hosted lab reports Core RC518, WordPress 7.1.5, Bricks 2.4.5 and WooCommerce 11.3.0. The integration carries the onboarding and its native evidence and approval controls alongside the signed RC519 email source at `e3513b1`. The RC518-based integration passed 64 Start tests and 932 MCP source checks. The initial Core and MCP signing runs were cancelled with zero artifacts after the existing RC519 release was confirmed.
 
 Build private candidate artifacts for Core and MCP. Run only isolated service and commerce fixtures using synthetic data. Qualify the private generator, email and WhatsApp, native Bricks review and publication individually. Record the exact original installed package and App versions, signed artifact digests, WordPress readback and lab cleanup before calling the hosted batch complete.
 

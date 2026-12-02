@@ -7912,6 +7912,7 @@ final class Admin {
 		<div class="wrap dsa-admin dsa-store-manager">
 			<h1><?php esc_html_e( 'Kiwe Email', 'dsa' ); ?></h1>
 			<p><?php esc_html_e( 'Configure and test the sender for account emails, notifications, campaigns and cart recovery messages.', 'dsa' ); ?></p>
+			<p><?php esc_html_e( 'The public email from Design Context is used for customer replies. Connect and test your SMTP account here to send from your own address.', 'dsa' ); ?></p>
 			<?php if ( isset( $_GET['settings-updated'] ) ) : ?><div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Email settings saved.', 'dsa' ); ?></p></div><?php endif; ?>
 			<?php if ( isset( $_GET['email-test'] ) ) : ?>
 				<div class="notice <?php echo 'sent' === $_GET['email-test'] ? 'notice-success' : 'notice-error'; ?> is-dismissible"><p><?php echo esc_html( sanitize_text_field( wp_unslash( $_GET['message'] ?? ( 'sent' === $_GET['email-test'] ? __( 'Test email handed to the mail transport.', 'dsa' ) : __( 'Test email failed.', 'dsa' ) ) ) ) ); ?></p></div>
@@ -9775,6 +9776,7 @@ final class Admin {
 		$encryption = sanitize_key( (string) ( $smtp_input['encryption'] ?? ( $smtp_current['encryption'] ?? 'tls' ) ) );
 		$from = sanitize_email( (string) ( $input['from_email'] ?? '' ) );
 		$managed_campaigns = false;
+		$managed_replies = false;
 		if ( 'managed' === $transport ) {
 			$provider = \DSA\Communications\Managed_Email_Transport::status();
 			if ( ! $provider && 'managed' !== ( $current['transport'] ?? '' ) ) {
@@ -9782,6 +9784,7 @@ final class Admin {
 			}
 			$from = $provider['from_email'] ?? $current['from_email'] ?? '';
 			$managed_campaigns = $provider['managed_campaigns'] ?? ! empty( $current['managed_campaigns'] );
+			$managed_replies = $provider['managed_replies'] ?? ! empty( $current['managed_replies'] );
 		}
 
 		return [
@@ -9789,6 +9792,7 @@ final class Admin {
 			'transport'  => in_array( $transport, [ 'wordpress', 'smtp', 'managed' ], true ) ? $transport : 'wordpress',
 			'sender_choice' => true,
 			'managed_campaigns' => $managed_campaigns,
+			'managed_replies' => $managed_replies,
 			'from_name'  => sanitize_text_field( (string) ( $input['from_name'] ?? '' ) ),
 			'from_email' => $from,
 			'smtp'       => [
