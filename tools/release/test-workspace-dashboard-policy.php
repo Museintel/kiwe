@@ -1,11 +1,10 @@
 <?php
 declare(strict_types=1);
 ob_start(); require __DIR__.'/test-client-workspace.php'; $prior=ob_get_clean();
-if (!str_contains($prior,'133 workspace policy tests passed.')) throw new RuntimeException('Native-owner policy fixture prerequisite');
+if (!str_contains($prior,'137 workspace policy tests passed.')) throw new RuntimeException('Native-owner policy fixture prerequisite');
 function wp_json_encode($value){return json_encode($value);}
 function is_admin(){return true;} function is_network_admin(){return false;} function is_user_admin(){return false;}
 function is_user_member_of_blog($id){return true;}
-function user_can($user,$cap){return $user->has_cap($cap);}
 $checks=0;$check=static function($ok,$why)use(&$checks){++$checks;if(!$ok)throw new RuntimeException($why);};
 $workspace=new DSA\Access\Workspace_Admin_Service();$multisite=false;$actor=2;
 $original=DSA\Access\Site_Owner_Service::policy();$before=$original;unset($before['dashboardMandatory']);$options[DSA\Access\Site_Owner_Service::OPTION]=$before;

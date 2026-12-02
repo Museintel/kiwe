@@ -48,6 +48,7 @@ function get_post_type($id){return $GLOBALS['test_posts'][$id]->post_type??[10=>
 function get_post_field($field,$id){return $GLOBALS['test_posts'][$id]->{$field}??null;}
 function wp_get_post_parent_id($id){return 11;}
 function current_user_can($cap,...$args){$u=wp_get_current_user();if(!$u)return false;if($cap==='delete_post')return $GLOBALS['media_delete_allowed'];$caps=$GLOBALS['access']->client_capabilities(['manage_options'=>(bool)array_intersect(['administrator','kiwe_super_admin'],$u->roles),'edit_posts'=>true,'rank_math_general'=>true],[],[],$u);if($cap==='edit_post')return get_post_type($args[0])==='post'&&!empty($caps['edit_posts']);return !empty($caps[$cap]);}
+function user_can($id,$cap,...$args){$user=$id instanceof WP_User?$id:get_userdata($id);return $user instanceof WP_User && $user->has_cap($cap);}
 function register_rest_field($type,$name,$args){$GLOBALS['rest_fields'][$type][$name]=$args;}
 function check_admin_referer($key){if(($_POST['_wpnonce']??'')!==$key)throw new Denied('nonce');}
 function wp_check_password($pw,$hash,$id=0){return $pw===$hash;}
@@ -128,6 +129,8 @@ $actor=2;
 check(!in_array('shop_manager',Owner::allowed_roles()),'shop manager unassignable on non-commerce site');
 $commerce=true;check(in_array('shop_manager',Owner::allowed_roles()),'shop manager assignable when commerce activates');
 check($access->content_boundary(['do_not_allow'],'delete_post',7,[16])===['upload_files'],'Store Manager can delete an own upload');
+check($owner->protect_membership(null,3,'wp_capabilities',['kiwe_team_member'=>true])===false,'Direct team membership assignment requires the invitation flow');
+check(Access::capabilities_for('kiwe_team_member')===['read','kiwe_team_profile']&&Access::capabilities_for('kiwe_team_pending')===['read'],'Team member and pending roles have narrow Kiwe capabilities');
 check($access->content_boundary(['do_not_allow'],'delete_post',7,[14])===['do_not_allow'],'Store Manager cannot delete another upload');
 $req=fn($route,$method='POST',$params=[])=>new class($route,$method,$params){function __construct(private $route,private $method,private $params){}function get_route(){return $this->route;}function get_method(){return $this->method;}function get_param($k){return $this->params[$k]??null;}};
 if (!defined('KIWE_REACT_WORKSPACE')) define('KIWE_REACT_WORKSPACE',true);
@@ -136,6 +139,10 @@ check($access->guard_rest(null,null,$req('/dsa/v1/workspace/apps/seo'))===null,'
 $nativeAppGuard=new ReflectionMethod($access,'guard_client_route');$oldAppPost=$_POST;$oldAppGet=$_GET;$oldAppScript=$pagenow??null;$oldAppMethod=$_SERVER['REQUEST_METHOD']??null;
 $_POST=['action'=>DSA\Apps\SEO_App_Service::ACTION];$_GET=[];$pagenow='admin-post.php';$_SERVER['REQUEST_METHOD']='POST';$nativeAppGuard->invoke($access,'administrator');check(true,'client native SEO App form reaches its existing-capability handler');
 $actor=4;$nativeAppDenied=false;try{$nativeAppGuard->invoke($access,'author');}catch(Denied $e){$nativeAppDenied=true;}check($nativeAppDenied,'author cannot use the native SEO App form');$actor=2;
+$oldRequest=$_REQUEST;$_REQUEST=['action'=>DSA\Access\Team_Invitation_Service::ACTION];
+$nativeAppGuard->invoke($access,'administrator');check(true,'Client Administrator can open the private team invitation form');
+$actor=4;$nativeAppDenied=false;try{$nativeAppGuard->invoke($access,'author');}catch(Denied $e){$nativeAppDenied=true;}check($nativeAppDenied,'Editorial roles cannot open the private team invitation form');
+$_REQUEST=$oldRequest;$actor=2;
 $actor=1;$_GET=['page'=>'kiwe-app-settings'];$_POST=[];$pagenow='admin.php';$_SERVER['REQUEST_METHOD']='GET';$options[DSA\Apps\Store_App_Service::OPTION]='0';$nativeAppGuard->invoke($access,'administrator');check(true,'client App settings page retains its existing permission while Store is off');
 $actor=4;$nativeAppDenied=false;try{$nativeAppGuard->invoke($access,'author');}catch(Denied $e){$nativeAppDenied=true;}check($nativeAppDenied,'App page does not grant an author new settings permission');
 unset($options[DSA\Apps\Store_App_Service::OPTION]);$actor=2;

@@ -103,6 +103,9 @@ final class Site_Owner_Service {
 		if ( self::$transferring || ! self::enabled() || ! preg_match( '/(?:^|_)capabilities$/', (string) $key ) ) return $check;
 		if ( (int) $id === self::owner_id() ) return false;
 		if ( is_array( $value ) && ! empty( $value[ self::ROLE ] ) ) return false;
+		if ( is_array( $value ) && ( isset( $value[ Team_Invitation_Service::ROLE ] ) || isset( $value[ Team_Invitation_Service::PENDING_ROLE ] ) ) ) {
+			return Team_Invitation_Service::permits_role_change( (int) $id, (string) $key, $value ) ? $check : false;
+		}
 		if ( is_array( $value ) && ! empty( $value['contributor'] ) && ! Guest_Contribution_Service::has_submission_grant( (int) $id ) ) return false;
 		if ( ! self::is_owner() && get_current_user_id() ) {
 			if ( ! is_array( $value ) || array_diff( array_keys( array_filter( $value ) ), self::allowed_roles() ) ) return false;

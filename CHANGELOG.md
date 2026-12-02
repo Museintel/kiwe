@@ -1,3 +1,8 @@
+## Unreleased Core RC519 and Start onboarding
+
+- Add a resumable client interview shared by Start and MCP. WordPress reviews the proposed business, brand and catalogue changes and owns team invitation acceptance.
+- Compare three private homepage directions before approving the exact source for Seam. Carry saved search details and sampled brand colours into the brief, and offer a product photo review without publishing the product.
+
 ## 8.0.0-rc.518 (2026-11-28)
 
 - Add **Apps → Email** for site administrators, with sender settings and delivery diagnostics.

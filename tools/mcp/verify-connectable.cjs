@@ -7,6 +7,7 @@ const bricks=run('packages/kiwe-mcp-runtime/tests/bricks-import.php');
 const maintenance=run('packages/kiwe-mcp-runtime/tests/maintenance.php');
 const isolation=run('packages/kiwe-mcp-runtime/tests/vendor-isolation.php');
 const admission=run('packages/kiwe-mcp-runtime/tests/admission-denials.php');
+const intake=run('packages/kiwe-mcp-runtime/tests/start-intake.php');
 const targets=['includes/Apps/MCP_App_Service.php','includes/Apps/MCP_Provider_Contract.php','includes/Access/MCP_Workspace_Service.php',...fs.readdirSync(path.join(root,'wp-content/mu-plugins/dsa/includes/MCP')).filter(n=>n.endsWith('.php')).map(n=>'includes/MCP/'+n)];
 for(const file of targets){const r=cp.spawnSync(php,['-l',path.join(root,'wp-content/mu-plugins/dsa',file)],{encoding:'utf8',windowsHide:true});assert.equal(r.status,0,r.stdout+r.stderr);}
 for(const file of['build-runtime-vendor.cjs','sync-app-ownership.cjs']){const r=cp.spawnSync(process.execPath,[path.join(__dirname,file),'--check'],{encoding:'utf8',windowsHide:true});assert.equal(r.status,0,r.stdout+r.stderr);}
@@ -18,4 +19,5 @@ result.checks+=bricks.checks;result.sourceGates.bricksImport=bricks.checks;
 result.checks+=maintenance.checks;result.sourceGates.maintenance=maintenance.checks;
 result.checks+=isolation.checks;result.sourceGates.vendorIsolation=isolation.checks;
 result.checks+=admission.checks;result.sourceGates.admissionDenials=admission.checks;
+result.checks+=intake.checks;result.sourceGates.startIntake=intake.checks;
 console.log(JSON.stringify(result));

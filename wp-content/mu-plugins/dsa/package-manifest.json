@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "version": "8.0.0-rc.518",
+  "version": "8.0.0-rc.519",
   "algorithm": "sha256",
-  "file_count": 1066,
+  "file_count": 1071,
   "files": {
     "assets/css/admin.css": {
       "bytes": 19334,
@@ -526,7 +526,7 @@
     },
     "dsa.php": {
       "bytes": 4536,
-      "sha256": "bfdfd3a63b8c97b258652f672686fca28dcd711f53f4ccddac4a82412e7c9181"
+      "sha256": "ed840d161a0b8c28711d096a754e56dc4ed4ad776778db870e480b72034b0f02"
     },
     "framework-system/HANDOFF-LITE.md": {
       "bytes": 4119,
@@ -821,8 +821,8 @@
       "sha256": "e9f01e4102e5c224113f730532bd5ea8d0e5c5ebdf2a6a9b18c2018944e2fcfc"
     },
     "includes/AI/Site_Graph_Service.php": {
-      "bytes": 39343,
-      "sha256": "8d02bb92a64f48dda86254acfcf8fcc32b43e6666d8d8385ca2883702e1984ea"
+      "bytes": 39686,
+      "sha256": "06f24fcb4432d25fc38db7d00a042baf94a7d7874a396521e9f40c01545b7970"
     },
     "includes/AI/Site_Introspection_Service.php": {
       "bytes": 13294,
@@ -1033,8 +1033,8 @@
       "sha256": "65ed33d7bf6291bd25afe66f1405e610a927313cd50d6fbec397950ee368bb54"
     },
     "includes/Access/Site_Owner_Service.php": {
-      "bytes": 18888,
-      "sha256": "be7e6e609dac2d2d074ff02a5fc51a3d50571cc16706ea7f4bd3f1b2abb08f8f"
+      "bytes": 19147,
+      "sha256": "9c85d6dbb6243dbc485ebb12dab574087e8c2bc2d930df019cbd3c928db9666d"
     },
     "includes/Access/System_App_Routes.php": {
       "bytes": 799,
@@ -1068,9 +1068,13 @@
       "bytes": 10125,
       "sha256": "4fdb911822e2794b5fd8c50e9e1db8299a93d56b3a1c6334b9110d64a81c848e"
     },
+    "includes/Access/Team_Invitation_Service.php": {
+      "bytes": 10733,
+      "sha256": "31f9a1e0e8c6e26bfa691a90ce5a508820cd293f8157dba3b6d6974a1e022d52"
+    },
     "includes/Access/Team_Workspace_Service.php": {
-      "bytes": 59624,
-      "sha256": "5518ecbeded513cc29ae408953ea8545c206fad6dccb9db8b61c421c6fd77ae4"
+      "bytes": 59857,
+      "sha256": "56fbf65546f22eb7141a9269fdb155fd2f93c6bb9843b48373311a031ddc0fb0"
     },
     "includes/Access/Template_Workspace_Service.php": {
       "bytes": 10415,
@@ -1089,8 +1093,8 @@
       "sha256": "2103d6aadabd5d934dab58e0ed3018b9454675d771e0990bb77467386a459a22"
     },
     "includes/Access/WordPress_Role_Access_Service.php": {
-      "bytes": 64294,
-      "sha256": "dfdeb3b41ec0f530b3f9a9b984f6234707e941975695328742f847b8cdd89f2e"
+      "bytes": 64783,
+      "sha256": "dd2c0515f5a4406814024ef2b8dfdd4f51cd6901877c25f8cd3371d0cb32fce3"
     },
     "includes/Access/Workspace_Activity_Service.php": {
       "bytes": 18552,
@@ -1233,8 +1237,8 @@
       "sha256": "dee715e6b99e14938d13cc380a119864aa054d0a2e85e74751e57158d2cc3471"
     },
     "includes/Apps/Package_Layout.php": {
-      "bytes": 30043,
-      "sha256": "70a7e4791615f00b7660682b9cba19bb1f955c4075a316193ec1e81b114c011c"
+      "bytes": 30217,
+      "sha256": "0d4fdc61cccc27a6f808931f0dab5d44f9de5af700e054a39126084c76ca66b0"
     },
     "includes/Apps/Package_Verifier.php": {
       "bytes": 6864,
@@ -1880,6 +1884,10 @@
       "bytes": 824,
       "sha256": "60dbcdd8f41a47021ac2475553e578fd1c50bb4df9ac30a5afb5f91713205582"
     },
+    "includes/MCP/Authoring_Media.php": {
+      "bytes": 3733,
+      "sha256": "10fd37eb690bf1214daa8e15adbee393d5fcd85f5179f9067d87bb7b9379647f"
+    },
     "includes/MCP/Authoring_Provider.php": {
       "bytes": 5224,
       "sha256": "f21a190f064fb519fc9957948aaa2601ba864b8eb21dba4faccce14a67cbc889"
@@ -1891,6 +1899,10 @@
     "includes/MCP/Authorization_Service.php": {
       "bytes": 16927,
       "sha256": "8b4a71d82d33c8ff1f949e4e350209221aa608ee41ff8c631ba7292ec35aaec1"
+    },
+    "includes/MCP/Brand_Palette_Evidence.php": {
+      "bytes": 3049,
+      "sha256": "411a65441a19ba5943897898638ba544835057b9d11803e0ad4e9c2bf2980d96"
     },
     "includes/MCP/Bricks_Document_Provider.php": {
       "bytes": 2596,
@@ -1913,8 +1925,8 @@
       "sha256": "06426e496dfeb1eed012fd41777441d914980f78554dc0f00a6695adf95c8a89"
     },
     "includes/MCP/Change_Review_Controller.php": {
-      "bytes": 12959,
-      "sha256": "95b86c96182bc3457844d57ea1c31bdb2f64104fa9a15b339a8cdb317aa6013e"
+      "bytes": 14031,
+      "sha256": "66476c916e8cd3dbee69928f060c67556008cfd8de133e951b3915a0c89ce0eb"
     },
     "includes/MCP/Content_Reader.php": {
       "bytes": 5710,
@@ -1925,12 +1937,12 @@
       "sha256": "03f1f74c05233511e2459ad8b3d2ee2c32f2acd72ea6068d828d1befc9480b1f"
     },
     "includes/MCP/Design_Provider.php": {
-      "bytes": 3259,
-      "sha256": "8e75b688fb960ebe5fa5eeac6b93e3d8405935e6c73a09bc835a7d3107715cba"
+      "bytes": 3870,
+      "sha256": "8fcc03c333485c258f09d03c6dff1c0c5ec258243e1ac1ed4f5580ce6ff58efc"
     },
     "includes/MCP/Design_Service.php": {
-      "bytes": 18884,
-      "sha256": "797f3be6c012217c725bf379da5055be65cdf1991ae76e2e29b3aa6d523d5fd5"
+      "bytes": 22670,
+      "sha256": "5013c793ef0cbf34d312b4dc3badbf1517e07d2faf89e9a8b2ca5e5142df9cfc"
     },
     "includes/MCP/Engine.php": {
       "bytes": 18524,
@@ -1977,8 +1989,8 @@
       "sha256": "395b735f8ef9fd5ba9f12ff387d019130c1270a9bcf63493a5d788b827d8fc51"
     },
     "includes/MCP/Native_Provider.php": {
-      "bytes": 4647,
-      "sha256": "f0f0f0a4ceb32556297d6826968ef2fa04b99107999d104cc6308b4e3d7ade26"
+      "bytes": 4861,
+      "sha256": "340d9fb3a0d6e0e3a17370be1101e93fcd5d7e0ab295227dc878ea752c123b5b"
     },
     "includes/MCP/OAuth_Failure.php": {
       "bytes": 304,
@@ -2011,6 +2023,14 @@
     "includes/MCP/Setup_Service.php": {
       "bytes": 21962,
       "sha256": "8c2efdd535d3baa3708995318cf44044461ac75020cc11ac74d94f91864ba1ef"
+    },
+    "includes/MCP/Start_Catalogue_Provider.php": {
+      "bytes": 11678,
+      "sha256": "79cdd323a1ca265d6296a63caada4511464a64f71b5da8c9fd776ac97cac83d9"
+    },
+    "includes/MCP/Start_Intake_Provider.php": {
+      "bytes": 11524,
+      "sha256": "1a9da5204aeb9e54d2609e899b871c99be56b000390d200a9391273cbd2c6bde"
     },
     "includes/MCP/Tag_Group_Authoring.php": {
       "bytes": 1416,
@@ -2141,8 +2161,8 @@
       "sha256": "5f1e6c0cff373635dfeff7daf3d0bf903d5919dbf64e28ffafa39a00615d8f40"
     },
     "includes/Onboarding/User_Profile_Service.php": {
-      "bytes": 7899,
-      "sha256": "fc3b9715d96436d473f5a154b53fed2cc32a998b063ba9f5918d062504e56e8e"
+      "bytes": 7920,
+      "sha256": "2b427f839c3d5b22a78343422fdf8e45c62a36a3e99bcf44a530f6b15365f77e"
     },
     "includes/PWA/App_Activity_Service.php": {
       "bytes": 7273,

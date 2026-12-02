@@ -407,7 +407,7 @@
     },
     {
       "source": "wp-content/mu-plugins/dsa/includes/Access/WordPress_Role_Access_Service.php",
-      "sha256": "dfdeb3b41ec0f530b3f9a9b984f6234707e941975695328742f847b8cdd89f2e",
+      "sha256": "dd2c0515f5a4406814024ef2b8dfdd4f51cd6901877c25f8cd3371d0cb32fce3",
       "symbols": [
         {
           "kind": "method",
@@ -532,102 +532,102 @@
         {
           "kind": "method",
           "name": "shop_manager_capabilities",
-          "line": 140
+          "line": 142
         },
         {
           "kind": "method",
           "name": "client_service_type",
-          "line": 143
+          "line": 145
         },
         {
           "kind": "method",
           "name": "client_business_capabilities",
-          "line": 151
+          "line": 153
         },
         {
           "kind": "method",
           "name": "content_boundary",
-          "line": 173
+          "line": 175
         },
         {
           "kind": "method",
           "name": "post_type_capabilities",
-          "line": 210
+          "line": 212
         },
         {
           "kind": "method",
           "name": "editorial_capabilities",
-          "line": 230
+          "line": 232
         },
         {
           "kind": "method",
           "name": "limit_editorial_menu",
-          "line": 268
+          "line": 270
         },
         {
           "kind": "method",
           "name": "guard_editorial_admin_route",
-          "line": 336
+          "line": 338
         },
         {
           "kind": "method",
           "name": "restricted_role",
-          "line": 399
+          "line": 401
         },
         {
           "kind": "method",
           "name": "guard_shop_manager_route",
-          "line": 424
+          "line": 426
         },
         {
           "kind": "method",
           "name": "redirect_to_posts",
-          "line": 447
+          "line": 449
         },
         {
           "kind": "method",
           "name": "menu_order",
-          "line": 452
+          "line": 454
         },
         {
           "kind": "method",
           "name": "toolbar",
-          "line": 459
+          "line": 461
         },
         {
           "kind": "method",
           "name": "guard_builder",
-          "line": 465
+          "line": 467
         },
         {
           "kind": "method",
           "name": "enforce_bricks_boundary",
-          "line": 470
+          "line": 472
         },
         {
           "kind": "method",
           "name": "bricks_access_column",
-          "line": 481
+          "line": 483
         },
         {
           "kind": "method",
           "name": "guard_client_route",
-          "line": 486
+          "line": 488
         },
         {
           "kind": "method",
           "name": "guard_ajax",
-          "line": 590
+          "line": 595
         },
         {
           "kind": "method",
           "name": "guard_rest",
-          "line": 610
+          "line": 615
         },
         {
           "kind": "method",
           "name": "deny",
-          "line": 708
+          "line": 713
         }
       ]
     },

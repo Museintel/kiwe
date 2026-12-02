@@ -7,7 +7,7 @@ final class Design_Provider {
  public static function input_schema():array {
   $text=static fn($n)=>['type'=>'string','maxLength'=>$n];
   return['type'=>'object','properties'=>[
-   'area'=>['type'=>'string','enum'=>['guide','sitegraph','framework','catalogue'],'maxLength'=>30],
+   'area'=>['type'=>'string','enum'=>['guide','sitegraph','framework','catalogue','authoring'],'maxLength'=>30],
    'resource'=>['type'=>'string','enum'=>['products','posts','pages','media','terms','menus'],'maxLength'=>30],
    'page'=>['type'=>'integer','minimum'=>1,'maximum'=>1000],
    'search'=>$text(80),'taxonomy'=>$text(80),'postType'=>$text(80),
@@ -38,6 +38,12 @@ final class Design_Provider {
     'inputSchema'=>['type'=>'object','properties'=>[],'additionalProperties'=>false],
     'outputSchema'=>['type'=>'object','properties'=>['resultJson'=>['type'=>'string','maxLength'=>24000]],'required'=>['resultJson'],'additionalProperties'=>false],
     'discoverPermission'=>$can,'permission'=>$can,'execute'=>static fn()=>(new Design_Service())->homepage(),
+   ],
+   'mcp.design.palette.read'=>[
+    'scope'=>'mcp.design.read','label'=>'Sample colours from the site logo and a selected packaging photo','effect'=>'read','approval'=>'none','accessVersion'=>1,
+    'inputSchema'=>['type'=>'object','properties'=>['packagingId'=>['type'=>'integer','minimum'=>1]],'additionalProperties'=>false],
+    'outputSchema'=>['type'=>'object','properties'=>['resultJson'=>['type'=>'string','maxLength'=>2400]],'required'=>['resultJson'],'additionalProperties'=>false],
+    'discoverPermission'=>$can,'permission'=>$can,'execute'=>[Brand_Palette_Evidence::class,'read'],
    ],
   ];
  }

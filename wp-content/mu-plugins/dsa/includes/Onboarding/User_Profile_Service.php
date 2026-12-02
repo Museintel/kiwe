@@ -22,7 +22,7 @@ final class User_Profile_Service {
 	/** Test capabilities, not role names; subscriber/customer read access is insufficient. */
 	public static function eligible( int $user_id ): bool {
 		if ( ! $user_id || ( is_multisite() && ! is_user_member_of_blog( $user_id ) ) ) return false;
-		foreach ( [ 'manage_options', 'edit_posts', 'edit_pages', 'edit_products', 'manage_woocommerce' ] as $capability ) {
+		foreach ( [ 'manage_options', 'edit_posts', 'edit_pages', 'edit_products', 'manage_woocommerce', 'kiwe_team_profile' ] as $capability ) {
 			if ( user_can( $user_id, $capability ) ) return true;
 		}
 		return false;

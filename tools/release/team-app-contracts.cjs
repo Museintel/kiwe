@@ -16,6 +16,9 @@ console.log(account.stdout.trim());
 const lifecycle=spawnSync(process.env.KIWE_PHP||'php',['tools/release/test-account-lifecycle.php'],{encoding:'utf8',windowsHide:true});
 if(lifecycle.status!==0||/Warning:|Fatal error:|Deprecated:/.test(lifecycle.stdout+lifecycle.stderr))throw Error(lifecycle.stdout+lifecycle.stderr);
 console.log(lifecycle.stdout.trim());
+const invitation=spawnSync(process.env.KIWE_PHP||'php',['tools/release/test-team-invitation.php'],{encoding:'utf8',windowsHide:true});
+if(invitation.status!==0||/Warning:|Fatal error:|Deprecated:/.test(invitation.stdout+invitation.stderr))throw Error(invitation.stdout+invitation.stderr);
+console.log(invitation.stdout.trim());
 import('../workspace-prototype/team-client.mjs').then(({initialAccountId})=>{
  const assert=require('node:assert/strict');
  for(const input of ['0',0,undefined,'',null,false,'unavailable',-1,1.5,{},[],Number.MAX_SAFE_INTEGER+1])assert.equal(initialAccountId(input),0,'No account reference for '+String(input));

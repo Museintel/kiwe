@@ -8,6 +8,7 @@ spl_autoload_register(static function(string $class):void{
  elseif($class==='DSA\\Access\\Guest_Engine_Service')$file=$base.'Access/Guest_Engine_Service.php';
  elseif($class==='DSA\\Access\\App_Workspace_Service')$file=$base.'Access/App_Workspace_Service.php';
  elseif($class==='DSA\\Access\\Team_Workspace_Service')$file=$base.'Access/Team_Workspace_Service.php';
+ elseif($class==='DSA\\Access\\Team_Invitation_Service')$file=$base.'Access/Team_Invitation_Service.php';
  elseif($class==='DSA\\Commerce\\Store_Commerce_Analytics_Service')$file=$base.'Commerce/Store_Commerce_Analytics_Service.php';
  elseif($class==='DSA\\Onboarding\\Native_Indexing_Service')$file=$base.'Onboarding/Native_Indexing_Service.php';
  elseif($class==='DSA\\Onboarding\\Context_Write_Coordinator')$file=$base.'Onboarding/Context_Write_Coordinator.php';

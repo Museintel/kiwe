@@ -130,6 +130,20 @@ final class Change_Review_Controller {
   $values = json_decode( $value,true,8 );
   if ( ! is_array( $values ) ) return '<p>' . esc_html( $value === '' ? 'No information was provided for this step.' : $value ) . '</p>';
 
+  if ( 'mcp.start.intake.save' === $operation ) {
+   $labels = [ 'siteName'=>'Business name', 'industrySector'=>'Industry', 'industry'=>'Industry description',
+    'contact.phone'=>'Public phone', 'contact.email'=>'Public email', 'contact.whatsappSameAsPhone'=>'Use the public phone for WhatsApp',
+    'contact.whatsapp'=>'Public WhatsApp', 'contact.address.line1'=>'Street address', 'contact.address.city'=>'City',
+    'contact.address.state'=>'State or region', 'contact.address.postcode'=>'Postal code', 'contact.address.country'=>'Country',
+    'identity.description'=>'What you offer', 'audience.primary'=>'Who you help', 'audience.locations'=>'Areas you serve',
+    'seo.primaryGoal'=>'What visitors should do', 'seo.searchIntent'=>'What customers search for',
+    'about.usp'=>'What makes your business different', 'brand.colors.brand'=>'Primary brand colour',
+    'brand.colors.accent'=>'Accent colour' ];
+   $readable = [];
+   foreach ( $values as $field=>$data ) $readable[ $labels[ $field ] ?? $field ] = $data;
+   return self::review_values( $readable );
+  }
+
   if ( $operation === 'mcp.cleanup.change' && isset( $values['title'],$values['type'],$values['status'] ) ) {
    $types = [ 'post'=>'Post','page'=>'Page','bricks_template'=>'Bricks template' ];
    $status = [ 'draft'=>'Draft','trash'=>'In Trash','publish'=>'Published','pending'=>'Pending review','private'=>'Private','future'=>'Scheduled' ];

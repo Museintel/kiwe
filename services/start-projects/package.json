@@ -1,0 +1,23 @@
+{
+  "name": "@kiwe/start-projects",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "build": "node --check src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser-proof.mjs",
+    "test:hosted-login": "node test/hosted-key-proof.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "jose": "6.2.18",
+    "openid-client": "6.9.1",
+    "parse5": "8.0.0",
+    "zod": "4.6.7"
+  }
+}

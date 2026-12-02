@@ -119,7 +119,7 @@ final class WordPress_Role_Access_Service {
 	}
 
 	public static function role_for( WP_User $user ): string {
-		foreach ( [ 'administrator', Template_Workspace_Service::ROLE, 'shop_manager', 'editor', 'author', 'contributor', 'customer', 'kiwe_user', 'subscriber' ] as $role ) if ( in_array( $role, $user->roles, true ) ) return $role;
+		foreach ( [ 'administrator', Template_Workspace_Service::ROLE, 'shop_manager', 'editor', 'author', 'contributor', 'customer', 'kiwe_user', 'subscriber', 'kiwe_team_member', 'kiwe_team_pending' ] as $role ) if ( in_array( $role, $user->roles, true ) ) return $role;
 		return 'unassigned';
 	}
 
@@ -133,6 +133,8 @@ final class WordPress_Role_Access_Service {
 		if ( 'editor' === $role ) return array_merge( array_values( array_diff( $editor, [ 'create_posts' ] ) ), [ 'moderate_comments', 'kiwe_use_notifications' ] );
 		if ( 'author' === $role ) return array_merge( $author, [ 'kiwe_use_notifications' ] );
 		if ( 'contributor' === $role ) return [ 'read', 'kiwe_guest_submit', 'kiwe_use_notifications' ];
+		if ( 'kiwe_team_member' === $role ) return [ 'read', 'kiwe_team_profile' ];
+		if ( 'kiwe_team_pending' === $role ) return [ 'read' ];
 		if ( 'shop_manager' === $role && function_exists( 'WC' ) ) return self::shop_manager_capabilities();
 		return $read;
 	}
@@ -490,6 +492,9 @@ final class WordPress_Role_Access_Service {
 		$work_roles = [ 'administrator',Template_Workspace_Service::ROLE,'author','editor','contributor','shop_manager' ];
 		if ( wp_doing_ajax() ) { $this->guard_ajax( $role ); return; }
 		if ( \DSA\Apps\MCP_App_Service::enabled() && \DSA\Apps\MCP_App_Service::can_connect() && ( ( 'admin.php' === $script && \DSA\Apps\MCP_App_Service::PAGE === sanitize_key($_GET['page']??'') ) || ( 'admin-post.php' === $script && in_array( $_REQUEST['action'] ?? '', [ 'kiwe_mcp_authorize','kiwe_mcp_consent' ], true ) ) ) ) return; // This native capability-based connection also supports permitted custom staff roles.
+		if ( 'admin-post.php' === $script && Team_Invitation_Service::ACTION === ( $_REQUEST['action'] ?? '' )
+			&& Team_Invitation_Service::allowed( get_current_user_id() ) ) return;
+		if ( 'kiwe_team_member' === $role && in_array( $script, [ 'profile.php', 'load-scripts.php', 'load-styles.php' ], true ) ) return;
 		if ( ! in_array( $role, $work_roles, true ) ) { wp_safe_redirect( home_url( '/' ) ); exit; }
 		$page = sanitize_key( $_GET['page'] ?? '' );
 		if ( 'index.php' === $script ) return;

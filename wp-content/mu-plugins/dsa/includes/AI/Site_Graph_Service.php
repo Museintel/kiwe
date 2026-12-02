@@ -871,7 +871,12 @@ final class Site_Graph_Service {
 		);
 	}
 
-	private function bricks_dynamic_tags(): array {
+	/** Resolve exact authoring bindings in the installed registry, beyond the overview sample. */
+	public function authoring_dynamic_tags( array $names ): array {
+		return $this->bricks_dynamic_tags( array_fill_keys( $names, true ) );
+	}
+
+	private function bricks_dynamic_tags( ?array $selected = null ): array {
 		if ( ! class_exists( '\Bricks\Integrations\Dynamic_Data\Providers' ) || ! method_exists( '\Bricks\Integrations\Dynamic_Data\Providers', 'get_dynamic_tags_list' ) ) {
 			return [];
 		}
@@ -894,7 +899,7 @@ final class Site_Graph_Service {
 			}
 
 			$name = sanitize_text_field( (string) ( $tag['name'] ?? $tag['tag'] ?? '' ) );
-			if ( '' === $name ) {
+			if ( '' === $name || ( null !== $selected && ! isset( $selected[ $name ] ) ) ) {
 				continue;
 			}
 
@@ -904,7 +909,7 @@ final class Site_Graph_Service {
 				'group' => sanitize_text_field( (string) ( $tag['group'] ?? '' ) ),
 			];
 
-			if ( count( $out ) >= 160 ) {
+			if ( null === $selected && count( $out ) >= 160 ) {
 				break;
 			}
 		}

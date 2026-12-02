@@ -20,20 +20,21 @@ final class Native_Provider {
       return['website'=>Urls::issuer(),'name'=>\DSA\Access\Task_Workspace_UI::text(get_bloginfo('name'),200),'coreVersion'=>(string)DSA_VERSION,'wordpressVersion'=>(string)$wp_version,'providerApi'=>1,'readOnly'=>Setup_Provider::connected_writes($registry)===[],
        'guidance'=>'Start with Kiwe. Discover approved operations first. Read native site orientation, Design Context and App recommendations, then ask only useful missing questions. For design, use mcp.design.read area guide only when advertised; pin the matching Start instructions and kit. Existing connections do not inherit added permissions. Only separately approved setup scopes can prepare and apply native changes; consequential actions also need an exact native review. Google, Meta and future Apps own their provider linking and consent; this connection grants none of those accounts or spending permissions.'];
      }]
-   ]+self::start_site_link()+(defined(\DSA\Onboarding\Design_Context_Profile_Service::class.'::GUIDANCE_READ_API')&&\DSA\Onboarding\Design_Context_Profile_Service::GUIDANCE_READ_API===1?Guidance_Provider::operations($registry):[])+Setup_Provider::operations($registry)+Authoring_Provider::operations()+Growth_Provider::operations()+Design_Provider::operations()+Bricks_Import_Provider::operations($registry)+(class_exists(Bricks_Homepage_Provider::class)?Bricks_Homepage_Provider::operations():[])+(class_exists(Bricks_Document_Provider::class)?Bricks_Document_Provider::operations():[])+Maintenance_Provider::operations()+Featured_Image_Provider::operations()+(class_exists(Guest_Provider::class)?Guest_Provider::operations():[])];
+   ]+self::start_site_link()+(defined(\DSA\Onboarding\Design_Context_Profile_Service::class.'::GUIDANCE_READ_API')&&\DSA\Onboarding\Design_Context_Profile_Service::GUIDANCE_READ_API===1?Guidance_Provider::operations($registry):[])+Setup_Provider::operations($registry)+(class_exists(Start_Intake_Provider::class)?Start_Intake_Provider::operations($registry):[])+(class_exists(Start_Catalogue_Provider::class)?Start_Catalogue_Provider::operations($registry):[])+Authoring_Provider::operations()+Growth_Provider::operations()+Design_Provider::operations()+Bricks_Import_Provider::operations($registry)+(class_exists(Bricks_Homepage_Provider::class)?Bricks_Homepage_Provider::operations():[])+(class_exists(Bricks_Document_Provider::class)?Bricks_Document_Provider::operations():[])+Maintenance_Provider::operations()+Featured_Image_Provider::operations()+(class_exists(Guest_Provider::class)?Guest_Provider::operations():[])];
   });
  }
 
  /** A dedicated read-only consent scope for proving control of the website in Start. */
+ public static function controls_site(): bool {
+  if ( ! Credentials::actor_allowed( get_current_user_id() ) ) return false;
+  if ( is_multisite() || \DSA\Access\Site_Owner_Service::owner_id() > 0 ) {
+   return \DSA\Access\Site_Owner_Service::can_manage_dashboard();
+  }
+  return current_user_can( 'manage_options' );
+ }
+
  private static function start_site_link(): array {
-  $allowed = static function(): bool {
-   $actor = get_current_user_id();
-   if ( ! Credentials::actor_allowed( $actor ) ) return false;
-   if ( is_multisite() || \DSA\Access\Site_Owner_Service::owner_id() > 0 ) {
-    return \DSA\Access\Site_Owner_Service::can_manage_dashboard();
-   }
-   return current_user_can( 'manage_options' );
-  };
+  $allowed = self::controls_site(...);
   return [
    'mcp.site.connect.read' => [
     'scope' => 'mcp.site.connect',

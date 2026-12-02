@@ -18,9 +18,9 @@ final class Team_Workspace_Service {
 	public const ACTION = 'kiwe_team_save';
 	private const PAGE_SIZE = 12;
 	private const MAX_PAGE = 10000;
-	private const STAFF_CAPABILITIES = [ 'manage_options', 'edit_posts', 'edit_pages', 'edit_products', 'manage_woocommerce' ];
+	private const STAFF_CAPABILITIES = [ 'manage_options', 'edit_posts', 'edit_pages', 'edit_products', 'manage_woocommerce', 'kiwe_team_profile' ];
 	private const ACCOUNT_ROLES = [ 'subscriber', 'customer', 'author', 'editor', 'shop_manager', 'kiwe_web_designer', 'administrator' ];
-	private const MANAGEABLE_ACCOUNT_ROLES = [ 'subscriber', 'kiwe_user', 'customer', 'author', 'editor', 'contributor', 'shop_manager', 'kiwe_web_designer', 'administrator' ];
+	private const MANAGEABLE_ACCOUNT_ROLES = [ 'subscriber', 'kiwe_user', 'customer', 'author', 'editor', 'contributor', 'shop_manager', 'kiwe_web_designer', 'administrator', 'kiwe_team_pending', 'kiwe_team_member' ];
 	public const SUSPENDED_META = '_kiwe_account_suspended';
 	private const ACCOUNT_ROLE_DESCRIPTIONS = [
 		'subscriber'    => 'Can sign in and manage their own profile.',
@@ -33,6 +33,7 @@ final class Team_Workspace_Service {
 	];
 
 	public function register(): void {
+		( new Team_Invitation_Service() )->register();
 		if ( defined( 'KIWE_REACT_WORKSPACE' ) && true === KIWE_REACT_WORKSPACE ) ( new Team_App_Service() )->register();
 		add_action( 'admin_menu', [ $this, 'menu' ], 32 );
 		add_action( 'admin_enqueue_scripts', [ $this, 'assets' ] );
@@ -486,7 +487,7 @@ final class Team_Workspace_Service {
 	}
 
 	/** Create a native account with a generated secret; the password is never returned to the client. */
-	public function create_account( array $input ) {
+	public function create_account( array $input, bool $team_invitation = false ) {
 		$policy = $this->account_policy();
 		if ( ! $policy['canCreate'] ) return $this->account_error( 'Account invitations are unavailable for this role.', 403 );
 		if ( array_diff( array_keys( $input ), [ 'operation','email','firstName','lastName','role' ] ) ) return $this->account_error( 'Submit only the account invitation fields.' );
@@ -497,7 +498,7 @@ final class Team_Workspace_Service {
 		$role = sanitize_key( $input['role'] );
 		if ( ! $email || ! is_email( $email ) || strlen( $email ) > 254 ) return $this->account_error( 'Enter a valid account email.' );
 		if ( email_exists( $email ) ) return $this->account_error( 'An account already uses this email. Find that person instead.', 409 );
-		if ( ! $this->role_allowed( $role ) ) return $this->account_error( 'Choose an available account role.' );
+		if ( $team_invitation ? Team_Invitation_Service::PENDING_ROLE !== $role : ! $this->role_allowed( $role ) ) return $this->account_error( 'Choose an available account role.' );
 		foreach ( [ $first,$last ] as $name ) { $length = preg_match_all( '/./us', $name ); if ( false === $length || $length > 100 ) return $this->account_error( 'Use names of at most 100 characters.' ); }
 
 		$local = strstr( $email, '@', true );
@@ -526,7 +527,7 @@ final class Team_Workspace_Service {
 
 		$notification = false;
 		try {
-			if ( function_exists( 'wp_new_user_notification' ) ) { wp_new_user_notification( $id, null, 'user' ); $notification = true; }
+			if ( ! $team_invitation && function_exists( 'wp_new_user_notification' ) ) { wp_new_user_notification( $id, null, 'user' ); $notification = true; }
 		} catch ( \Throwable $error ) { $notification = false; }
 		$person = $this->member( $id );
 		if ( is_wp_error( $person ) ) return $this->account_error( 'The account exists but cannot be opened in this directory. Reload before continuing.', 409 );
