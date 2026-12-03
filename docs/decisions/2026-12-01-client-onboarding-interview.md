@@ -53,6 +53,23 @@ The browser generator used a controlled provider fixture. Live image generation,
 
 The hosted lab reports Core RC518, WordPress 7.1.5, Bricks 2.4.5 and WooCommerce 11.3.0. The integration carries the onboarding and its native evidence and approval controls alongside the signed RC519 email source at `e3513b1`. The RC518-based integration passed 64 Start tests and 932 MCP source checks. The initial Core and MCP signing runs were cancelled with zero artifacts after the existing RC519 release was confirmed.
 
-Build private candidate artifacts for Core and MCP. Run only isolated service and commerce fixtures using synthetic data. Qualify the private generator, email and WhatsApp, native Bricks review and publication individually. Record the exact original installed package and App versions, signed artifact digests, WordPress readback and lab cleanup before calling the hosted batch complete.
+The signed Core RC520 candidate boots in two private WordPress fixtures on Plum Giraffe. The service fixture omits WooCommerce. The store fixture uses WooCommerce 11.3.0 and signed Store 1.2.0-rc.23. Store 1.1.16 loaded but lacked the subscription class that the combined managed setup checks.
+
+Bricks activates 67 operations in the bundled Kiwe MCP provider. MCP 1.2.0-rc.8 refused that provider under its prior limit of 64 and rejected OAuth scope requests. MCP 1.2.0-rc.9 admits up to 80 bundled operations. Other Apps retain their 64-operation limit, the total stays capped at 256, and existing connections retain their original operation pins.
+
+The service rehearsal confirmed native OAuth consent, reviewed business and service changes, repeatable receipts, a private pending Team member and one-use acceptance to the limited role. The exact approved Seam archive imported one draft with the project class. Bricks rendered the reviewed headline, and separate owner approval restored the original homepage assignment. A separate Framework write and restore verified both owner colours among 108 native Bricks variables. It preserved the imported project class and unrelated theme styles.
+
+The store rehearsed the approved 250 g draft and exact photo assignment successfully with kilograms configured. The fresh WooCommerce default uses `lbs`, which MCP 1.2.0-rc.9 rejected. MCP 1.2.0-rc.10 normalizes the interview's `lb` to WooCommerce's `lbs` for conversion. It passed 938 MCP source checks and stored `0.551155` lb for the reviewed 250 g draft at the store's default setting. WordPress accepted the exact approved image bytes in its Media Library and a separate Store action attached the image to the draft.
+
+On 3 December, WordPress 7.1.5 and Bricks 2.4.5 passed 51 hosted service checks and 41 hosted store checks with the final signed MCP App. The signed Core and Apps were used only in the private fixtures. The fixture directory and database tables were retired. The four captured public Core and App file fingerprints matched their baselines and the public lab returned HTTP 200.
+
+| Rehearsal input | SHA-256 |
+| --- | --- |
+| [Signed Core RC520](https://github.com/Museintel/kiwe/actions/runs/46999232581) | `4e17f17575478065c7d29c34aa3a09410a9afa94edf4a0b7d89c14a2064184a5` |
+| [Signed MCP 1.2.0-rc.10](https://github.com/Museintel/kiwe/actions/runs/47005315329) | `b57d3895ec443781b6766e17dce95a02291b60b3cf72ea04d3d43ec855a6fc14` |
+| Signed Store 1.2.0-rc.23 | `948be4be500cc9631e6c56f8c4ac84dad939c828fd04ce0f891807116d8bf6ca` |
+| Owner-reviewed fixture Seam archive | `19ab2d24967d8dee503bb631851149616c1880b56a34e203142de221a05498b8` |
+
+The fixtures capture email internally and use synthetic photo bytes. External Team invitation delivery, WhatsApp, a live design or photo generator and an owner completing the hosted Start browser journey require separate evidence.
 
 See the [Start integration reference](../../services/start-projects/README.md#guided-website-setup).
