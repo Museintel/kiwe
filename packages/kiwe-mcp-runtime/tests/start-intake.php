@@ -102,7 +102,10 @@ namespace {
  }
  function update_option($key,$value,...$args): bool { $GLOBALS['options'][$key]=$value; return true; }
  function get_woocommerce_currency(): string { return $GLOBALS['currency']; }
- function wc_get_weight($weight,$to,$from): float { return $from==='g' && $to==='kg' ? $weight/1000 : $weight; }
+ function wc_get_weight($weight,$to,$from): float {
+  $factor=['g:kg'=>0.001,'g:lbs'=>0.00220462,'lbs:kg'=>0.453592];
+  return round($weight*($factor[$from.':'.$to]??1),6);
+ }
  function wc_format_decimal($value,...$args): string { return (string)$value; }
  function get_taxonomy($id): object { return (object)['cap'=>(object)['assign_terms'=>'assign_product_terms']]; }
  function get_terms($args): array { return $args['name']==='Gift boxes' ? [(object)['term_id'=>12,'name'=>'Gift boxes']] : []; }
@@ -193,6 +196,13 @@ namespace {
  $denied(fn()=>$registry->prepare_change(Start_Intake_Provider::SAVE,['area'=>'contact','fieldsJson'=>'{"contact.address.line1":"New lane"}'],$writeScope,$writePins),'Store address follows its native business editor');
  $plan=$registry->prepare_change($product,$productArgs,$writeScope,$writePins);
  $check(json_decode($plan['after'],true)['shipping weight']==='0.25 kg','Native review uses the current shipping unit');
+ $options['woocommerce_weight_unit']='lbs';
+ $poundsPlan=$registry->prepare_change($product,$productArgs,$writeScope,$writePins);
+ $check(json_decode($poundsPlan['after'],true)['shipping weight']==='0.551155 lbs','Fresh stores can review grams in native WooCommerce pounds');
+ $denied(fn()=>$registry->execute_prepared($product,$productArgs,$plan['nativeExpected'],$writeScope,$writePins),'Changing the store weight unit invalidates an earlier review');
+ $options['woocommerce_weight_unit']='kg';
+ $poundsInput=$registry->prepare_change($product,array_replace($productArgs,['weight'=>'2','unit'=>'lb']),$writeScope,$writePins);
+ $check(json_decode($poundsInput['after'],true)['shipping weight']==='0.907184 kg','Interview pounds are converted using the native WooCommerce unit');
  $currency='USD';
  $denied(fn()=>$registry->execute_prepared($product,$productArgs,$plan['nativeExpected'],$writeScope,$writePins),'Currency change invalidates a previously prepared product');
  $currency='INR';

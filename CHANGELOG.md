@@ -1,3 +1,7 @@
+## MCP App 1.2.0-rc.10 (Core 8.0.0-rc.520)
+
+- Convert proposed shipping weights using the native WooCommerce pound unit, including stores that start with the default unit.
+
 ## MCP App 1.2.0-rc.9 (Core 8.0.0-rc.520)
 
 - Keep the guided setup and native Bricks operations discoverable together. The bundled provider has a bounded 80-operation allowance and existing connections retain their original consent.

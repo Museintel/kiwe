@@ -64,18 +64,21 @@ final class Start_Catalogue_Provider {
 
 	private static function product( array $args, string $name ): array {
 		$decimal = '/^(?:0|[1-9][0-9]{0,8})(?:\.[0-9]{1,3})?$/D';
-		$units = [ 'g', 'kg', 'oz', 'lb' ];
+		$units = [ 'g', 'kg', 'oz', 'lbs' ];
 		if ( ! preg_match( $decimal, $args['price'] ) || ! in_array( $args['type'], [ 'physical', 'digital' ], true ) ) {
 			throw new \RuntimeException( 'Review the product type and price in your store currency.' );
 		}
 		$currency = get_woocommerce_currency();
 		$native_unit = (string) get_option( 'woocommerce_weight_unit', 'kg' );
+		if ( 'lb' === $native_unit ) $native_unit = 'lbs';
 		$virtual = 'digital' === $args['type'];
 		$weight = '';
 		if ( isset( $args['weight'] ) || isset( $args['unit'] ) ) {
-			if ( $virtual || ! preg_match( $decimal, $args['weight'] ?? '' ) || ! in_array( $args['unit'] ?? '', $units, true )
+			$entered_unit = $args['unit'] ?? '';
+			if ( 'lb' === $entered_unit ) $entered_unit = 'lbs';
+			if ( $virtual || ! preg_match( $decimal, $args['weight'] ?? '' ) || ! in_array( $entered_unit, $units, true )
 				|| ! in_array( $native_unit, $units, true ) ) throw new \RuntimeException( 'Review the physical shipping weight and unit.' );
-			$weight = wc_format_decimal( wc_get_weight( (float) $args['weight'], $native_unit, $args['unit'] ), 6, true );
+			$weight = wc_format_decimal( wc_get_weight( (float) $args['weight'], $native_unit, $entered_unit ), 6, true );
 		}
 		$category_name = sanitize_text_field( $args['category'] ?? '' );
 		$categories = [];

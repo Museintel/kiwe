@@ -2025,8 +2025,8 @@
       "sha256": "8c2efdd535d3baa3708995318cf44044461ac75020cc11ac74d94f91864ba1ef"
     },
     "includes/MCP/Start_Catalogue_Provider.php": {
-      "bytes": 11678,
-      "sha256": "79cdd323a1ca265d6296a63caada4511464a64f71b5da8c9fd776ac97cac83d9"
+      "bytes": 11822,
+      "sha256": "35802e665f94997b8c3cc2d5c88179a45a98813d6e31c41441295570070a9b87"
     },
     "includes/MCP/Start_Intake_Provider.php": {
       "bytes": 11524,
