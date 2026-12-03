@@ -7,6 +7,9 @@ use DSA\Apps\Runtime_Registry;
 
 /** Lazy, local-code providers. Resolving a schema never grants execution or external consent. */
 final class Operation_Registry {
+ private const MAX_PROVIDER_OPERATIONS=64;
+ // The bundled provider includes Start, Design Context and Bricks authoring.
+ private const MAX_NATIVE_OPERATIONS=80;
  private array $providers=[];
  private array $operations=[];
  private array $setup=[];
@@ -27,8 +30,9 @@ final class Operation_Registry {
    if(!$this->active($app))continue;
    try{
     $packet=$factory();
+    $operationLimit=$app==='mcp'?self::MAX_NATIVE_OPERATIONS:self::MAX_PROVIDER_OPERATIONS;
     if(!is_array($packet)||($packet['schema']??'')!==Contract::SCHEMA||($packet['api']??null)!==Contract::API
-      ||($packet['app']??null)!==$app||!is_array($packet['operations']??null)||count($packet['operations'])>64
+      ||($packet['app']??null)!==$app||!is_array($packet['operations']??null)||count($packet['operations'])>$operationLimit
       ||!is_array($packet['setup']??null)||!in_array($packet['setup']['state']??null,Contract::SETUP_STATES,true))throw new \RuntimeException('Invalid provider contract');
     $staged=[];
     foreach($packet['operations']as$id=>$op){

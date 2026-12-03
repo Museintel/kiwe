@@ -67,10 +67,10 @@ namespace {
  denies(fn()=>$s->prepare('automation',['kind'=>'cart','fieldsJson'=>'{}']),'Store Off excludes cart automation');
  $canCampaign=false;denies(fn()=>$s->read(['area'=>'catalog']),'Native campaign role revocation denies reads');$canCampaign=true;$revoked=true;
  check($r->describe($scopes,$pins)===[],'Actor revocation removes growth operations');denies(fn()=>Guidance::read(),'Revoked actor cannot read saved SEO evidence');$revoked=false;
- // The higher per-provider budget is bounded; native owner growth is not lost at operation 33.
- $template=$ops['mcp.seo.guidance'];$many=[];foreach(range(1,64)as$n)$many['mcp.test.'.$n]=$template;
- $r=new Registry();$packet['operations']=$many;$r->register('mcp',1,fn()=>$packet);check(count($r->describe(['mcp.seo.read']))===64,'Provider accepts a bounded 64 operations');
- $many['mcp.test.65']=$template;$r=new Registry();$packet['operations']=$many;$r->register('mcp',1,fn()=>$packet);check($r->describe(['mcp.seo.read'])===[],'Provider fails closed above 64 operations');
+ // The bundled provider can grow while keeping a fixed admission limit.
+ $template=$ops['mcp.seo.guidance'];$many=[];foreach(range(1,80)as$n)$many['mcp.test.'.$n]=$template;
+ $r=new Registry();$packet['operations']=$many;$r->register('mcp',1,fn()=>$packet);check(count($r->describe(['mcp.seo.read']))===80,'Native provider accepts a bounded 80 operations');
+ $many['mcp.test.81']=$template;$r=new Registry();$packet['operations']=$many;$r->register('mcp',1,fn()=>$packet);check($r->describe(['mcp.seo.read'])===[],'Native provider fails closed above 80 operations');
  $seoOps=DSA\SEO\MCP_SEO_Provider::operations();check(count($seoOps)===4,'Optional SEO provider has four independently consented operations');foreach($seoOps as$id=>$op){check(Schema::contract($op['inputSchema'])&&Schema::contract($op['outputSchema']),'Closed optional SEO schema '.$id);if($id!=='seo.authoring.read')check($op['scope']==='seo.authoring.write','SEO writes need their own scope '.$id);}
  echo json_encode(['passed'=>true,'checks'=>count($checks),'nativeSql'=>false,'actualClient'=>false])."\n";
 }

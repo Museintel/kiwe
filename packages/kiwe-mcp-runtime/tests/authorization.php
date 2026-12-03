@@ -31,11 +31,13 @@ namespace {
  use DSA\MCP\{Authorization_Service as Auth,Credentials as Secret,Operation_Registry as Registry,Records,Schema,Urls};
  $empty=['type'=>'object','properties'=>[],'additionalProperties'=>false];$output=['type'=>'object','properties'=>['ready'=>['type'=>'boolean']],'required'=>['ready'],'additionalProperties'=>false];
  $revision=1;$extra=false;$effect='read';$permitted=true;$badOutput=false;
- $registryFactory=function()use(&$revision,&$extra,&$effect,&$permitted,&$badOutput,$empty,$output){
-  $registry=new Registry();$registry->register('mcp',1,function()use(&$revision,&$extra,&$effect,&$permitted,&$badOutput,$empty,$output){
-   $op=['scope'=>'mcp.read','label'=>'Synthetic permitted guidance','effect'=>$effect,'approval'=>'none','accessVersion'=>$revision,'inputSchema'=>$empty,'outputSchema'=>$output,
+ $registryFactory=function(int $additionalOperations=0,string $app='mcp')use(&$revision,&$extra,&$effect,&$permitted,&$badOutput,$empty,$output){
+  $registry=new Registry();$registry->register($app,1,function()use($additionalOperations,$app,&$revision,&$extra,&$effect,&$permitted,&$badOutput,$empty,$output){
+   $op=['scope'=>$app.'.read','label'=>'Synthetic permitted guidance','effect'=>$effect,'approval'=>'none','accessVersion'=>$revision,'inputSchema'=>$empty,'outputSchema'=>$output,
     'discoverPermission'=>function()use(&$permitted){return get_current_user_id()>0&&$permitted;},'permission'=>function($args)use(&$permitted){return get_current_user_id()>0&&$permitted;},'execute'=>function($args)use(&$badOutput){return $badOutput?['ready'=>true,'secret'=>'must be rejected']:['ready'=>true];}];
-   return['schema'=>'kiwe.mcp-provider.v1','api'=>1,'app'=>'mcp','setup'=>['state'=>'ready','needs'=>[]],'operations'=>['mcp.test.read'=>$op]+($extra?['mcp.new.read'=>$op]:[])];
+   $operations=[$app.'.test.read'=>$op]+($extra?[$app.'.new.read'=>$op]:[]);
+   for($index=0;$index<$additionalOperations;$index++)$operations[$app.'.test.read'.$index]=$op;
+   return['schema'=>'kiwe.mcp-provider.v1','api'=>1,'app'=>$app,'setup'=>['state'=>'ready','needs'=>[]],'operations'=>$operations];
   });return$registry;
  };
  $registry=$registryFactory();$auth=new Auth($registry);$verifier=Secret::secret();$challenge=rtrim(strtr(base64_encode(hash('sha256',$verifier,true)),'+/','-_'),'=');
@@ -78,6 +80,10 @@ namespace {
  wp_set_current_user(1);$read=$registry->read('mcp.test.read',[],$context['scopes'],$context['pins']);check($read===['ready'=>true],'Admitted read uses current native permission');
  $badOutput=true;check(is_wp_error($registry->read('mcp.test.read',[],$context['scopes'],$context['pins'])),'Private output is withheld');$badOutput=false;
  $permitted=false;check(is_wp_error($registry->read('mcp.test.read',[],$context['scopes'],$context['pins'])),'Removed native permission immediately denies operation');$permitted=true;
+ $expanded=$registryFactory(66);
+ check(count($expanded->describe($context['scopes']))===67,'Native Start and Bricks fit together in the provider budget');
+ check(count($expanded->describe($context['scopes'],$context['pins']))===1,'The expanded provider preserves exact consent pins');
+ check(!$registryFactory(64,'google')->scopes(),'Other Apps retain the original provider limit');
  $extra=true;$newRegistry=$registryFactory();check(count($newRegistry->describe($context['scopes'],$context['pins']))===1,'New operation never inherits old consent');
  $revision=2;$changed=$registryFactory();check(!$changed->describe($context['scopes'],$context['pins']),'Changed access version needs new consent');$revision=1;$extra=false;
  $effect='write';$write=$registryFactory();check(!$write->scopes()&&!$write->describe(['mcp.read'])&&is_wp_error($write->read('mcp.test.read',[],['mcp.read'],$context['pins'])),'First transport never grants or executes future writes');$effect='read';

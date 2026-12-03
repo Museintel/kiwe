@@ -1997,8 +1997,8 @@
       "sha256": "29f363d51dfc8643d8c66373902fe0a2b18b75d8960c0776ffc366de5c4c6763"
     },
     "includes/MCP/Operation_Registry.php": {
-      "bytes": 9301,
-      "sha256": "70097fa4a3554f350ecf8c9e8d9be826230c4d706dee77e514a0e420faba06ae"
+      "bytes": 9568,
+      "sha256": "61408a5800b24b6a196920333dc601351e5bb13d6e91f6541d9aaeee0bf34ca3"
     },
     "includes/MCP/Orientation.php": {
       "bytes": 3253,

@@ -1,3 +1,7 @@
+## MCP App 1.2.0-rc.9 (Core 8.0.0-rc.520)
+
+- Keep the guided setup and native Bricks operations discoverable together. The bundled provider has a bounded 80-operation allowance and existing connections retain their original consent.
+
 ## 8.0.0-rc.520 (2026-12-03)
 
 - Add a resumable client interview shared by Start and MCP. WordPress reviews the proposed business, brand and catalogue changes and owns team invitation acceptance.
